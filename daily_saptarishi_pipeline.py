@@ -24,6 +24,7 @@ from pathlib import Path
 from typing import List, Dict, Any, Tuple
 from dataclasses import replace
 
+import json
 import requests
 import pandas as pd
 import numpy as np
@@ -34,6 +35,7 @@ from scanner import load_csv, get_symbol
 
 # ─── Configuration ────────────────────────────────────────────────────────────
 CSV_DIR = Path(r"C:\Users\HP\Desktop\Projects\SMC_analyser\csvs")
+SYMBOL_NAMES_PATH = CSV_DIR / "symbol_names.json"
 OUTPUT_DIR = Path(r"C:\Users\HP\Desktop\Projects\SMC_analyser\output")
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -200,14 +202,29 @@ def refresh_market_data() -> bool:
         return False
 
 
+def load_symbol_names() -> Dict[str, str]:
+    if SYMBOL_NAMES_PATH.exists():
+        try:
+            with SYMBOL_NAMES_PATH.open("r", encoding="utf-8") as f:
+                data = json.load(f)
+                if isinstance(data, dict):
+                    return {str(k).upper(): str(v) for k, v in data.items()}
+        except Exception as e:
+            print(f"Warning: could not load {SYMBOL_NAMES_PATH}: {e}")
+    return {}
+
+
 # ─── Step 2: Saptarishi Scan ──────────────────────────────────────────────────
 def scan_saptarishi_recommendations(lookback_bars: int = 3) -> Dict[str, Any]:
-    """Scans all CSVs across the 7 Saptarishi strategists and returns aggregated setups."""
-    print(f"\n[Step 2/3] Scanning 382 NEPSE symbols across 7 Saptarishi Strategists...")
+    """Scans NEPSE symbols in symbol_names.json across the 7 Saptarishi strategists."""
+    symbol_names = load_symbol_names()
+    print(f"\n[Step 2/3] Scanning {len(symbol_names) or 'all'} NEPSE symbols across 7 Saptarishi Strategists...")
     csv_files = sorted(CSV_DIR.glob("*.csv"))
     datasets = []
     for fp in csv_files:
         sym = get_symbol(fp)
+        if symbol_names and sym.upper() not in symbol_names:
+            continue
         df = load_csv(fp)
         if df is not None and len(df) >= 30:
             df = df.drop_duplicates(subset=["Date"], keep="last").reset_index(drop=True)
@@ -321,9 +338,12 @@ def send_daily_report(setups: Dict[str, Dict[str, Any]], scraped_success: bool =
     time.sleep(1)
 
     # Send each setup individually for clean readability
+    symbol_names = load_symbol_names()
     for _, item in setups.items():
         sym = item["symbol"]
-        chart_url = f"https://nepsealpha.com/trading/chart?symbol={sym}"
+        comp_name = symbol_names.get(sym.upper(), "")
+        title_line = f"{sym} — {comp_name}" if comp_name else sym
+        chart_url = f"https://merolagani.com/CompanyDetail.aspx?symbol={sym}"
 
         # List endorsing Rishis
         approvals = []
@@ -335,7 +355,7 @@ def send_daily_report(setups: Dict[str, Dict[str, Any]], scraped_success: bool =
         first_target = list(item["rishi_targets"].values())[0]
 
         card = (
-            f"📈 <b><a href='{chart_url}'>{sym}</a></b> | {item['status']}\n"
+            f"📈 <b><a href='{chart_url}'>{title_line}</a></b> | {item['status']}\n"
             f"📅 Signal Date: <code>{item['signal_date']}</code>\n"
             f"💵 Current LTP: <b>Rs {item['ltp']:.2f}</b>\n\n"
             f"🛒 <b>Entry Range:</b> Rs {item['ob_bottom']:.2f} – Rs {item['ob_top']:.2f}\n"
@@ -344,7 +364,7 @@ def send_daily_report(setups: Dict[str, Dict[str, Any]], scraped_success: bool =
             f"🚀 <b>Target 2:</b> Rs {first_target['tp2']:.2f} (<code>+{first_target['tp2_r']}R</code>)\n\n"
             f"👑 <b>Endorsing Saptarishis ({len(item['rishi_targets'])}/7):</b>\n"
             f"{approvals_str}\n\n"
-            f"🔗 <a href='{chart_url}'>Open Chart in NepseAlpha</a>"
+            f"🔗 <a href='{chart_url}'>Open Company Page in Merolagani</a>"
         )
         send_telegram_message(card)
         time.sleep(1)

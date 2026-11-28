@@ -83,17 +83,43 @@ def safe_send_message(chat_id, text):
         print(f"Telegram send_message failed: {exc}")
 
 
-# Set up the Selenium WebDriver (you may need to specify the path to your WebDriver)
-chrome_options = webdriver.ChromeOptions()
-chrome_options.add_argument("--disable-notifications")
-chrome_options.add_argument("--headless=new")
-chrome_options.add_argument("--disable-gpu")
-chrome_options.set_capability("unhandledPromptBehavior", "accept")
-chrome_options.add_experimental_option(
-    "prefs",
-    {"profile.default_content_setting_values.notifications": 2},
-)
-driver = webdriver.Chrome(options=chrome_options)
+def kill_driver(d):
+    try:
+        if getattr(d, "service", None) and getattr(d.service, "process", None):
+            d.service.process.kill()
+    except Exception:
+        pass
+    try:
+        d.quit()
+    except Exception:
+        pass
+
+
+def create_driver():
+    chrome_options = webdriver.ChromeOptions()
+    chrome_options.page_load_strategy = "eager"
+    chrome_options.add_argument("--disable-notifications")
+    chrome_options.add_argument("--headless=new")
+    chrome_options.add_argument("--disable-gpu")
+    chrome_options.set_capability("unhandledPromptBehavior", "accept")
+    chrome_options.add_experimental_option(
+        "prefs",
+        {
+            "profile.default_content_setting_values.notifications": 2,
+            "profile.managed_default_content_settings.images": 2,
+        },
+    )
+    d = webdriver.Chrome(options=chrome_options)
+    d.set_page_load_timeout(20)
+    d.set_script_timeout(20)
+    try:
+        d.command_executor._client_config.timeout = 30
+    except Exception:
+        pass
+    return d
+
+
+driver = create_driver()
 
 # List of stock symbols and names (replace this with the actual list you have)
 # stocks = ['aclbsl', 'adbl', 'ahl', 'ahpc', 'akjcl', 'akpl', 'albsl', 'alicl', 'anlb', 'api', 'avyan', 'barun', 'bbc', 'bedc', 'bfc', 'bgwt', 'bhdc', 'bhl', 'bhpl', 'bnhc', 'bnl', 'bnt', 'bpcl', 'cbbl', 'cfcl', 'cgh', 'chcl', 'chdc', 'chl', 'cit', 'city', 'ckhl', 'cli', 'corbl', 'cycl', 'czbil', 'ddbl', 'dhpl', 'dlbs', 'dolti', 'dordi', 'ebl', 'edbl', 'ehpl', 'enl', 'fmdbl', 'fowad', 'gbbl', 'gbime', 'gblbs', 'gcil', 'gfcl', 'ghl', 'gilb', 'glbsl', 'glh', 'gmfbs', 'gmfil', 'grdbl', 'gufl', 'gvl', 'hathy', 'hbl', 'hdhpc', 'hdl', 'hei', 'hhl', 'hidcl', 'hlbsl', 'hli', 'hppl', 'hrl', 'hurja', 'icfc', 'igi', 'ihl', 'ilbs', 'ili', 'jalpa', 'jbbl', 'jblb', 'jfl', 'joshi', 'jslbb', 'kbl', 'kbsh', 'kdl', 'kkhc', 'klbsl', 'kmcdb', 'kpcl', 'krbl', 'ksbbl', 'lbbl', 'lec', 'licn', 'llbs', 'lsl', 'luk', 'makar', 'mandu', 'mbjc', 'mbl', 'mchl', 'mdb', 'mehl', 'mel', 'men', 'mero', 'mfil', 'mhcl', 'mhl', 'mhnl', 'mkcl', 'mkhc', 'mkhl', 'mkjc', 'mlbbl', 'mlbl', 'mlbs', 'mlbsl', 'mmkjl', 'mnbbl', 'mpfl', 'mshl', 'mslb', 'nabbc', 'nabil', 'nadep', 'nbl', 'nesdo', 'nfs', 'ngpl', 'nhdl', 'nhpc', 'nica', 'nicl', 'niclbsl', 'nifra', 'nil', 'nimb', 'nlg', 'nlic', 'nlicl', 'nmb', 'nmbmf', 'nmfbs', 'nmlbbl', 'nric', 'nrm', 'nrn', 'ntc', 'nubl', 'nyadi', 'ohl', 'pcbl', 'pfl', 'phcl', 'pmhpl', 'pmli', 'ppcl', 'ppl', 'prin', 'profl', 'prvu', 'radhi', 'rawa', 'rbcl', 'rfpl', 'rhgcl', 'rhpl', 'ridi', 'rlfl', 'rnli', 'rsdc', 'ruru', 'sabsl', 'sadbl', 'sahas', 'salico', 'samaj', 'sanima', 'sapdbl', 'sarbtm', 'sbi', 'sbl', 'scb', 'sdlbsl', 'sfcl', 'sghc', 'sgic', 'shel', 'shine', 'shivm', 'shl', 'shlb', 'shpc', 'sicl', 'sifc', 'sigs2', 'sigs3', 'sikles', 'sindu', 'sjcl', 'sjlic', 'skbbl', 'slbbl', 'slbsl', 'smata', 'smb', 'smfbs', 'smh', 'smhl', 'smjc', 'snli', 'sona', 'spc', 'spdl', 'sphl', 'spil', 'spl' , 'srli', 'sshl', 'stc', 'swbbl', 'swmf', 'tamor', 'tpc', 'trh', 'tshl', 'tvcl', 'uail', 'uhewa', 'ulbsl', 'ulhc', 'umhl', 'umrh', 'unhpl', 'unl', 'unlb', 'upcl', 'upper', 'ushec', 'ushl', 'uslb', 'vlbs', 'vlucl', 'wnlb']
@@ -101,18 +127,21 @@ driver = webdriver.Chrome(options=chrome_options)
 # stocks = ['NICAD85/86', 'GLBSL', 'SAND2085', 'SMFBS', 'UNHPL', 'ILBS', 'SRD80', 'NBF2', 'GBD80/81', 'RHPL', 'SJCL', 'SABSL', 'AKBSL', 'NMBD2085', 'NIBD2082', 'GGBSL', 'NBBD2085', 'TMDBL', 'SIGS2', 'SAPDBL', 'CMF2', 'NICBF', 'SBLD83', 'MBLD2085', 'NMB50', 'NICD83/84', 'NICAD8283', 'BOKD2079', 'EBLD2078', 'SBLD2082', 'HBLD83', 'PBLD86', 'SFMF', 'SRBLD83', 'LBLD86', 'HDHPC', 'NRIC', 'ICFCD83', 'GWFD83', 'KBLD86', 'ADBLD83', 'NICLBSL', 'CIZBD86', 'SBIBD86', 'NBLD82', 'AIL', 'NICAD8182', 'SMPDA', 'NRN', 'RLI', 'LUK', 'LEC', 'PBLD84', 'GIC', 'SSHL', 'SGIC', 'SBLD84', 'MEN', 'UMRH', 'PMLI', 'CGH', 'NIFRA', 'SBD87', 'SLCF', 'GLH', 'MLBSL', 'JLI', 'NIBD84', 'MFLD85', 'KEF', 'SHEL', 'RURU', 'NCCD86', 'SBCF', 'CHDC', 'PSF', 'KSBBLD87', 'NIBSF2', 'JBLB', 'MKLB', 'ULI', 'NBLD87', 'ADBLB', 'BOKD86', 'PBLD87', 'NMBD87/88', 'NMBEB92/93', 'SAMAJ', 'NICSF', 'RMF1', 'MND84/85', 'SRLI', 'LBLD88', 'PBD85', 'SDBD87', 'MBLD87', 'NICD88', 'RBBD83', 'GBILD86/87', 'MKJC', 'MLBS', 'JBBD87', 'SAHAS', 'TPC', 'MMF1', 'NBF3', 'SPC', 'NYADI', 'NBLD85', 'ADBLB86', 'ADBLB87', 'MBJC', 'BNHC', 'GBBD85', 'ENL', 'RULB', 'JALPA', 'NESDO', 'CBLD88', 'EBLD86', 'GVL', 'BHL', 'ULBSL', 'CYCL', 'RFPL', 'CCBD88', 'DORDI', 'ADLB', 'NICFC', 'KDBY', 'BHDC', 'HHL', 'PBD88', 'SBLD89', 'UHEWA', 'SGHC', 'MHL', 'USHEC', 'NMBUR93/94', 'GIBF1', 'RHGCL', 'SBD89', 'SBID83', 'PBD84', 'AVYAN', 'EBLD85', 'SPHL', 'PPL', 'DLBS', 'NSIF2', 'SIKLES', 'KBLD89', 'KLBS', 'EHPL', 'SHLB', 'PHCL', 'BHPL', 'BOKD86KA', 'HBLD86', 'NIBLGF', 'SAGF', 'UNLB', 'NIFRAUR85/86', 'SMHL', 'SPL', 'SMH', 'MKHC', 'AHL', 'KDL', 'EBLEB89', 'SFEF', 'TAMOR', 'MHCL', 'SMJC', 'ANLB', 'BPW', 'MAKAR', 'MKHL', 'GBILD84/85', 'DOLTI', 'BEDC', 'CITY', 'PRSF', 'MCHL', 'IHL', 'SCBD', 'RMF2', 'MEL', 'NMBD89/90', 'RAWA', 'SIGS3', 'NRM', 'ILI', 'C30MF', 'USHL', 'GCIL', 'TSHL', 'MLBLD89', 'KBSH', 'LBBLD89', 'LVF2', 'RNLI', 'SNLI', 'MEHL', 'ULHC', 'CLI', 'SBID89', 'MANDU', 'HATHY', 'BGWT', 'MSHL', 'SONA', 'MMKJL', 'TVCL', 'KBLD90', 'H8020', 'VLUCL', 'MKCL', 'CIZBD90', 'CKHL', 'NWCL', 'HRL', 'NICGF2', 'NABILD87', 'KSY', 'SARBTM', 'NIMBD90', 'NIBLSTF', 'MNMF1', 'GMLI', 'GSY', 'ICFCD88', 'NMIC', 'CREST', 'NMBHF2', 'EBLD91', 'OMPL', 'MBLEF', 'PURE', 'RSY', 'NIFRAGED', 'TTL', 'SANVI', 'RBBD2088', 'NICAD2091', 'BHCL', 'GBIMESY2', 'HIMSTAR', 'SBLD2091', 'SHINED', 'MABEL', 'SBID2090', 'HLICF', 'DHEL', 'SAGAR', 'SWASTIK', 'BUNGAL', 'BANDIPUR', 'NABILD2089', 'JHAPA', 'SAIL', 'RBBF40', 'SYPNL', 'CSY', 'SABBL', 'RSML', 'HFIN', 'SOHL', 'NSY', 'BJHL', 'SKHL', 'RLEL', 'SKHEL', 'NABILPNP', 'ICFCD89', 'KSBBLPNP', 'SIPD', 'PCIL', 'SBLPNP', 'SANIMAPNP', 'KHPL']
 import json
 
-# Load stocks list from csvs/symbols.json if present, else expect a hardcoded `stocks` variable
+# Load stocks list from csvs/symbol_names.json if present, else expect a hardcoded `stocks` variable
 try:
     from pathlib import Path
-    symbols_file = Path(__file__).resolve().parent / 'csvs' / 'symbols.json'
+    symbols_file = Path(__file__).resolve().parent / 'csvs' / 'symbol_names.json'
     if symbols_file.exists():
         with symbols_file.open('r', encoding='utf-8') as sf:
             loaded = json.load(sf)
-            if isinstance(loaded, list) and loaded:
+            if isinstance(loaded, dict) and loaded:
+                stocks = list(loaded.keys())
+                print(f"Loaded {len(stocks)} stocks from {symbols_file}")
+            elif isinstance(loaded, list) and loaded:
                 stocks = loaded
                 print(f"Loaded {len(stocks)} stocks from {symbols_file}")
 except Exception as e:
-    print(f"Could not load symbols.json: {e}")
+    print(f"Could not load symbol_names.json: {e}")
 
 # in merger ['klbsl', 'jalpa', 'sabsl', 'sdlbsl']
 # remove_list = (['adlb', 'ail', 'akbsl', 'amfi', 'bhbl', 'bokl', 'bpw', 'cbl', 'cefl', 'dbbl', 'eblcp', 'eic', 'gdbl', 'gic', 'gimes1', 'glicl', 'hamro', 'hath', 'hgi', 'jbnl', 'jefl', 'jli', 'kadbl', 'kebl', 'klbs', 'kmfl', 'knbl', 'lbl', 'lfc', 'lgil', 'mega', 'mmfdb', 'msmbs', 'nabilp', 'nagro', 'nbb', 'nbbl', 'nccb', 'ncdb', 'nib', 'nidc', 'nlbbl', 'nlo', 'nnlb', 'nslb', 'odbl', 'pic', 'picl', 'plic', 'purbl', 'rbs', 'rli', 'rmdc', 'rrhp', 'rulb', 'sbblj', 'sdesi', 'seos', 'sffil', 'sgi', 'shbl', 'sic', 'sil', 'slbs', 'sli', 'slicl', 'smfdb', 'spars', 'srbl', 'srs', 'syfl', 'tmdbl', 'ufl', 'uic', 'uli'])
@@ -120,7 +149,7 @@ except Exception as e:
 # stocks = [i for i in stocks if i not in remove_list]
 # stocks = sorted(stocks)
 
-wait_time = 3
+wait_time = 1.5
 # Base URL for the stock detail page
 base_url = 'https://merolagani.com/CompanyDetail.aspx?symbol='
 # Function to extract table data
@@ -168,14 +197,44 @@ skipped_list = []
 dead_list = []
 
 
-def readWebpages():
-    for symbol in stocks:
+current_idx = int(os.environ.get("START_INDEX", "0"))
 
-        print("Processing", symbol, )
 
-        # Navigate to the stock detail page
-        driver.get(base_url + symbol)
-        dismiss_alert_if_present(driver)
+def readWebpages(start_from=0):
+    global driver, current_idx
+    skip_if_date = os.environ.get("SKIP_IF_LATEST_DATE", "").strip()
+    for idx, symbol in enumerate(stocks):
+        if idx < start_from:
+            continue
+        current_idx = idx
+        if skip_if_date:
+            csv_check = f'csvs/{symbol.replace("/", "_")}_table_data.csv'
+            if os.path.exists(csv_check):
+                try:
+                    existing_dates = pd.read_csv(csv_check, usecols=["Date"])["Date"].dropna()
+                    if not existing_dates.empty and str(existing_dates.iloc[0]).strip() >= skip_if_date:
+                        continue
+                except Exception:
+                    pass
+
+        print(f"[{idx+1}/{len(stocks)}] Processing {symbol}", flush=True)
+
+        # Navigate to the stock detail page with retry & driver recovery
+        loaded = False
+        for attempt in range(2):
+            try:
+                driver.get(base_url + symbol)
+                dismiss_alert_if_present(driver)
+                loaded = True
+                break
+            except Exception as exc:
+                print(f"Navigation error for {symbol} (attempt {attempt + 1}): {exc}", flush=True)
+                kill_driver(driver)
+                driver = create_driver()
+        if not loaded:
+            print(f"Skipping {symbol} due to repeated navigation errors.", flush=True)
+            skipped_list.append(symbol)
+            continue
 
         # Wait for the "Price History" tab to load and be clickable
         history_tab_xpath = "//a[@id='ctl00_ContentPlaceHolder1_CompanyDetail1_lnkHistoryTab']"
@@ -236,10 +295,9 @@ def readWebpages():
 
         errorFlag = False
         while not table_data:
-            if zero_count >= 5:
+            if zero_count >= 2:
                 skipped_list.append(symbol)
-                safe_send_message(800851598, f"skipping {symbol} after {zero_count} empty attempts")
-                print(f"Skipping {symbol} after {zero_count} empty attempts.")
+                print(f"Skipping {symbol} after {zero_count} empty attempts.", flush=True)
                 errorFlag = True
                 break
             try:
@@ -431,7 +489,16 @@ def readWebpages():
 
 
 
-readWebpages()
+while current_idx < len(stocks):
+    try:
+        readWebpages(current_idx)
+        break
+    except Exception as exc:
+        print(f"Unhandled error at index {current_idx} ({stocks[current_idx]}): {exc}", flush=True)
+        skipped_list.append(stocks[current_idx])
+        current_idx += 1
+        kill_driver(driver)
+        driver = create_driver()
 
 # Initialize a list to store data for df2
 df2_data = []
@@ -462,7 +529,7 @@ for symbol in stocks:
             f'{days}_days_avg_': f'{avg_volume:.2f}',
             'Ratio': f'{volume_ratio:.2f}',
             'Ratio2': f'{volume_ratio2:.2f}',
-            'link': "https://nepsealpha.com/trading/chart?symbol="+  symbol.upper(),
+            'link': "https://merolagani.com/CompanyDetail.aspx?symbol=" + symbol.upper(),
 
         })
 
