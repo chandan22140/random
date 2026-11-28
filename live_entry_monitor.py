@@ -23,6 +23,10 @@ from datetime import datetime
 from pathlib import Path
 from typing import Dict, Any
 
+NEPSE_PARENT = Path(__file__).resolve().parent / "NEPSE"
+if str(NEPSE_PARENT) not in sys.path:
+    sys.path.insert(0, str(NEPSE_PARENT))
+
 from nepse import Nepse  # type: ignore
 
 import daily_saptarishi_pipeline as dsp
