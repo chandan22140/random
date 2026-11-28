@@ -34,9 +34,10 @@ import backtester
 from scanner import load_csv, get_symbol
 
 # ─── Configuration ────────────────────────────────────────────────────────────
-CSV_DIR = Path(r"C:\Users\HP\Desktop\Projects\SMC_analyser\csvs")
+BASE_DIR = Path(__file__).resolve().parent
+CSV_DIR = BASE_DIR / "csvs"
 SYMBOL_NAMES_PATH = CSV_DIR / "symbol_names.json"
-OUTPUT_DIR = Path(r"C:\Users\HP\Desktop\Projects\SMC_analyser\output")
+OUTPUT_DIR = BASE_DIR / "output"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 TRACKED_SIGNALS_PATH = OUTPUT_DIR / "tracked_signals.json"
 

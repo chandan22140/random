@@ -1,3 +1,10 @@
 pandas
 numpy
 scikit-learn
+requests
+schedule
+httpx[http2]
+pywasm
+beautifulsoup4
+selenium
+reportlab

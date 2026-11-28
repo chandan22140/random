@@ -23,10 +23,6 @@ from datetime import datetime
 from pathlib import Path
 from typing import Dict, Any
 
-NEPSE_API_DIR = Path(r"C:\Users\HP\Desktop\Projects\NEPSE_analyser\NepseUnofficialApi")
-if str(NEPSE_API_DIR) not in sys.path:
-    sys.path.insert(0, str(NEPSE_API_DIR))
-
 from nepse import Nepse  # type: ignore
 
 import daily_saptarishi_pipeline as dsp
