@@ -19,7 +19,7 @@ import os
 import time
 import argparse
 import subprocess
-from datetime import datetime, date
+from datetime import datetime, date, timezone, timedelta
 from pathlib import Path
 from typing import List, Dict, Any, Tuple
 from dataclasses import replace
@@ -480,15 +480,19 @@ def main():
         run_daily_pipeline(skip_refresh=args.skip_refresh)
         return
 
-    # Daily Scheduler
+    # Daily Scheduler (17:00 IST, Mon-Fri; closed Sat & Sun)
+    ist = timezone(timedelta(hours=5, minutes=30))
     print(f"🕉️ NEPSE Saptarishi Automated Daemon started.")
-    print(f"Scheduled to execute daily at {DAILY_RUN_TIME} (5:00 PM).")
+    print(f"Scheduled to execute Mon–Fri at {DAILY_RUN_TIME} IST (5:00 PM IST).")
     print(f"Press Ctrl+C to exit.\n")
 
-    schedule.every().day.at(DAILY_RUN_TIME).do(run_daily_pipeline, skip_refresh=args.skip_refresh)
-
+    last_run_date = None
     while True:
-        schedule.run_pending()
+        now_ist = datetime.now(ist)
+        if now_ist.weekday() not in (5, 6) and (now_ist.hour, now_ist.minute) >= (17, 0):
+            if last_run_date != now_ist.date():
+                run_daily_pipeline(skip_refresh=args.skip_refresh)
+                last_run_date = now_ist.date()
         time.sleep(30)
 
 

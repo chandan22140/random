@@ -19,9 +19,11 @@ import sys
 import json
 import time
 import argparse
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from typing import Dict, Any
+
+IST = timezone(timedelta(hours=5, minutes=30))
 
 NEPSE_PARENT = Path(__file__).resolve().parent / "NEPSE"
 if str(NEPSE_PARENT) not in sys.path:
@@ -46,12 +48,13 @@ def save_tracked_signals(signals: Dict[str, Dict[str, Any]]) -> None:
 
 
 def is_nepse_market_hours() -> bool:
-    """NEPSE trades Sunday–Thursday (weekday 6, 0, 1, 2, 3), 11:00–15:05 NPT."""
-    now = datetime.now()
-    if now.weekday() in (4, 5):  # Friday, Saturday
+    """Market is open 10:45 IST to 14:45 IST (closed Saturday & Sunday).
+    Keeps polling throughout this window even if market halts intraday."""
+    now_ist = datetime.now(IST)
+    if now_ist.weekday() in (5, 6):  # Saturday, Sunday
         return False
-    hm = now.hour * 60 + now.minute
-    return (11 * 60) <= hm <= (15 * 60 + 5)
+    hm = now_ist.hour * 60 + now_ist.minute
+    return (10 * 60 + 45) <= hm <= (14 * 60 + 45)
 
 
 def fetch_live_prices(nepse_client: Nepse) -> Dict[str, Dict[str, Any]]:
@@ -183,6 +186,7 @@ def main():
     parser.add_argument("--once", action="store_true", help="Run a single live check and exit.")
     parser.add_argument("--force", action="store_true", help="Poll continuously even outside market hours.")
     parser.add_argument("--seed", action="store_true", help="Scan current CSVs to seed tracked_signals.json first.")
+    parser.add_argument("--no-daily", action="store_true", help="Disable the automatic 5:00 PM IST daily data refresh & signal scan.")
     parser.add_argument("--interval", type=int, default=60, help="Polling interval in seconds (default: 60).")
     args = parser.parse_args()
 
@@ -197,13 +201,29 @@ def main():
         check_once(nepse_client)
         return
 
-    print(f"📡 NEPSE Live Entry Monitor started (interval: {args.interval}s). Press Ctrl+C to exit.")
+    print(
+        f"📡 NEPSE Live Entry Monitor started (interval: {args.interval}s).\n"
+        f"   • Live polling: Mon–Fri 10:45–14:45 IST (closed Sat & Sun)\n"
+        f"   • Daily refresh & signals: {'DISABLED' if args.no_daily else '17:00 IST (5:00 PM IST)'}\n"
+        f"Press Ctrl+C to exit."
+    )
+
+    last_daily_run_date = None
     while True:
+        now_ist = datetime.now(IST)
         try:
+            # 1. Live market polling: 10:45 IST to 14:45 IST (Mon-Fri, keeps polling even on halts)
             if args.force or is_nepse_market_hours():
                 check_once(nepse_client)
             else:
-                print(f"[{datetime.now().strftime('%H:%M:%S')}] Market closed. Sleeping {args.interval}s...")
+                print(f"[{now_ist.strftime('%Y-%m-%d %H:%M:%S IST')}] Outside market hours (10:45–14:45 IST, closed Sat/Sun). Sleeping {args.interval}s...")
+
+            # 2. Daily 5:00 PM IST data refresh & signal generation (Mon-Fri)
+            if not args.no_daily and now_ist.weekday() not in (5, 6):
+                if (now_ist.hour, now_ist.minute) >= (17, 0) and last_daily_run_date != now_ist.date():
+                    print(f"\n[{now_ist.strftime('%Y-%m-%d %H:%M:%S IST')}] 🕔 5:00 PM IST reached — refreshing data & generating signals...")
+                    dsp.run_daily_pipeline(skip_refresh=False)
+                    last_daily_run_date = now_ist.date()
         except Exception as e:
             print(f"Monitor error: {e}")
             try:
