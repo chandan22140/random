@@ -38,6 +38,7 @@ CSV_DIR = Path(r"C:\Users\HP\Desktop\Projects\SMC_analyser\csvs")
 SYMBOL_NAMES_PATH = CSV_DIR / "symbol_names.json"
 OUTPUT_DIR = Path(r"C:\Users\HP\Desktop\Projects\SMC_analyser\output")
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+TRACKED_SIGNALS_PATH = OUTPUT_DIR / "tracked_signals.json"
 
 TELEGRAM_BOT_TOKEN = "6578694344:AAGKwvfmwOK5FTG5ue3PJHVbHf3LWLsMtuY"
 TELEGRAM_CHAT_ID = "800851598"
@@ -372,6 +373,77 @@ def send_daily_report(setups: Dict[str, Dict[str, Any]], scraped_success: bool =
     print(f"Successfully broadcasted {len(setups)} setups to Telegram.")
 
 
+def upsert_tracked_signals(setups: Dict[str, Dict[str, Any]]) -> Path:
+    """Persists all scanned signals into output/tracked_signals.json with full details."""
+    existing: Dict[str, Dict[str, Any]] = {}
+    if TRACKED_SIGNALS_PATH.exists():
+        try:
+            with TRACKED_SIGNALS_PATH.open("r", encoding="utf-8") as f:
+                data = json.load(f)
+                if isinstance(data, dict):
+                    existing = data
+        except Exception as e:
+            print(f"Warning: could not read {TRACKED_SIGNALS_PATH}: {e}")
+
+    symbol_names = load_symbol_names()
+    now_iso = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+    for sig_id, item in setups.items():
+        sym = item["symbol"]
+        comp_name = symbol_names.get(sym.upper(), "")
+        merolagani_url = f"https://merolagani.com/CompanyDetail.aspx?symbol={sym}"
+
+        if sig_id in existing:
+            rec = existing[sig_id]
+            rec["company_name"] = comp_name or rec.get("company_name", "")
+            rec["latest_date"] = item["latest_date"]
+            rec["last_ltp"] = item["ltp"]
+            rec["ob_bottom"] = item["ob_bottom"]
+            rec["ob_top"] = item["ob_top"]
+            rec["sl"] = item["sl"]
+            rec["sl_pct"] = item["sl_pct"]
+            rec["rishi_targets"] = item["rishi_targets"]
+            rec["last_checked_at"] = now_iso
+        else:
+            existing[sig_id] = {
+                "signal_id": sig_id,
+                "symbol": sym,
+                "company_name": comp_name,
+                "signal_date": item["signal_date"],
+                "latest_date": item["latest_date"],
+                "created_at": now_iso,
+                "ob_bottom": item["ob_bottom"],
+                "ob_top": item["ob_top"],
+                "sl": item["sl"],
+                "sl_pct": item["sl_pct"],
+                "rishi_targets": item["rishi_targets"],
+                "status": "PENDING_ENTRY",
+                "entry_alert_sent": False,
+                "entry_hit_at": None,
+                "entry_hit_price": None,
+                "last_ltp": item["ltp"],
+                "last_checked_at": now_iso,
+                "merolagani_url": merolagani_url,
+            }
+
+    # Expire stale pending signals older than 90 calendar days
+    today_dt = datetime.now()
+    for sig_id, rec in existing.items():
+        if rec.get("status") == "PENDING_ENTRY":
+            try:
+                sig_dt = datetime.strptime(rec["signal_date"], "%Y/%m/%d")
+                if (today_dt - sig_dt).days > 90:
+                    rec["status"] = "EXPIRED"
+            except Exception:
+                pass
+
+    with TRACKED_SIGNALS_PATH.open("w", encoding="utf-8") as f:
+        json.dump(existing, f, indent=2, ensure_ascii=False)
+
+    print(f"Saved {len(existing)} tracked signals to {TRACKED_SIGNALS_PATH}.")
+    return TRACKED_SIGNALS_PATH
+
+
 # ─── Full Pipeline Runner ─────────────────────────────────────────────────────
 def run_daily_pipeline(skip_refresh: bool = False):
     print("\n" + "=" * 65)
@@ -385,6 +457,7 @@ def run_daily_pipeline(skip_refresh: bool = False):
         print("[Step 1/3] Skipping data scrape (--skip-refresh enabled).")
 
     setups = scan_saptarishi_recommendations(lookback_bars=3)
+    upsert_tracked_signals(setups)
     send_daily_report(setups, scraped_success=scraped_ok)
     print("\n[Done] Daily Saptarishi Pipeline finished successfully.")
 

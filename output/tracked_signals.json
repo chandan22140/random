@@ -1,0 +1,37 @@
+{
+  "MBJC_1110": {
+    "signal_id": "MBJC_1110",
+    "symbol": "MBJC",
+    "company_name": "Madhya Bhotekoshi Jalavidyut Company Limited",
+    "signal_date": "2026/11/25",
+    "latest_date": "2026/11/27",
+    "created_at": "2026-11-28 22:38:49",
+    "ob_bottom": 322.0,
+    "ob_top": 329.8,
+    "sl": 318.78,
+    "sl_pct": 3.3,
+    "rishi_targets": {
+      "atri": {
+        "name": "Rishi Atri (ऋषि अत्रि)",
+        "tp1": 362.86,
+        "tp2": 417.96,
+        "tp1_r": 3.0,
+        "tp2_r": 8.0
+      },
+      "gautama": {
+        "name": "Rishi Gautama (ऋषि गौतम)",
+        "tp1": 351.84,
+        "tp2": 417.96,
+        "tp1_r": 2.0,
+        "tp2_r": 8.0
+      }
+    },
+    "status": "PENDING_ENTRY",
+    "entry_alert_sent": false,
+    "entry_hit_at": null,
+    "entry_hit_price": null,
+    "last_ltp": 331.0,
+    "last_checked_at": "2026-11-28 22:38:53",
+    "merolagani_url": "https://merolagani.com/CompanyDetail.aspx?symbol=MBJC"
+  }
+}
