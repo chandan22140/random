@@ -1,0 +1,11 @@
+Final ablation strategy context
+================================
+OB_Base: Standard OB rules (1% SL buffer, exit at TP2).
+OB_BE: OB_Base + move SL to breakeven after TP1 (approximately 1.5R).
+OB_Part: OB_BE + book 50% at TP1, remaining 50% to TP2.
+OB_Part_NoBE: OB_Base + book 50% at TP1, remaining 50% to TP2 (without moving SL).
+OB_TP1: OB_Base + book 100% at TP1.
+OB_Trail: OB_Part behavior but with trailing stop instead of fixed TP2 exit.
+
+Execution scope: OB_BE, OB_Part, OB_Part_NoBE, OB_TP1, OB_Trail.
+Fees/tax model: Net pnl_r includes broker, NEPSE, SEBON, SEBO sell fee, DP charge, and 7.5% CGT on profitable closes.

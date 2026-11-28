@@ -1,0 +1,4 @@
+snapshot_file,bars,start_date,end_date,low_min,high_max,close_start,close_end,range_pct
+CIZBD86_trade10_snapshot.csv,11,2025/10/19,2026/01/20,1112.3,1320.9,1179.0,1178.0,17.692960135708237
+CIZBD86_trade11_snapshot.csv,11,2025/10/19,2026/01/20,1112.3,1320.9,1179.0,1178.0,17.692960135708237
+CIZBD86_trade13_snapshot.csv,11,2025/10/19,2026/01/20,1112.3,1320.9,1179.0,1178.0,17.692960135708237

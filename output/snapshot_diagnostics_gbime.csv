@@ -1,0 +1,39 @@
+symbol,strategy,exit_reason,pnl_r,filled,partial_exited,sl_moved_to_be,trailing_moved,sl_before_move,sl_after_move,sl_moved_bar,trailing_bar,tp1_reached_at,entry_bar,fill_bar,exit_bar,entry_price,fill_price,exit_price,note
+GBIME,OB_Base,SL,-1.0,True,False,False,True,8.81,9.07,-1,29,-1,27,28,29,9.2,9.2,9.07,"Trailing moved, then stopped out"
+GBIME,OB_BE,SL,-1.0,True,False,False,True,8.81,9.07,-1,29,-1,27,28,29,9.2,9.2,9.07,"Trailing moved, then stopped out"
+GBIME,OB_Part,SL,-1.0,True,False,False,True,8.81,9.07,-1,29,-1,27,28,29,9.2,9.2,9.07,"Trailing moved, then stopped out"
+GBIME,OB_Mom,SL,-1.0,True,False,False,True,8.81,9.07,-1,29,-1,27,28,29,9.2,9.2,9.07,"Trailing moved, then stopped out"
+GBIME,OB_WideSL,SL,-1.0,True,False,False,True,8.72,9.07,-1,29,-1,27,28,29,9.2,9.2,9.07,"Trailing moved, then stopped out"
+GBIME,OB_WideSL,SL,-1.0,True,False,False,True,8.85,9.12,-1,36,-1,34,35,36,9.17,9.17,9.12,"Trailing moved, then stopped out"
+GBIME,OB_Base,SL,-1.0,True,False,False,False,8.94,0.0,-1,-1,-1,34,35,37,9.17,9.17,8.94,Stopped at original SL
+GBIME,OB_BE,SL,-1.0,True,False,False,False,8.94,0.0,-1,-1,-1,34,35,37,9.17,9.17,8.94,Stopped at original SL
+GBIME,OB_Part,SL,-1.0,True,False,False,False,8.94,0.0,-1,-1,-1,34,35,37,9.17,9.17,8.94,Stopped at original SL
+GBIME,OB_Mom,SL,-1.0,True,False,False,False,8.94,0.0,-1,-1,-1,34,35,37,9.17,9.17,8.94,Stopped at original SL
+GBIME,OB_Base,SL,-1.0,True,False,False,True,8.83,9.25,-1,42,-1,39,40,42,9.2,9.2,9.25,"Trailing moved, then stopped out"
+GBIME,OB_BE,SL,-1.0,True,False,False,True,8.83,9.25,-1,42,-1,39,40,42,9.2,9.2,9.25,"Trailing moved, then stopped out"
+GBIME,OB_Part,SL,-1.0,True,False,False,True,8.83,9.25,-1,42,-1,39,40,42,9.2,9.2,9.25,"Trailing moved, then stopped out"
+GBIME,OB_Mom,SL,-1.0,True,False,False,True,8.83,9.25,-1,42,-1,39,40,42,9.2,9.2,9.25,"Trailing moved, then stopped out"
+GBIME,OB_WideSL,SL,-1.0,True,False,False,True,8.74,9.25,-1,42,-1,39,40,42,9.2,9.2,9.25,"Trailing moved, then stopped out"
+GBIME,OB_Base,TP2,3.0,True,False,False,False,9.06,0.0,-1,-1,46,44,45,46,9.16,9.16,9.46,Take-profit reached
+GBIME,OB_BE,TP2,3.0,True,False,False,False,9.06,0.0,-1,-1,46,44,45,46,9.16,9.16,9.46,Take-profit reached
+GBIME,OB_Part,TP2,2.2500000000000018,True,True,False,False,9.06,0.0,-1,-1,46,44,45,46,9.16,9.16,9.46,Partial / runner profit captured
+GBIME,OB_Mom,TP2,3.0,True,False,False,False,9.06,0.0,-1,-1,46,44,45,46,9.16,9.16,9.46,Take-profit reached
+GBIME,OB_WideSL,SL_BE,0.0,True,False,True,False,8.97,9.16,52,-1,46,44,45,54,9.16,9.16,9.16,"Moved to BE, then stopped at breakeven"
+GBIME,OB_Base,SL,-1.0,True,False,False,False,9.31,0.0,-1,-1,-1,63,63,69,9.7,9.7,9.31,Stopped at original SL
+GBIME,OB_BE,SL,-1.0,True,False,False,False,9.31,0.0,-1,-1,-1,63,63,69,9.7,9.7,9.31,Stopped at original SL
+GBIME,OB_Part,SL,-1.0,True,False,False,False,9.31,0.0,-1,-1,-1,63,63,69,9.7,9.7,9.31,Stopped at original SL
+GBIME,OB_Mom,SL,-1.0,True,False,False,False,9.31,0.0,-1,-1,-1,63,63,69,9.7,9.7,9.31,Stopped at original SL
+GBIME,OB_WideSL,SL,-1.0,True,False,False,True,9.21,9.5,-1,71,-1,63,63,71,9.7,9.7,9.5,"Trailing moved, then stopped out"
+GBIME,OB_Base,SL,-1.0,True,False,False,False,9.32,0.0,-1,-1,-1,70,70,71,9.5,9.5,9.32,Stopped at original SL
+GBIME,OB_BE,SL,-1.0,True,False,False,False,9.32,0.0,-1,-1,-1,70,70,71,9.5,9.5,9.32,Stopped at original SL
+GBIME,OB_Part,SL,-1.0,True,False,False,False,9.32,0.0,-1,-1,-1,70,70,71,9.5,9.5,9.32,Stopped at original SL
+GBIME,OB_Mom,SL,-1.0,True,False,False,False,9.32,0.0,-1,-1,-1,70,70,71,9.5,9.5,9.32,Stopped at original SL
+GBIME,OB_BE,SL_BE,0.0,True,False,True,False,9.16,9.37,76,-1,76,74,74,79,9.37,9.37,9.37,"Moved to BE, then stopped at breakeven"
+GBIME,OB_Part,SL_BE,0.75,True,True,True,False,9.16,9.37,76,-1,76,74,74,79,9.37,9.37,9.37,"Moved to BE, then stopped at breakeven"
+GBIME,OB_WideSL,SL,-1.0,True,False,False,True,9.06,9.38,-1,79,-1,74,74,79,9.37,9.37,9.38,"Trailing moved, then stopped out"
+GBIME,OB_Base,SL,-1.0,True,False,False,False,9.16,0.0,-1,-1,76,74,74,81,9.37,9.37,9.16,Stopped at original SL
+GBIME,OB_Base,SL,-1.0,True,False,False,True,8.91,9.4,-1,99,-1,89,89,99,9.5,9.5,9.4,"Trailing moved, then stopped out"
+GBIME,OB_BE,SL,-1.0,True,False,False,True,8.91,9.4,-1,99,-1,89,89,99,9.5,9.5,9.4,"Trailing moved, then stopped out"
+GBIME,OB_Part,SL,-1.0,True,False,False,True,8.91,9.4,-1,99,-1,89,89,99,9.5,9.5,9.4,"Trailing moved, then stopped out"
+GBIME,OB_Mom,SL,-1.0,True,False,False,True,8.91,9.4,-1,99,-1,89,89,99,9.5,9.5,9.4,"Trailing moved, then stopped out"
+GBIME,OB_WideSL,SL,-1.0,True,False,False,True,8.82,9.4,-1,99,-1,89,89,99,9.5,9.5,9.4,"Trailing moved, then stopped out"

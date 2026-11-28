@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SKHEL — SMC Analysis</title>
+<script src="https://unpkg.com/lightweight-charts@4.1.1/dist/lightweight-charts.standalone.production.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif}
+body{background:#0f111a;color:#e2e8f0;height:100vh;display:flex;flex-direction:column}
+header{padding:1rem 2rem;background:rgba(25,28,41,.7);border-bottom:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;align-items:center}
+header h1{font-size:1.2rem;font-weight:700;background:linear-gradient(to right,#60a5fa,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.badge{padding:4px 10px;border-radius:4px;font-size:.8rem;font-weight:700;background:#ef444422;color:#ef4444}
+#chart{flex:1}
+.info{padding:10px 2rem;background:rgba(25,28,41,.5);font-size:.85rem;color:#94a3b8;border-top:1px solid rgba(255,255,255,.1)}
+.info span{color:#e2e8f0;font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <h1>SKHEL — Daily SMC/ICT Analysis</h1>
+  <span class="badge">BEARISH — Valid OB (NEPSE)</span>
+</header>
+<div id="chart" style="flex:1; position: relative;"></div>
+<div class="info">
+  Entry: <span>1329.0</span> &nbsp;│&nbsp;
+  SL: <span style="color:#ef4444">1451.77</span> &nbsp;│&nbsp;
+  TP1: <span style="color:#10b981">1144.84</span> &nbsp;│&nbsp;
+  TP2: <span style="color:#10b981">960.68</span> &nbsp;│&nbsp;
+  TP3: <span style="color:#10b981">715.13</span> &nbsp;│&nbsp;
+  R:R: <span>1:3.0</span> &nbsp;│&nbsp;
+  Unmitigated Order Block with sweep in downtrend.
+</div>
+<script>
+function addLine(chart, series, price, title, color) {
+  const line = series.createPriceLine({
+    price: price,
+    color: color,
+    lineWidth: 1,
+    lineStyle: LightweightCharts.LineStyle.Dashed,
+    axisLabelVisible: true,
+    title: title,
+  });
+}
+const chartContainer = document.getElementById('chart');
+const chart = LightweightCharts.createChart(chartContainer, {
+  autoSize: true,
+  layout:{background:{type:'solid',color:'#0f111a'},textColor:'#94a3b8'},
+  grid:{vertLines:{color:'rgba(255,255,255,.05)'},horzLines:{color:'rgba(255,255,255,.05)'}},
+  crosshair:{mode:LightweightCharts.CrosshairMode.Normal},
+  rightPriceScale:{borderColor:'rgba(255,255,255,.1)'},
+  timeScale:{borderColor:'rgba(255,255,255,.1)',timeVisible:false},
+});
+const candleSeries = chart.addCandlestickSeries({
+  upColor:'#10b981',downColor:'#ef4444',borderDownColor:'#ef4444',borderUpColor:'#10b981',wickDownColor:'#ef4444',wickUpColor:'#10b981'
+});
+candleSeries.setData([{time:"2026-03-29",open:284.3,high:312.7,low:284.3,close:312.7},{time:"2026-03-30",open:318.9,high:343.9,low:318.9,close:343.9},{time:"2026-03-31",open:350.7,high:378.2,low:350.7,close:378.2},{time:"2026-04-01",open:377.1,high:416.0,low:377.1,close:416.0},{time:"2026-04-02",open:424.3,high:457.6,low:424.3,close:457.6},{time:"2026-04-05",open:466.7,high:503.3,low:466.7,close:503.3},{time:"2026-04-06",open:513.3,high:553.6,low:513.3,close:553.6},{time:"2026-04-07",open:564.6,high:608.9,low:564.6,close:608.9},{time:"2026-04-08",open:621.0,high:669.7,low:621.0,close:669.7},{time:"2026-04-09",open:669.7,high:736.6,low:669.7,close:736.6},{time:"2026-04-10",open:750.0,high:810.2,low:750.0,close:810.2},{time:"2026-04-13",open:826.4,high:891.2,low:826.4,close:891.2},{time:"2026-04-15",open:900.0,high:980.3,low:900.0,close:980.3},{time:"2026-04-16",open:999.9,high:1078.3,low:999.9,close:1078.3},{time:"2026-04-17",open:1099.8,high:1186.1,low:1099.8,close:1186.1},{time:"2026-04-20",open:1245.4,high:1364.0,low:1245.4,close:1364.0},{time:"2026-04-21",open:1432.2,high:1568.6,low:1432.2,close:1568.6},{time:"2026-04-22",open:1647.0,high:1803.8,low:1647.0,close:1803.8},{time:"2026-04-23",open:1893.9,high:2069.4,low:1591.0,close:1591.2},{time:"2026-04-24",open:1595.0,high:1740.7,low:1470.0,close:1635.0},{time:"2026-04-27",open:1635.0,high:1633.5,low:1563.0,close:1570.0},{time:"2026-04-28",open:1580.0,high:1580.0,low:1410.0,close:1414.0},{time:"2026-04-29",open:1414.0,high:1509.0,low:1363.0,close:1400.0},{time:"2026-04-30",open:1386.0,high:1441.0,low:1365.0,close:1419.9},{time:"2026-05-04",open:1450.0,high:1450.0,low:1321.0,close:1352.0},{time:"2026-05-05",open:1352.0,high:1399.8,low:1301.0,close:1343.0},{time:"2026-05-06",open:1410.0,high:1410.0,low:1288.0,close:1299.0},{time:"2026-05-07",open:1234.1,high:1369.0,low:1234.1,close:1290.0},{time:"2026-05-08",open:1290.0,high:1369.0,low:1256.2,close:1369.0},{time:"2026-05-11",open:1437.4,high:1437.4,low:1329.0,close:1350.0},{time:"2026-05-12",open:1417.5,high:1417.5,low:1285.0,close:1297.9},{time:"2026-05-13",open:1297.9,high:1297.9,low:1261.0,close:1280.0},{time:"2026-05-14",open:1216.0,high:1303.0,low:1216.0,close:1258.0},{time:"2026-05-15",open:1260.0,high:1280.0,low:1234.5,close:1270.0},{time:"2026-05-18",open:1269.9,high:1276.9,low:1238.3,close:1276.9},{time:"2026-05-19",open:1240.0,high:1268.0,low:1240.0,close:1259.0},{time:"2026-05-20",open:1295.9,high:1295.9,low:1225.0,close:1293.0},{time:"2026-05-21",open:1275.0,high:1300.0,low:1253.2,close:1254.0},{time:"2026-05-22",open:1240.0,high:1290.0,low:1240.0,close:1278.0}]);
+const volSeries = chart.addHistogramSeries({
+  color:'#26a69a',priceFormat:{type:'volume'},priceScaleId:'',scaleMargins:{top:0.8,bottom:0}
+});
+volSeries.setData([{time:"2026-03-29",value:80.0,color:"rgba(16,185,129,0.4)"},{time:"2026-03-30",value:70.0,color:"rgba(16,185,129,0.4)"},{time:"2026-03-31",value:90.0,color:"rgba(16,185,129,0.4)"},{time:"2026-04-01",value:110.0,color:"rgba(16,185,129,0.4)"},{time:"2026-04-02",value:150.0,color:"rgba(16,185,129,0.4)"},{time:"2026-04-05",value:250.0,color:"rgba(16,185,129,0.4)"},{time:"2026-04-06",value:310.0,color:"rgba(16,185,129,0.4)"},{time:"2026-04-07",value:360.0,color:"rgba(16,185,129,0.4)"},{time:"2026-04-08",value:360.0,color:"rgba(16,185,129,0.4)"},{time:"2026-04-09",value:670.0,color:"rgba(16,185,129,0.4)"},{time:"2026-04-10",value:770.0,color:"rgba(16,185,129,0.4)"},{time:"2026-04-13",value:1050.0,color:"rgba(16,185,129,0.4)"},{time:"2026-04-15",value:1080.0,color:"rgba(16,185,129,0.4)"},{time:"2026-04-16",value:1270.0,color:"rgba(16,185,129,0.4)"},{time:"2026-04-17",value:2070.0,color:"rgba(16,185,129,0.4)"},{time:"2026-04-20",value:7150.0,color:"rgba(16,185,129,0.4)"},{time:"2026-04-21",value:7280.0,color:"rgba(16,185,129,0.4)"},{time:"2026-04-22",value:10180.0,color:"rgba(16,185,129,0.4)"},{time:"2026-04-23",value:109130.0,color:"rgba(239,68,68,0.4)"},{time:"2026-04-24",value:40161.0,color:"rgba(16,185,129,0.4)"},{time:"2026-04-27",value:18600.0,color:"rgba(239,68,68,0.4)"},{time:"2026-04-28",value:38520.0,color:"rgba(239,68,68,0.4)"},{time:"2026-04-29",value:32134.0,color:"rgba(239,68,68,0.4)"},{time:"2026-04-30",value:12590.0,color:"rgba(16,185,129,0.4)"},{time:"2026-05-04",value:13596.0,color:"rgba(239,68,68,0.4)"},{time:"2026-05-05",value:22973.0,color:"rgba(239,68,68,0.4)"},{time:"2026-05-06",value:12398.0,color:"rgba(239,68,68,0.4)"},{time:"2026-05-07",value:13992.0,color:"rgba(16,185,129,0.4)"},{time:"2026-05-08",value:12416.0,color:"rgba(16,185,129,0.4)"},{time:"2026-05-11",value:14276.0,color:"rgba(239,68,68,0.4)"},{time:"2026-05-12",value:14567.0,color:"rgba(239,68,68,0.4)"},{time:"2026-05-13",value:10045.0,color:"rgba(239,68,68,0.4)"},{time:"2026-05-14",value:7712.0,color:"rgba(16,185,129,0.4)"},{time:"2026-05-15",value:9026.0,color:"rgba(16,185,129,0.4)"},{time:"2026-05-18",value:4281.0,color:"rgba(16,185,129,0.4)"},{time:"2026-05-19",value:3521.0,color:"rgba(16,185,129,0.4)"},{time:"2026-05-20",value:9580.0,color:"rgba(239,68,68,0.4)"},{time:"2026-05-21",value:7593.0,color:"rgba(239,68,68,0.4)"},{time:"2026-05-22",value:4902.0,color:"rgba(16,185,129,0.4)"}]);
+
+        addLine(chart, candleSeries, 1329.0, 'Entry (1329.0)', '#3b82f6');
+        addLine(chart, candleSeries, 1451.77, 'SL (1451.77)', '#ef4444');
+        addLine(chart, candleSeries, 1144.84, 'TP1 (1144.84)', '#10b981');
+        addLine(chart, candleSeries, 960.68, 'TP2 (960.68)', '#10b981');
+        addLine(chart, candleSeries, 715.13, 'TP3 (715.13)', '#10b981');
+        
+chart.timeScale().fitContent();
+</script>
+</body>
+</html>

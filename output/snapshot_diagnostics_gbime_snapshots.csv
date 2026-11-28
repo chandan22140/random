@@ -1,0 +1,5 @@
+snapshot_file,bars,start_date,end_date,low_min,high_max,close_start,close_end,range_pct
+GBIME_trade5_snapshot.csv,11,2026/02/17,2026/03/12,8.81,9.56,9.3,9.36,8.064516129032258
+GBIME_trade6_snapshot.csv,11,2026/02/17,2026/03/12,8.81,9.56,9.3,9.36,8.064516129032258
+GBIME_trade18_snapshot.csv,11,2026/04/10,2026/04/27,9.13,9.82,9.37,9.53,7.363927427961575
+GBIME_trade19_snapshot.csv,11,2026/04/10,2026/04/27,9.13,9.82,9.37,9.53,7.363927427961575

@@ -1,0 +1,6 @@
+symbol,strategy,exit_reason,pnl_r,filled,partial_exited,sl_moved_to_be,trailing_moved,sl_before_move,sl_after_move,sl_moved_bar,trailing_bar,tp1_reached_at,entry_bar,fill_bar,exit_bar,entry_price,fill_price,exit_price,note
+CIZBD86,OB_Base,TP2,3.0,True,False,False,False,0.0,0.0,-1,-1,84,69,72,84,1132.1,1132.1,1231.7,Take-profit reached
+CIZBD86,OB_BE,TP2,3.0,True,False,True,False,1098.9,1132.1,84,-1,84,69,72,84,1132.1,1132.1,1231.7,Take-profit reached
+CIZBD86,OB_Part,TP2,2.2500000000000027,True,True,True,False,1098.9,1132.1,84,-1,84,69,72,84,1132.1,1132.1,1231.7,Partial / runner profit captured
+CIZBD86,OB_Mom,TP2,3.0,True,False,False,False,0.0,0.0,-1,-1,84,69,72,84,1132.1,1132.1,1231.7,Take-profit reached
+CIZBD86,OB_WideSL,TP2,3.0,True,False,True,False,1087.8,1132.1,84,-1,84,69,72,86,1132.1,1132.1,1265.0,Take-profit reached

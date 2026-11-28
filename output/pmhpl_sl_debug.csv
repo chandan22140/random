@@ -1,0 +1,7 @@
+strategy,symbol,direction,entry_bar,fill_bar,fill_price,exit_bar,exit_price,exit_reason,sl_before_move,sl_after_move,sl_moved_to_be,sl_moved_bar,trailing_moved,trailing_bar,pnl_r
+OB_BE,PMHPL,LONG,44,45,340.0,47,373.37,TP2,328.88,340.0,True,47,False,-1,3.0
+OB_BE,PMHPL,LONG,56,57,389.0,60,389.0,SL_BE,371.25,389.0,True,59,False,-1,0.0
+OB_Part,PMHPL,LONG,44,45,340.0,47,373.37,TP2,328.88,340.0,True,47,False,-1,2.2500000000000004
+OB_Part,PMHPL,LONG,56,57,389.0,60,389.0,SL_BE,371.25,389.0,True,59,False,-1,0.75
+OB_WideSL,PMHPL,LONG,44,45,340.0,47,383.33,TP2,325.56,340.0,True,47,False,-1,3.0
+OB_WideSL,PMHPL,LONG,56,57,389.0,60,389.0,SL_BE,367.5,389.0,True,59,False,-1,0.0

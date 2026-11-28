@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEPSE SMC Analysis System</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- TradingView Lightweight Charts -->
+    <script src="https://unpkg.com/lightweight-charts/dist/lightweight-charts.standalone.production.js"></script>
+    <!-- PapaParse -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+
+    <style>
+        :root {
+            --bg-dark: #0f111a;
+            --bg-panel: rgba(25, 28, 41, 0.7);
+            --bg-card: rgba(35, 39, 58, 0.8);
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --accent-bullish: #10b981;
+            --accent-bearish: #ef4444;
+            --accent-primary: #3b82f6;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --glass-blur: blur(12px);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background-image: radial-gradient(circle at 15% 50%, rgba(59, 130, 246, 0.08), transparent 25%),
+                              radial-gradient(circle at 85% 30%, rgba(16, 185, 129, 0.08), transparent 25%);
+        }
+
+        header {
+            padding: 1rem 2rem;
+            background: var(--bg-panel);
+            backdrop-filter: var(--glass-blur);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+        }
+
+        header h1 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            background: linear-gradient(to right, #60a5fa, #34d399);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .main-container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .sidebar {
+            width: 320px;
+            background: var(--bg-panel);
+            backdrop-filter: var(--glass-blur);
+            border-right: 1px solid var(--border-color);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            overflow-y: auto;
+            z-index: 5;
+        }
+
+        .chart-container {
+            flex: 1;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #tvchart {
+            flex: 1;
+            width: 100%;
+            height: 100%;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.25rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -2px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h2 {
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .upload-area {
+            border: 2px dashed var(--border-color);
+            border-radius: 8px;
+            padding: 2rem 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .upload-area:hover, .upload-area.dragover {
+            border-color: var(--accent-primary);
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .upload-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+        }
+
+        .upload-text {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        #csvFileInput {
+            display: none;
+        }
+
+        .signal-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .signal-item:last-child {
+            border-bottom: none;
+        }
+
+        .signal-label {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .signal-value {
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .text-bullish { color: var(--accent-bullish); }
+        .text-bearish { color: var(--accent-bearish); }
+        
+        .badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .badge-bullish { background: rgba(16, 185, 129, 0.2); color: var(--accent-bullish); }
+        .badge-bearish { background: rgba(239, 68, 68, 0.2); color: var(--accent-bearish); }
+
+        button {
+            background: var(--accent-primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background: #2563eb;
+        }
+
+        button:disabled {
+            background: #475569;
+            cursor: not-allowed;
+        }
+
+        .loader {
+            display: none;
+            border: 3px solid rgba(255,255,255,0.1);
+            border-radius: 50%;
+            border-top: 3px solid var(--accent-primary);
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .control-group {
+            margin-bottom: 15px;
+        }
+        
+        .control-group label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        .control-group input {
+            width: 100%;
+            background: rgba(0,0,0,0.2);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 8px;
+            border-radius: 4px;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>NEPSE SMC Engine</h1>
+        <div id="statusIndicator" style="font-size: 0.875rem; color: var(--text-muted);">Waiting for data...</div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <!-- Upload Module -->
+            <div class="card">
+                <h2>Data Ingestion</h2>
+                <div class="upload-area" id="dropZone" onclick="document.getElementById('csvFileInput').click()">
+                    <div class="upload-icon">📄</div>
+                    <div class="upload-text">Drop CSV here or click to upload</div>
+                    <div style="font-size: 0.7rem; color: #64748b; margin-top: 5px;">Required columns: Date, Open, High, Low, Close, Volume</div>
+                    <input type="file" id="csvFileInput" accept=".csv">
+                </div>
+                <div id="uploadStatus" style="margin-top: 10px; font-size: 0.8rem; text-align: center;"></div>
+            </div>
+
+            <!-- Analysis Settings -->
+            <div class="card">
+                <h2>Engine Settings</h2>
+                <div class="control-group">
+                    <label>Swing Lookback (candles)</label>
+                    <input type="number" id="settingSwing" value="3" min="1" max="10">
+                </div>
+                <div class="control-group">
+                    <label>Liquidity Tolerance (%)</label>
+                    <input type="number" id="settingLiqTolerance" value="0.5" step="0.1" min="0.1" max="5">
+                </div>
+                <button id="btnAnalyze" disabled>Run SMC Analysis <div class="loader" id="analyzeLoader"></div></button>
+            </div>
+
+            <!-- Trade Signal -->
+            <div class="card" id="signalCard" style="display: none;">
+                <h2>Trade Suggestion</h2>
+                <div style="margin-bottom: 15px; text-align: center;">
+                    <span class="badge" id="sigDirection">WAITING</span>
+                </div>
+                
+                <div class="signal-item">
+                    <span class="signal-label">Status</span>
+                    <span class="signal-value" id="sigStatus">-</span>
+                </div>
+                <div class="signal-item">
+                    <span class="signal-label">Entry Zone</span>
+                    <span class="signal-value" id="sigEntry">-</span>
+                </div>
+                <div class="signal-item">
+                    <span class="signal-label">Stop Loss (SL)</span>
+                    <span class="signal-value text-bearish" id="sigSL">-</span>
+                </div>
+                <div class="signal-item">
+                    <span class="signal-label">Target 1 (TP1)</span>
+                    <span class="signal-value text-bullish" id="sigTP1">-</span>
+                </div>
+                <div class="signal-item">
+                    <span class="signal-label">Target 2 (TP2)</span>
+                    <span class="signal-value text-bullish" id="sigTP2">-</span>
+                </div>
+                <div class="signal-item">
+                    <span class="signal-label">Risk/Reward</span>
+                    <span class="signal-value" id="sigRR">-</span>
+                </div>
+                
+                <div style="margin-top: 15px; font-size: 0.8rem; color: var(--text-muted); border-top: 1px solid var(--border-color); padding-top: 10px;" id="sigReasoning">
+                    Upload data and run analysis to generate signals.
+                </div>
+            </div>
+        </aside>
+
+        <main class="chart-container">
+            <div id="tvchart"></div>
+        </main>
+    </div>
+
+    <script>
+        // --- 1. Global State ---
+        let ohlcData = [];
+        let chart = null;
+        let candleSeries = null;
+        let volumeSeries = null;
+        
+        let smcData = {
+            swings: [],
+            structures: [], // BOS, CHoCH
+            fvgs: [],
+            orderBlocks: [],
+            liquidityPools: []
+        };
+
+        // --- 2. Chart Initialization ---
+        function initChart() {
+            const chartContainer = document.getElementById('tvchart');
+            chart = LightweightCharts.createChart(chartContainer, {
+                layout: {
+                    background: { type: 'solid', color: '#0f111a' },
+                    textColor: '#94a3b8',
+                },
+                grid: {
+                    vertLines: { color: 'rgba(255, 255, 255, 0.05)' },
+                    horzLines: { color: 'rgba(255, 255, 255, 0.05)' },
+                },
+                crosshair: {
+                    mode: LightweightCharts.CrosshairMode.Normal,
+                },
+                rightPriceScale: {
+                    borderColor: 'rgba(255, 255, 255, 0.1)',
+                },
+                timeScale: {
+                    borderColor: 'rgba(255, 255, 255, 0.1)',
+                    timeVisible: true,
+                },
+            });
+
+            candleSeries = chart.addCandlestickSeries({
+                upColor: '#10b981',
+                downColor: '#ef4444',
+                borderDownColor: '#ef4444',
+                borderUpColor: '#10b981',
+                wickDownColor: '#ef4444',
+                wickUpColor: '#10b981',
+            });
+            
+            volumeSeries = chart.addHistogramSeries({
+                color: '#26a69a',
+                priceFormat: {
+                    type: 'volume',
+                },
+                priceScaleId: '', // set as an overlay
+                scaleMargins: {
+                    top: 0.8, // highest point of the series will be at 80% of the window
+                    bottom: 0,
+                },
+            });
+
+            // Handle resize
+            window.addEventListener('resize', () => {
+                chart.applyOptions({
+                    width: chartContainer.clientWidth,
+                    height: chartContainer.clientHeight
+                });
+            });
+        }
+
+        initChart();
+
+        // --- 3. Data Ingestion ---
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('csvFileInput');
+        const statusInd = document.getElementById('statusIndicator');
+        const btnAnalyze = document.getElementById('btnAnalyze');
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('dragover');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+            if (e.dataTransfer.files.length) {
+                fileInput.files = e.dataTransfer.files;
+                processFile(e.dataTransfer.files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length) {
+                processFile(e.target.files[0]);
+            }
+        });
+
+        function processFile(file) {
+            document.getElementById('uploadStatus').innerText = "Parsing CSV...";
+            
+            Papa.parse(file, {
+                header: true,
+                dynamicTyping: true,
+                skipEmptyLines: true,
+                complete: function(results) {
+                    try {
+                        const data = results.data;
+                        if (data.length === 0) throw new Error("Empty CSV file.");
+                        
+                        // Detect column mapping
+                        const keys = Object.keys(data[0]);
+                        const colMap = {
+                            time: keys.find(k => /date|time/i.test(k)),
+                            open: keys.find(k => /open/i.test(k)),
+                            high: keys.find(k => /high/i.test(k)),
+                            low: keys.find(k => /low/i.test(k)),
+                            close: keys.find(k => /close/i.test(k)),
+                            volume: keys.find(k => /volume|vol/i.test(k))
+                        };
+
+                        if (!colMap.time || !colMap.open || !colMap.high || !colMap.low || !colMap.close) {
+                            throw new Error("Missing required OHLC columns. Ensure Date, Open, High, Low, Close are present.");
+                        }
+
+                        // Map and sort data
+                        ohlcData = data.map(row => {
+                            // Convert date to string or timestamp format required by LightweightCharts
+                            let t = row[colMap.time];
+                            if(typeof t === 'string' && t.includes('T')) t = t.split('T')[0]; // simple ISO fix
+                            else if(typeof t === 'object' && t instanceof Date) t = t.toISOString().split('T')[0];
+                            else if(typeof t === 'number') t = t; // assume unix timestamp
+                            
+                            // Simple string date parsing if looks like MM/DD/YYYY
+                            if(typeof t === 'string' && t.includes('/')) {
+                                const parts = t.split('/');
+                                if(parts.length === 3) {
+                                    // Try to guess format, fallback to standard parsing
+                                    const d = new Date(t);
+                                    if(!isNaN(d.getTime())) t = d.toISOString().split('T')[0];
+                                }
+                            }
+                            
+                            return {
+                                time: t,
+                                open: Number(row[colMap.open]),
+                                high: Number(row[colMap.high]),
+                                low: Number(row[colMap.low]),
+                                close: Number(row[colMap.close]),
+                                volume: colMap.volume ? Number(row[colMap.volume]) : 0
+                            };
+                        }).sort((a, b) => {
+                            if(a.time < b.time) return -1;
+                            if(a.time > b.time) return 1;
+                            return 0;
+                        });
+
+                        // Clear and set chart data
+                        candleSeries.setData(ohlcData.map(d => ({time: d.time, open: d.open, high: d.high, low: d.low, close: d.close})));
+                        if (ohlcData[0].volume !== undefined) {
+                            volumeSeries.setData(ohlcData.map(d => ({
+                                time: d.time, 
+                                value: d.volume, 
+                                color: d.close > d.open ? 'rgba(16, 185, 129, 0.4)' : 'rgba(239, 68, 68, 0.4)'
+                            })));
+                        }
+                        chart.timeScale().fitContent();
+
+                        document.getElementById('uploadStatus').innerHTML = `<span style="color:var(--accent-bullish)">Loaded ${ohlcData.length} bars.</span>`;
+                        statusInd.innerText = "Data Loaded. Ready for Analysis.";
+                        btnAnalyze.disabled = false;
+
+                    } catch (error) {
+                        document.getElementById('uploadStatus').innerHTML = `<span style="color:var(--accent-bearish)">Error: ${error.message}</span>`;
+                        console.error(error);
+                    }
+                }
+            });
+        }
+
+        // --- 4. NEPSE SMC Analysis Engine ---
+        btnAnalyze.addEventListener('click', () => {
+            btnAnalyze.childNodes[0].nodeValue = "Analyzing... ";
+            document.getElementById('analyzeLoader').style.display = "inline-block";
+            
+            setTimeout(() => {
+                runSMCAnalysis();
+                btnAnalyze.childNodes[0].nodeValue = "Run SMC Analysis ";
+                document.getElementById('analyzeLoader').style.display = "none";
+            }, 100);
+        });
+
+        function runSMCAnalysis() {
+            if (ohlcData.length < 10) return;
+
+            const lookback = parseInt(document.getElementById('settingSwing').value) || 3;
+            
+            // Reset SMC Data
+            smcData = {
+                swings: [],
+                structures: [],
+                fvgs: [],
+                orderBlocks: [],
+                liquidityPools: []
+            };
+
+            // Clear old chart overlays (in real implementation, manage markers and lines properly)
+            // Currently lightweight charts limits arbitrary drawing, we will use markers.
+            
+            detectSwings(lookback);
+            detectFVG();
+            detectLiquidity();
+            markStructureAndOB();
+            generateSignals();
+            renderOverlays();
+        }
+
+        function detectSwings(lookback) {
+            // Identify swing highs and swing lows
+            for (let i = lookback; i < ohlcData.length - lookback; i++) {
+                let isHigh = true;
+                let isLow = true;
+
+                for (let j = 1; j <= lookback; j++) {
+                    if (ohlcData[i].high <= ohlcData[i - j].high || ohlcData[i].high <= ohlcData[i + j].high) {
+                        isHigh = false;
+                    }
+                    if (ohlcData[i].low >= ohlcData[i - j].low || ohlcData[i].low >= ohlcData[i + j].low) {
+                        isLow = false;
+                    }
+                }
+
+                if (isHigh) {
+                    smcData.swings.push({ index: i, type: 'high', val: ohlcData[i].high, time: ohlcData[i].time });
+                }
+                if (isLow) {
+                    smcData.swings.push({ index: i, type: 'low', val: ohlcData[i].low, time: ohlcData[i].time });
+                }
+            }
+            
+            // Sort by index to maintain chronology
+            smcData.swings.sort((a, b) => a.index - b.index);
+        }
+
+        function detectFVG() {
+            // Find Fair Value Gaps (3 candle pattern)
+            for (let i = 2; i < ohlcData.length; i++) {
+                const c1 = ohlcData[i - 2];
+                // const c2 = ohlcData[i - 1]; // The displacement candle
+                const c3 = ohlcData[i];
+
+                // Bullish FVG (BISI)
+                if (c1.high < c3.low) {
+                    smcData.fvgs.push({
+                        index: i-1,
+                        type: 'bullish',
+                        top: c3.low,
+                        bottom: c1.high,
+                        ce: (c3.low + c1.high) / 2, // Consequent Encroachment
+                        time: ohlcData[i-1].time,
+                        mitigated: false
+                    });
+                }
+                
+                // Bearish FVG (SIBI)
+                if (c1.low > c3.high) {
+                    smcData.fvgs.push({
+                        index: i-1,
+                        type: 'bearish',
+                        top: c1.low,
+                        bottom: c3.high,
+                        ce: (c1.low + c3.high) / 2,
+                        time: ohlcData[i-1].time,
+                        mitigated: false
+                    });
+                }
+            }
+
+            // Check for mitigation
+            for (let fvg of smcData.fvgs) {
+                for (let i = fvg.index + 2; i < ohlcData.length; i++) {
+                    const c = ohlcData[i];
+                    if (fvg.type === 'bullish' && c.low <= fvg.bottom) {
+                        fvg.mitigated = true;
+                        break;
+                    }
+                    if (fvg.type === 'bearish' && c.high >= fvg.top) {
+                        fvg.mitigated = true;
+                        break;
+                    }
+                }
+            }
+        }
+
+        function detectLiquidity() {
+            const tolerance = parseFloat(document.getElementById('settingLiqTolerance').value) || 0.5;
+            let highs = smcData.swings.filter(s => s.type === 'high');
+            let lows = smcData.swings.filter(s => s.type === 'low');
+            
+            // Equal Highs (BSL)
+            for (let i = 0; i < highs.length - 1; i++) {
+                for (let j = i + 1; j < Math.min(i + 5, highs.length); j++) {
+                    let diff = Math.abs(highs[i].val - highs[j].val) / highs[i].val * 100;
+                    if (diff <= tolerance) {
+                        smcData.liquidityPools.push({ type: 'BSL', val: Math.max(highs[i].val, highs[j].val), time: highs[j].time });
+                        break;
+                    }
+                }
+            }
+            
+            // Equal Lows (SSL)
+            for (let i = 0; i < lows.length - 1; i++) {
+                for (let j = i + 1; j < Math.min(i + 5, lows.length); j++) {
+                    let diff = Math.abs(lows[i].val - lows[j].val) / lows[i].val * 100;
+                    if (diff <= tolerance) {
+                        smcData.liquidityPools.push({ type: 'SSL', val: Math.min(lows[i].val, lows[j].val), time: lows[j].time });
+                        break;
+                    }
+                }
+            }
+        }
+
+        function markStructureAndOB() {
+            let currentTrend = 'neutral';
+            let highSwings = smcData.swings.filter(s => s.type === 'high');
+            let lowSwings = smcData.swings.filter(s => s.type === 'low');
+            
+            if(highSwings.length > 0 && lowSwings.length > 0) {
+                let lastHigh = highSwings[0];
+                let lastLow = lowSwings[0];
+
+                for (let i = 1; i < smcData.swings.length; i++) {
+                    let s = smcData.swings[i];
+                    if (s.type === 'high') {
+                        if (lastHigh && s.val > lastHigh.val) { // Higher High
+                            if (currentTrend === 'downtrend') {
+                                smcData.structures.push({ index: s.index, type: 'CHoCH', time: s.time, direction: 'bullish', val: s.val });
+                                currentTrend = 'uptrend';
+                            } else if (currentTrend === 'uptrend') {
+                                smcData.structures.push({ index: s.index, type: 'BOS', time: s.time, direction: 'bullish', val: s.val });
+                            } else {
+                                currentTrend = 'uptrend';
+                            }
+                        }
+                        lastHigh = s;
+                    } else if (s.type === 'low') {
+                        if (lastLow && s.val < lastLow.val) { // Lower Low
+                            if (currentTrend === 'uptrend') {
+                                smcData.structures.push({ index: s.index, type: 'CHoCH', time: s.time, direction: 'bearish', val: s.val });
+                                currentTrend = 'downtrend';
+                            } else if (currentTrend === 'downtrend') {
+                                smcData.structures.push({ index: s.index, type: 'BOS', time: s.time, direction: 'bearish', val: s.val });
+                            } else {
+                                currentTrend = 'downtrend';
+                            }
+                        }
+                        lastLow = s;
+                    }
+                }
+            }
+            smcData.currentTrend = currentTrend;
+
+            // 2. Order Block Detection (NEPSE Rule: OB must sweep previous candle's liquidity)
+            for (let i = 2; i < ohlcData.length - 1; i++) {
+                const prev = ohlcData[i-1];
+                const curr = ohlcData[i];
+                const next = ohlcData[i+1]; 
+                
+                // Bullish OB: sweeps prior low, next candle is bullish displacement
+                if (curr.low < prev.low && next.close > curr.high && next.close > next.open) {
+                    smcData.orderBlocks.push({
+                        index: i, type: 'bullish', top: curr.high, bottom: curr.low, time: curr.time, valid: true, mitigated: false
+                    });
+                }
+
+                // Bearish OB: sweeps prior high, next candle is bearish displacement
+                if (curr.high > prev.high && next.close < curr.low && next.close < next.open) {
+                    smcData.orderBlocks.push({
+                        index: i, type: 'bearish', top: curr.high, bottom: curr.low, time: curr.time, valid: true, mitigated: false
+                    });
+                }
+            }
+            
+            // Mitigation Tracking
+            for (let ob of smcData.orderBlocks) {
+                for (let i = ob.index + 2; i < ohlcData.length; i++) {
+                    const c = ohlcData[i];
+                    if (ob.type === 'bullish' && c.low <= ob.top) {
+                        ob.mitigated = true; break;
+                    }
+                    if (ob.type === 'bearish' && c.high >= ob.bottom) {
+                        ob.mitigated = true; break;
+                    }
+                }
+            }
+        }
+
+        function generateSignals() {
+            const lastClose = ohlcData[ohlcData.length - 1].close;
+            
+            // Prioritize recent unmitigated valid POIs
+            let unmitBullishOBs = smcData.orderBlocks.filter(ob => ob.type === 'bullish' && !ob.mitigated && ob.valid);
+            let unmitBearishOBs = smcData.orderBlocks.filter(ob => ob.type === 'bearish' && !ob.mitigated && ob.valid);
+            
+            const activeBullishOB = unmitBullishOBs[unmitBullishOBs.length - 1];
+            const activeBearishOB = unmitBearishOBs[unmitBearishOBs.length - 1];
+
+            const signalCard = document.getElementById('signalCard');
+            signalCard.style.display = 'block';
+            
+            if (smcData.currentTrend === 'uptrend' && activeBullishOB) {
+                document.getElementById('sigDirection').innerText = "BULLISH (UPTREND)";
+                document.getElementById('sigDirection').className = "badge badge-bullish";
+                
+                // Check if price is approaching or in the OB
+                if (lastClose > activeBullishOB.top) {
+                    document.getElementById('sigStatus').innerText = "Awaiting Pullback to POI";
+                } else if (lastClose <= activeBullishOB.top && lastClose >= activeBullishOB.bottom) {
+                    document.getElementById('sigStatus').innerText = "Price in Entry Zone!";
+                } else {
+                    document.getElementById('sigStatus').innerText = "Invalidated / Mitigated";
+                }
+                
+                const entry = activeBullishOB.top;
+                const sl = activeBullishOB.bottom * 0.99; // 1% buffer
+                const risk = entry - sl;
+                const tp1 = entry + risk * 1.5;
+                const tp2 = entry + risk * 3;
+                
+                document.getElementById('sigEntry').innerText = entry.toFixed(2) + " (Valid OB)";
+                document.getElementById('sigSL').innerText = sl.toFixed(2);
+                document.getElementById('sigTP1').innerText = tp1.toFixed(2);
+                document.getElementById('sigTP2').innerText = tp2.toFixed(2);
+                document.getElementById('sigRR').innerText = "Min 1:3 Potential";
+                
+                document.getElementById('sigReasoning').innerText = "Uptrend confirmed. Unmitigated valid Order Block (with sweep) detected. Look for bullish confirmation on lower timeframes inside the Entry Zone.";
+                
+            } else if (smcData.currentTrend === 'downtrend' && activeBearishOB) {
+                document.getElementById('sigDirection').innerText = "BEARISH (DOWNTREND)";
+                document.getElementById('sigDirection').className = "badge badge-bearish";
+                
+                if (lastClose < activeBearishOB.bottom) {
+                    document.getElementById('sigStatus').innerText = "Awaiting Pullback to POI";
+                } else if (lastClose >= activeBearishOB.bottom && lastClose <= activeBearishOB.top) {
+                    document.getElementById('sigStatus').innerText = "Price in Entry Zone!";
+                } else {
+                    document.getElementById('sigStatus').innerText = "Invalidated / Mitigated";
+                }
+                
+                const entry = activeBearishOB.bottom;
+                const sl = activeBearishOB.top * 1.01; // 1% buffer
+                const risk = sl - entry;
+                const tp1 = entry - risk * 1.5;
+                const tp2 = entry - risk * 3;
+                
+                document.getElementById('sigEntry').innerText = entry.toFixed(2) + " (Valid OB)";
+                document.getElementById('sigSL').innerText = sl.toFixed(2);
+                document.getElementById('sigTP1').innerText = tp1.toFixed(2);
+                document.getElementById('sigTP2').innerText = tp2.toFixed(2);
+                document.getElementById('sigRR').innerText = "Min 1:3 Potential";
+                
+                document.getElementById('sigReasoning').innerText = "Downtrend confirmed. Unmitigated valid Order Block (with sweep) detected. Look for bearish confirmation on lower timeframes inside the Entry Zone.";
+            } else {
+                document.getElementById('sigDirection').innerText = "NEUTRAL / NO SETUP";
+                document.getElementById('sigDirection').className = "badge";
+                document.getElementById('sigStatus').innerText = "Waiting";
+                document.getElementById('sigEntry').innerText = "-";
+                document.getElementById('sigSL').innerText = "-";
+                document.getElementById('sigTP1').innerText = "-";
+                document.getElementById('sigTP2').innerText = "-";
+                document.getElementById('sigRR').innerText = "-";
+                document.getElementById('sigReasoning').innerText = "Trend is " + smcData.currentTrend + " but no valid unmitigated Order Blocks with liquidity sweep are nearby. Wait for a decisive POI to form after an IDM sweep.";
+            }
+        }
+
+        function renderOverlays() {
+            const markers = [];
+            
+            // Add Structure (BOS / CHoCH)
+            smcData.structures.forEach(st => {
+                markers.push({
+                    time: st.time,
+                    position: st.direction === 'bullish' ? 'aboveBar' : 'belowBar',
+                    color: st.direction === 'bullish' ? '#3b82f6' : '#f59e0b',
+                    shape: st.direction === 'bullish' ? 'arrowDown' : 'arrowUp',
+                    text: st.type,
+                    size: 2
+                });
+            });
+
+            // Add OBs
+            smcData.orderBlocks.forEach(ob => {
+                if(!ob.mitigated) {
+                    markers.push({
+                        time: ob.time,
+                        position: ob.type === 'bullish' ? 'belowBar' : 'aboveBar',
+                        color: ob.type === 'bullish' ? '#10b981' : '#ef4444',
+                        shape: 'circle',
+                        text: 'OB',
+                        size: 1
+                    });
+                }
+            });
+
+            // Add FVG indicators
+            smcData.fvgs.forEach(fvg => {
+                if(!fvg.mitigated) {
+                    markers.push({
+                        time: fvg.time,
+                        position: fvg.type === 'bullish' ? 'belowBar' : 'aboveBar',
+                        color: '#8b5cf6',
+                        shape: 'square',
+                        text: 'FVG',
+                        size: 1
+                    });
+                }
+            });
+
+            // Sort markers by time
+            markers.sort((a, b) => {
+                if(a.time < b.time) return -1;
+                if(a.time > b.time) return 1;
+                return 0;
+            });
+
+            candleSeries.setMarkers(markers);
+        }
+
+    </script>
+</body>
+</html>

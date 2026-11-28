@@ -1,0 +1,6 @@
+config,trades,total_r,r_per_trade,sharpe,max_dd,profitable
+baseline,836,-192.743,-0.23055,-3.485,197.513,False
+best_filters,201,-45.747,-0.2276,-3.302,48.062,False
+best_exit,814,-181.638,-0.22314,-2.678,186.678,False
+best_trail,836,-192.743,-0.23055,-3.485,197.513,False
+best_combined,200,-36.09,-0.18045,-2.099,40.955,False

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEPSE SMC Scanner Master</title>
+<style>
+body { margin: 0; display: flex; height: 100vh; font-family: 'Segoe UI', sans-serif; background: #0f111a; color: #e2e8f0; }
+.sidebar { width: 250px; background: #191c29; overflow-y: auto; padding: 1rem; border-right: 1px solid rgba(255,255,255,0.1); }
+.sidebar h2 { margin-top: 0; font-size: 1.2rem; color: #34d399; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; margin-bottom: 15px; }
+.btn { display: block; padding: 10px; margin-bottom: 8px; text-decoration: none; border-radius: 4px; text-align: center; font-weight: bold; transition: all 0.2s; }
+.btn.long { background: rgba(16,185,129,0.15); color: #10b981; border: 1px solid rgba(16,185,129,0.3); }
+.btn.long:hover { background: rgba(16,185,129,0.3); transform: translateX(3px); }
+.btn.short { background: rgba(239,68,68,0.15); color: #ef4444; border: 1px solid rgba(239,68,68,0.3); }
+.btn.short:hover { background: rgba(239,68,68,0.3); transform: translateX(3px); }
+iframe { flex: 1; border: none; background: #0f111a; }
+.empty-state { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #64748b; font-size: 1.2rem; pointer-events: none; }
+</style>
+</head>
+<body>
+<div class="sidebar">
+  <h2>Setups (144)</h2>
+  <a href="AHPC_chart.html" target="chart_frame" class="btn long">AHPC<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="AKPL_chart.html" target="chart_frame" class="btn short">AKPL<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="BANDIPUR_chart.html" target="chart_frame" class="btn short">BANDIPUR<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="BARUN_chart.html" target="chart_frame" class="btn short">BARUN<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="BEDC_chart.html" target="chart_frame" class="btn short">BEDC<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="BHCL_chart.html" target="chart_frame" class="btn short">BHCL<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="BJHL_chart.html" target="chart_frame" class="btn short">BJHL<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="BNHC_chart.html" target="chart_frame" class="btn short">BNHC<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="BNL_chart.html" target="chart_frame" class="btn short">BNL<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="BPCL_chart.html" target="chart_frame" class="btn long">BPCL<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="C30MF_chart.html" target="chart_frame" class="btn long">C30MF<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="CBLD88_chart.html" target="chart_frame" class="btn short">CBLD88<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="CHDC_chart.html" target="chart_frame" class="btn short">CHDC<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="CHL_chart.html" target="chart_frame" class="btn short">CHL<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="CIZBD86_chart.html" target="chart_frame" class="btn long">CIZBD86<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="CMF2_chart.html" target="chart_frame" class="btn long">CMF2<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="CORBL_chart.html" target="chart_frame" class="btn long">CORBL<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="CREST_chart.html" target="chart_frame" class="btn short">CREST<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="CSY_chart.html" target="chart_frame" class="btn long">CSY<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="DHEL_chart.html" target="chart_frame" class="btn short">DHEL<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="DHPL_chart.html" target="chart_frame" class="btn short">DHPL<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="DOLTI_chart.html" target="chart_frame" class="btn short">DOLTI<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="DORDI_chart.html" target="chart_frame" class="btn short">DORDI<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="EBLD86_chart.html" target="chart_frame" class="btn long">EBLD86<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="EBLD91_chart.html" target="chart_frame" class="btn long">EBLD91<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="FOWAD_chart.html" target="chart_frame" class="btn short">FOWAD<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="GBBL_chart.html" target="chart_frame" class="btn long">GBBL<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="GBILD84_85_chart.html" target="chart_frame" class="btn short">GBILD84_85<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="GBILD86_87_chart.html" target="chart_frame" class="btn long">GBILD86_87<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="GLBSL_chart.html" target="chart_frame" class="btn long">GLBSL<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="GMLI_chart.html" target="chart_frame" class="btn short">GMLI<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="GUFL_chart.html" target="chart_frame" class="btn short">GUFL<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="HBL_chart.html" target="chart_frame" class="btn short">HBL<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="HBLD86_chart.html" target="chart_frame" class="btn long">HBLD86<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="HFIN_chart.html" target="chart_frame" class="btn short">HFIN<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="HLI_chart.html" target="chart_frame" class="btn short">HLI<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="HRL_chart.html" target="chart_frame" class="btn short">HRL<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="HURJA_chart.html" target="chart_frame" class="btn short">HURJA<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="ICFCD88_chart.html" target="chart_frame" class="btn short">ICFCD88<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="IHL_chart.html" target="chart_frame" class="btn long">IHL<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="JBBD87_chart.html" target="chart_frame" class="btn long">JBBD87<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="JBLB_chart.html" target="chart_frame" class="btn long">JBLB<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="JSLBB_chart.html" target="chart_frame" class="btn short">JSLBB<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="KBLD89_chart.html" target="chart_frame" class="btn short">KBLD89<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="KBLD90_chart.html" target="chart_frame" class="btn long">KBLD90<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="KBSH_chart.html" target="chart_frame" class="btn short">KBSH<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="KEF_chart.html" target="chart_frame" class="btn long">KEF<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="KSBBL_chart.html" target="chart_frame" class="btn long">KSBBL<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="KSBBLD87_chart.html" target="chart_frame" class="btn short">KSBBLD87<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="KSY_chart.html" target="chart_frame" class="btn short">KSY<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="LBLD86_chart.html" target="chart_frame" class="btn long">LBLD86<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="LBLD88_chart.html" target="chart_frame" class="btn long">LBLD88<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="LEC_chart.html" target="chart_frame" class="btn short">LEC<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="LICN_chart.html" target="chart_frame" class="btn short">LICN<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="MATRI_chart.html" target="chart_frame" class="btn short">MATRI<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="MBJC_chart.html" target="chart_frame" class="btn short">MBJC<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="MBLD2085_chart.html" target="chart_frame" class="btn short">MBLD2085<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="MBLD87_chart.html" target="chart_frame" class="btn long">MBLD87<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="MCHL_chart.html" target="chart_frame" class="btn short">MCHL<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="MFLD85_chart.html" target="chart_frame" class="btn long">MFLD85<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="MLBLD89_chart.html" target="chart_frame" class="btn long">MLBLD89<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="MLBSL_chart.html" target="chart_frame" class="btn short">MLBSL<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="NABILD2089_chart.html" target="chart_frame" class="btn short">NABILD2089<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="NABILD87_chart.html" target="chart_frame" class="btn short">NABILD87<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="NBBD2085_chart.html" target="chart_frame" class="btn long">NBBD2085<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="NBL_chart.html" target="chart_frame" class="btn long">NBL<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="NBLD82_chart.html" target="chart_frame" class="btn long">NBLD82<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="NBLD85_chart.html" target="chart_frame" class="btn short">NBLD85<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="NBLD87_chart.html" target="chart_frame" class="btn long">NBLD87<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="NCCD86_chart.html" target="chart_frame" class="btn short">NCCD86<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="NESDO_chart.html" target="chart_frame" class="btn long">NESDO<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="NHPC_chart.html" target="chart_frame" class="btn short">NHPC<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="NIBD2082_chart.html" target="chart_frame" class="btn short">NIBD2082<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="NIBD84_chart.html" target="chart_frame" class="btn long">NIBD84<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="NICAD85_86_chart.html" target="chart_frame" class="btn short">NICAD85_86<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="NICD83_84_chart.html" target="chart_frame" class="btn long">NICD83_84<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="NIFRAUR85_86_chart.html" target="chart_frame" class="btn long">NIFRAUR85_86<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="NIMB_chart.html" target="chart_frame" class="btn long">NIMB<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="NIMBD90_chart.html" target="chart_frame" class="btn long">NIMBD90<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="NMB50_chart.html" target="chart_frame" class="btn long">NMB50<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="NMBD2085_chart.html" target="chart_frame" class="btn long">NMBD2085<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="NMBD87_88_chart.html" target="chart_frame" class="btn short">NMBD87_88<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="NMFBS_chart.html" target="chart_frame" class="btn short">NMFBS<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="NMLBBL_chart.html" target="chart_frame" class="btn short">NMLBBL<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="NRIC_chart.html" target="chart_frame" class="btn short">NRIC<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="NRM_chart.html" target="chart_frame" class="btn short">NRM<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="NRN_chart.html" target="chart_frame" class="btn short">NRN<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="NWCL_chart.html" target="chart_frame" class="btn short">NWCL<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="OMPL_chart.html" target="chart_frame" class="btn short">OMPL<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="PBD84_chart.html" target="chart_frame" class="btn long">PBD84<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="PBD85_chart.html" target="chart_frame" class="btn short">PBD85<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="PBLD86_chart.html" target="chart_frame" class="btn long">PBLD86<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="PRSF_chart.html" target="chart_frame" class="btn long">PRSF<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="PRVU_chart.html" target="chart_frame" class="btn long">PRVU<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="RAWA_chart.html" target="chart_frame" class="btn short">RAWA<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="RBBD83_chart.html" target="chart_frame" class="btn short">RBBD83<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="RBCL_chart.html" target="chart_frame" class="btn long">RBCL<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="RFPL_chart.html" target="chart_frame" class="btn short">RFPL<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="RHGCL_chart.html" target="chart_frame" class="btn long">RHGCL<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="RHPL_chart.html" target="chart_frame" class="btn short">RHPL<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="RLEL_chart.html" target="chart_frame" class="btn short">RLEL<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="RMF1_chart.html" target="chart_frame" class="btn long">RMF1<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="RMF2_chart.html" target="chart_frame" class="btn long">RMF2<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="SABBL_chart.html" target="chart_frame" class="btn short">SABBL<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="SAGAR_chart.html" target="chart_frame" class="btn short">SAGAR<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="SAHAS_chart.html" target="chart_frame" class="btn long">SAHAS<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="SANIMA_chart.html" target="chart_frame" class="btn long">SANIMA<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="SANVI_chart.html" target="chart_frame" class="btn short">SANVI<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="SAPDBL_chart.html" target="chart_frame" class="btn short">SAPDBL<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="SBD89_chart.html" target="chart_frame" class="btn long">SBD89<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="SBID89_chart.html" target="chart_frame" class="btn short">SBID89<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="SBLD83_chart.html" target="chart_frame" class="btn short">SBLD83<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="SBLD84_chart.html" target="chart_frame" class="btn long">SBLD84<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="SBLD89_chart.html" target="chart_frame" class="btn long">SBLD89<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="SDBD87_chart.html" target="chart_frame" class="btn short">SDBD87<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="SEF_chart.html" target="chart_frame" class="btn long">SEF<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="SFCL_chart.html" target="chart_frame" class="btn short">SFCL<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="SFEF_chart.html" target="chart_frame" class="btn long">SFEF<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="SHEL_chart.html" target="chart_frame" class="btn short">SHEL<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="SHINED_chart.html" target="chart_frame" class="btn short">SHINED<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="SHLB_chart.html" target="chart_frame" class="btn short">SHLB<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="SHPC_chart.html" target="chart_frame" class="btn short">SHPC<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="SIKLES_chart.html" target="chart_frame" class="btn long">SIKLES<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="SKHEL_chart.html" target="chart_frame" class="btn short">SKHEL<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="SLBBL_chart.html" target="chart_frame" class="btn short">SLBBL<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="SMATA_chart.html" target="chart_frame" class="btn short">SMATA<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="SMB_chart.html" target="chart_frame" class="btn short">SMB<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="SMH_chart.html" target="chart_frame" class="btn short">SMH<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="SNLI_chart.html" target="chart_frame" class="btn short">SNLI<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="SOHL_chart.html" target="chart_frame" class="btn short">SOHL<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="SONA_chart.html" target="chart_frame" class="btn short">SONA<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="SRBLD83_chart.html" target="chart_frame" class="btn short">SRBLD83<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="SWASTIK_chart.html" target="chart_frame" class="btn short">SWASTIK<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="SWBBL_chart.html" target="chart_frame" class="btn long">SWBBL<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">LONG — Valid OB (NEPSE)</span></a>
+<a href="SYPNL_chart.html" target="chart_frame" class="btn short">SYPNL<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="TPC_chart.html" target="chart_frame" class="btn short">TPC<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="TSHL_chart.html" target="chart_frame" class="btn short">TSHL<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="TTL_chart.html" target="chart_frame" class="btn short">TTL<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="TVCL_chart.html" target="chart_frame" class="btn short">TVCL<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="UMHL_chart.html" target="chart_frame" class="btn short">UMHL<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="UNL_chart.html" target="chart_frame" class="btn short">UNL<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="UNLB_chart.html" target="chart_frame" class="btn short">UNLB<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="USLB_chart.html" target="chart_frame" class="btn short">USLB<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+<a href="VLBS_chart.html" target="chart_frame" class="btn short">VLBS<br><span style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">SHORT — Valid OB (NEPSE)</span></a>
+
+</div>
+<div style="flex:1; position:relative; display:flex;">
+  <div class="empty-state">Select a symbol from the sidebar to view its chart</div>
+  <iframe name="chart_frame" src="" style="position:relative; z-index:10; width:100%; height:100%;"></iframe>
+</div>
+</body>
+</html>
