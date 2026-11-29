@@ -46,44 +46,50 @@ TELEGRAM_BOT_TOKEN = "6578694344:AAGKwvfmwOK5FTG5ue3PJHVbHf3LWLsMtuY"
 TELEGRAM_CHAT_ID = "800851598"
 DAILY_RUN_TIME = "17:00"  # 5:00 PM daily after NEPSE close
 
-# ─── The 7 Crash-Resilient ICT Saptarishi Strategists ─────────────────────────
+# ─── The 7 Walk-Forward Crash-Resilient ICT Saptarishi Strategists ───────────
 SAPTARISHI = [
     {
         "id": "vashistha",
         "name": "Rishi Vashistha (ऋषि वशिष्ठ)",
-        "title": "The Supreme Master (Rank 1)",
-        "track_record": "+115.0R (4.5Y) | +5.9R (1Y Bear) | 41.4% WR | 3.9% 1Y MaxDD",
+        "title": "The Risk-Adjusted Master (Rank 1 — ATR Shield OB_BE 4.0R)",
+        "strategy": "OB_BE",
+        "track_record": "+94.8% 4.5Y ROI (6.2% DD) | +6.4% 1Y Bear ROI | +90.0R Net",
         "params": {
-            "min_sl_pct": 5.0,
-            "max_sl_pct": 8.0,
-            "tp1_r_mult": 3.0,
-            "tp2_r_mult": 8.0,
+            "min_sl_pct": 4.5,
+            "max_sl_pct": 7.0,
+            "sl_buffer_atr_multiplier": 0.25,
+            "tp1_r_mult": 1.5,
+            "tp2_r_mult": 4.0,
             "partial_take_pct": 0.5,
             "trade_timeout": 60,
             "require_sma_trend": True,
             "conditional_BE": False,
+            "be_offset_r": 0.0,
             "min_bear_pd_room_r": 3.0,
             "max_stock_60d_gain_pct": 60.0,
             "mkt_max_dd20_pct": -3.5,
             "mkt_min_breadth50": 20.0,
-            "mkt_max_breadth50": 85.0,
+            "mkt_max_breadth50": 80.0,
         },
     },
     {
         "id": "atri",
         "name": "Rishi Atri (ऋषि अत्रि)",
-        "title": "The Precision Hunter (Rank 2)",
-        "track_record": "+161.7R (4.5Y) | +5.1R (1Y Bear) | 50.3% WR | 3.3% 1Y MaxDD",
+        "title": "The Peak Growth Compounder (Rank 2 — Tight OB_BE 3.5R)",
+        "strategy": "OB_BE",
+        "track_record": "+107.5% 4.5Y ROI (7.0% DD) | +3.8% 1Y Bear ROI | +101.4R Net",
         "params": {
             "min_sl_pct": 4.5,
-            "max_sl_pct": 8.0,
-            "tp1_r_mult": 2.5,
-            "tp2_r_mult": 8.0,
+            "max_sl_pct": 7.0,
+            "sl_buffer_atr_multiplier": 0.0,
+            "tp1_r_mult": 1.5,
+            "tp2_r_mult": 3.5,
             "partial_take_pct": 0.5,
             "trade_timeout": 60,
             "require_sma_trend": True,
             "conditional_BE": False,
-            "min_bear_pd_room_r": 3.0,
+            "be_offset_r": 0.0,
+            "min_bear_pd_room_r": 2.5,
             "max_stock_60d_gain_pct": 60.0,
             "mkt_max_dd20_pct": -3.5,
             "mkt_min_breadth50": 20.0,
@@ -93,60 +99,21 @@ SAPTARISHI = [
     {
         "id": "agastya",
         "name": "Rishi Agastya (ऋषि अगस्त्य)",
-        "title": "The Ocean-Drinker (Rank 3)",
-        "track_record": "+107.8R (4.5Y) | +6.4R (1Y Bear) | 50.0% WR | 2.3% 1Y MaxDD",
+        "title": "The High-WR Compounder (Rank 3 — ATR OB_Part 35%/4.0R)",
+        "strategy": "OB_Part",
+        "track_record": "57.7% WR | +74.1% 4.5Y ROI (6.3% DD) | +4.0% 1Y Bear ROI | +73.0R",
         "params": {
-            "min_sl_pct": 5.0,
-            "max_sl_pct": 8.0,
-            "tp1_r_mult": 2.0,
-            "tp2_r_mult": 8.0,
-            "partial_take_pct": 0.5,
-            "trade_timeout": 60,
-            "require_sma_trend": True,
-            "conditional_BE": False,
-            "min_bear_pd_room_r": 3.0,
-            "max_stock_60d_gain_pct": 60.0,
-            "mkt_max_dd20_pct": -3.5,
-            "mkt_min_breadth50": 20.0,
-            "mkt_max_breadth50": 85.0,
-        },
-    },
-    {
-        "id": "bharadwaja",
-        "name": "Rishi Bharadwaja (ऋषि भारद्वाज)",
-        "title": "The Golden Harmonizer (Rank 4 — Highest WR)",
-        "track_record": "+107.1R (4.5Y) | +7.2R (1Y Bear) | 57.7% WR | 1.4% 1Y MaxDD",
-        "params": {
-            "min_sl_pct": 5.0,
-            "max_sl_pct": 8.0,
+            "min_sl_pct": 4.5,
+            "max_sl_pct": 7.0,
+            "sl_buffer_atr_multiplier": 0.25,
             "tp1_r_mult": 1.5,
-            "tp2_r_mult": 8.0,
-            "partial_take_pct": 0.5,
+            "tp2_r_mult": 4.0,
+            "partial_take_pct": 0.35,
             "trade_timeout": 60,
             "require_sma_trend": True,
             "conditional_BE": False,
+            "be_offset_r": 0.0,
             "min_bear_pd_room_r": 3.0,
-            "max_stock_60d_gain_pct": 60.0,
-            "mkt_max_dd20_pct": -3.5,
-            "mkt_min_breadth50": 20.0,
-            "mkt_max_breadth50": 85.0,
-        },
-    },
-    {
-        "id": "vishwamitra",
-        "name": "Rishi Vishwamitra (ऋषि विश्वामित्र)",
-        "title": "The Fearless Seeker (Rank 5)",
-        "track_record": "+104.1R (4.5Y) | +5.9R (1Y Bear) | 40.4% WR | 3.0% 1Y MaxDD",
-        "params": {
-            "min_sl_pct": 5.0,
-            "max_sl_pct": 8.0,
-            "tp1_r_mult": 3.0,
-            "tp2_r_mult": 8.0,
-            "partial_take_pct": 0.5,
-            "trade_timeout": 60,
-            "require_sma_trend": True,
-            "conditional_BE": False,
-            "min_bear_pd_room_r": 2.0,
             "max_stock_60d_gain_pct": 60.0,
             "mkt_max_dd20_pct": -3.5,
             "mkt_min_breadth50": 20.0,
@@ -154,21 +121,73 @@ SAPTARISHI = [
         },
     },
     {
-        "id": "jamadagni",
-        "name": "Rishi Jamadagni (ऋषि जमदग्नि)",
-        "title": "The Discerning Warrior (Rank 6)",
-        "track_record": "+99.0R (4.5Y) | +4.5R (1Y Bear) | 47.9% WR | 3.0% 1Y MaxDD",
+        "id": "bharadwaja",
+        "name": "Rishi Bharadwaja (ऋषि भारद्वाज)",
+        "title": "The Crash Shield Specialist (Rank 4 — Fee-Offset OB_BE +0.2R)",
+        "strategy": "OB_BE",
+        "track_record": "+13.5% 1Y Bear ROI (1.4% DD) | +63.0% 4.5Y ROI | 58.4% WR | +88.2R",
         "params": {
             "min_sl_pct": 5.0,
-            "max_sl_pct": 8.0,
-            "tp1_r_mult": 2.0,
-            "tp2_r_mult": 8.0,
+            "max_sl_pct": 7.0,
+            "sl_buffer_atr_multiplier": 0.25,
+            "tp1_r_mult": 1.5,
+            "tp2_r_mult": 4.0,
             "partial_take_pct": 0.5,
             "trade_timeout": 60,
             "require_sma_trend": True,
             "conditional_BE": False,
-            "min_bear_pd_room_r": 2.0,
+            "be_offset_r": 0.2,
+            "min_bear_pd_room_r": 3.0,
             "max_stock_60d_gain_pct": 60.0,
+            "mkt_max_dd20_pct": -4.5,
+            "mkt_min_breadth50": 20.0,
+            "mkt_max_breadth50": 85.0,
+        },
+    },
+    {
+        "id": "vishwamitra",
+        "name": "Rishi Vishwamitra (ऋषि विश्वामित्र)",
+        "title": "The Rejection Block Master (Rank 5 — Up-Close OB_Part)",
+        "strategy": "OB_Part",
+        "track_record": "59.4% WR | 5.0% MaxDD (4.5Y) | +59.6% 4.5Y ROI | +9.0% 1Y Bear ROI",
+        "params": {
+            "min_sl_pct": 4.5,
+            "max_sl_pct": 7.0,
+            "sl_buffer_atr_multiplier": 0.25,
+            "tp1_r_mult": 1.5,
+            "tp2_r_mult": 4.0,
+            "partial_take_pct": 0.35,
+            "trade_timeout": 60,
+            "require_sma_trend": True,
+            "conditional_BE": False,
+            "be_offset_r": 0.2,
+            "ob_polarity": "up",
+            "min_bear_pd_room_r": 3.0,
+            "max_stock_60d_gain_pct": 60.0,
+            "mkt_max_dd20_pct": -4.5,
+            "mkt_min_breadth50": 20.0,
+            "mkt_max_breadth50": 85.0,
+        },
+    },
+    {
+        "id": "jamadagni",
+        "name": "Rishi Jamadagni (ऋषि जमदग्नि)",
+        "title": "The Anti-Chase Runner (Rank 6 — Strict 50% Cap OB_BE 5.0R)",
+        "strategy": "OB_BE",
+        "track_record": "+77.2% 4.5Y ROI (8.2% DD) | +5.2% 1Y Bear ROI | +93.2R Net",
+        "params": {
+            "min_sl_pct": 4.5,
+            "max_sl_pct": 8.0,
+            "sl_buffer_atr_multiplier": 0.0,
+            "tp1_r_mult": 1.5,
+            "tp2_r_mult": 5.0,
+            "partial_take_pct": 0.5,
+            "trade_timeout": 60,
+            "require_sma_trend": True,
+            "conditional_BE": False,
+            "be_offset_r": 0.0,
+            "min_bear_pd_room_r": 3.0,
+            "max_stock_60d_gain_pct": 50.0,
             "mkt_max_dd20_pct": -3.5,
             "mkt_min_breadth50": 20.0,
             "mkt_max_breadth50": 80.0,
@@ -177,22 +196,25 @@ SAPTARISHI = [
     {
         "id": "gautama",
         "name": "Rishi Gautama (ऋषि गौतम)",
-        "title": "The Patient Sage (Rank 7)",
-        "track_record": "+89.1R (4.5Y) | +5.5R (1Y Bear) | 55.9% WR | 3.0% 1Y MaxDD",
+        "title": "The Clean Scalper (Rank 7 — Single-Target OB_TP1 3.0R)",
+        "strategy": "OB_TP1",
+        "track_record": "+107.8R Net | +64.5% 4.5Y ROI | +1.3% 1Y Bear ROI | 46.6% WR",
         "params": {
-            "min_sl_pct": 5.0,
-            "max_sl_pct": 8.0,
-            "tp1_r_mult": 1.5,
-            "tp2_r_mult": 8.0,
+            "min_sl_pct": 4.5,
+            "max_sl_pct": 7.0,
+            "sl_buffer_atr_multiplier": 0.0,
+            "tp1_r_mult": 3.0,
+            "tp2_r_mult": 4.0,
             "partial_take_pct": 0.5,
-            "trade_timeout": 60,
+            "trade_timeout": 45,
             "require_sma_trend": True,
             "conditional_BE": False,
-            "min_bear_pd_room_r": 2.0,
+            "be_offset_r": 0.0,
+            "min_bear_pd_room_r": 3.0,
             "max_stock_60d_gain_pct": 60.0,
             "mkt_max_dd20_pct": -3.5,
             "mkt_min_breadth50": 20.0,
-            "mkt_max_breadth50": 80.0,
+            "mkt_max_breadth50": 85.0,
         },
     },
 ]
@@ -340,8 +362,9 @@ def scan_saptarishi_recommendations(
         ltp = float(df.at[n - 1, "Close"])
         start_bar = max(20, n - lookback_bars)
         for rishi, p in rishi_params:
+            strat = rishi.get("strategy", "OB_Part")
             for b_idx in range(start_bar, n):
-                sig_list = detector.get_ob_signals(b_idx, ["OB_Part"], params=p)
+                sig_list = detector.get_ob_signals(b_idx, [strat], params=p)
                 for s in sig_list:
                     if s.get("direction") != "LONG":
                         continue
@@ -384,6 +407,9 @@ def scan_saptarishi_recommendations(
 
                     symbol_setups[key]["rishi_targets"][rishi["id"]] = {
                         "name": rishi["name"],
+                        "strategy": strat,
+                        "sl": round(sl_price, 2),
+                        "be_offset_r": p.be_offset_r,
                         "tp1": round(s["tp1"], 2),
                         "tp2": round(s["tp2"], 2),
                         "tp1_r": rishi["params"]["tp1_r_mult"],
@@ -448,7 +474,13 @@ def send_daily_report(
         # List endorsing Rishis
         approvals = []
         for rid, target_info in item["rishi_targets"].items():
-            approvals.append(f"• <b>{target_info['name']}</b> (TP1: Rs {target_info['tp1']}, TP2: Rs {target_info['tp2']})")
+            strat_tag = target_info.get("strategy", "OB_Part")
+            be_note = f"+{target_info['be_offset_r']}R BE" if target_info.get("be_offset_r", 0) > 0 else "BE"
+            sl_val = target_info.get("sl", item["sl"])
+            if strat_tag == "OB_TP1":
+                approvals.append(f"• <b>{target_info['name']}</b> [OB_TP1] (SL: Rs {sl_val}, Target: Rs {target_info['tp1']})")
+            else:
+                approvals.append(f"• <b>{target_info['name']}</b> [{strat_tag}/{be_note}] (SL: Rs {sl_val}, TP1: Rs {target_info['tp1']}, TP2: Rs {target_info['tp2']})")
         approvals_str = "\n".join(approvals)
 
         # Standard targets (using Rank 1 Vashistha if present, else first available)

@@ -162,8 +162,10 @@ def run_and_plot_window(
     for idx, (rishi, trades) in enumerate(rishi_trades):
         res = simulate_portfolio_window(trades, start_date, END_DATE)
         short_name = rishi["name"].split(" (")[0]
+        strat = rishi.get("strategy", "OB_Part")
         summary_rows.append({
             "Saptarishi": short_name,
+            "Strategy": strat,
             "Trades": res["trades"],
             "Wins": res["wins"],
             "WR%": res["wr"],
@@ -182,7 +184,7 @@ def run_and_plot_window(
             where="post",
             linewidth=2.2,
             color=colors[idx % len(colors)],
-            label=f"{short_name}: Rs {res['net_pnl']:+,.0f} ({res['roi_pct']:+.1f}%, {res['trades']}t, DD {res['max_dd_pct']:.1f}%)",
+            label=f"{short_name} [{strat}]: Rs {res['net_pnl']:+,.0f} ({res['roi_pct']:+.1f}%, {res['trades']}t, DD {res['max_dd_pct']:.1f}%)",
         )
 
     ax.axhline(0, color="black", linestyle="--", linewidth=1.0, alpha=0.6, label="Breakeven (Rs 10,00,000)")
@@ -216,11 +218,12 @@ def main():
 
     rishi_trades: List[Tuple[Dict[str, Any], List[backtester.BTTrade]]] = []
     for rishi in SAPTARISHI:
+        strat = rishi.get("strategy", "OB_Part")
         p = replace(backtester.BacktestParams(), include_fees_and_tax=True, **rishi["params"])
         all_trades = []
         for sym, df in datasets:
             trades = backtester.run_backtest_single(
-                df, sym, strategies=["OB_Part"], params=p, market_regime=market_regime
+                df, sym, strategies=[strat], params=p, market_regime=market_regime
             )
             for t in trades:
                 if t.filled and t.closed and t.direction == "LONG":

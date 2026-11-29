@@ -75,12 +75,15 @@ class BacktestParams:
     require_sma_trend: bool = False
     min_volume_20d: float = 0.0
 
-    # ICT Crash-Resilience Filters (0 / 100 defaults keep legacy runs unchanged)
+    # ICT Crash-Resilience Filters (0 / 100 / False / "all" defaults keep legacy runs unchanged)
     min_bear_pd_room_r: float = 0.0
     max_stock_60d_gain_pct: float = 0.0
     mkt_max_dd20_pct: float = 0.0
     mkt_min_breadth50: float = 0.0
     mkt_max_breadth50: float = 100.0
+    be_offset_r: float = 0.0
+    ob_polarity: str = "all"
+    require_true_hh_hl: bool = False
 
     # R-Multiples
     tp1_r_mult: float = 1.5
@@ -344,6 +347,7 @@ class BTOrderBlock:
     signal_bar: int
     mitigated: bool = False
     mitigated_at: int = -1
+    is_down_candle: bool = False
 
 
 @dataclass
@@ -496,11 +500,17 @@ class IncrementalDetector:
             nxt_close, nxt_open = closes[nxt_idx], opens[nxt_idx]
             
             if curr_low < prev_low and nxt_close > curr_high and nxt_close > nxt_open:
-                ob = BTOrderBlock(index=i, type="bullish", top=curr_high, bottom=curr_low, signal_bar=nxt_idx)
+                ob = BTOrderBlock(
+                    index=i, type="bullish", top=curr_high, bottom=curr_low,
+                    signal_bar=nxt_idx, is_down_candle=bool(closes[i] < opens[i]),
+                )
                 self.obs.append(ob)
                 self.active_obs.append(ob)
             if curr_high > prev_high and nxt_close < curr_low and nxt_close < nxt_open:
-                ob = BTOrderBlock(index=i, type="bearish", top=curr_high, bottom=curr_low, signal_bar=nxt_idx)
+                ob = BTOrderBlock(
+                    index=i, type="bearish", top=curr_high, bottom=curr_low,
+                    signal_bar=nxt_idx, is_down_candle=bool(closes[i] < opens[i]),
+                )
                 self.obs.append(ob)
                 self.active_obs.append(ob)
         self._processed_ob_up_to = bar_idx
@@ -623,7 +633,8 @@ class IncrementalDetector:
                         "strategy": strat, "direction": "LONG",
                         "entry": entry, "sl": sl, "ob_bottom": ob.bottom,
                         "tp1": tp1, "tp2": tp2, "tp3": tp3,
-                        "risk": risk, "signal_bar": bar_idx
+                        "risk": risk, "signal_bar": bar_idx,
+                        "ob_is_down": ob.is_down_candle,
                     })
 
             elif ob.type == "bearish" and self.trend == "downtrend":
@@ -655,7 +666,8 @@ class IncrementalDetector:
                     signals.append({
                         "strategy": strat, "direction": "SHORT",
                         "entry": entry, "sl": sl, "tp1": tp1, "tp2": tp2, "tp3": tp3,
-                        "risk": risk, "signal_bar": bar_idx
+                        "risk": risk, "signal_bar": bar_idx,
+                        "ob_is_down": ob.is_down_candle,
                     })
         return signals
 
@@ -667,7 +679,26 @@ def passes_ict_crash_filters(
     params: BacktestParams,
     market_regime: Optional[pd.DataFrame] = None,
 ) -> bool:
-    """Validate SMA trend, overhead Bearish PD Array clearance, 60d overextension, and market regime."""
+    """Validate SMA trend, structural polarity/HH-HL, liquidity, Bearish PD clearance, 60d overextension, and market regime."""
+    if params.ob_polarity == "up" and sig.get("ob_is_down"):
+        return False
+    if params.ob_polarity == "down" and not sig.get("ob_is_down"):
+        return False
+
+    if params.require_true_hh_hl:
+        shs = [s for s in detector.swings if s.type == "high" and s.confirmed_at <= bar_idx]
+        sls = [s for s in detector.swings if s.type == "low" and s.confirmed_at <= bar_idx]
+        if len(shs) < 2 or len(sls) < 2 or shs[-1].value <= shs[-2].value or sls[-1].value <= sls[-2].value:
+            return False
+
+    if params.min_volume_20d > 0:
+        if "Volume" not in detector.df.columns:
+            return False
+        v_sub = detector.df["Volume"].iloc[max(0, bar_idx - 20):bar_idx].to_numpy(dtype=float)
+        vol_avg = float(np.mean(v_sub)) if len(v_sub) > 0 else float("nan")
+        if np.isnan(vol_avg) or vol_avg < params.min_volume_20d:
+            return False
+
     bar_close = float(detector.closes[bar_idx])
     if params.require_sma_trend:
         sma50_arr = detector.df["SMA50"] if "SMA50" in detector.df.columns else None
@@ -811,13 +842,13 @@ def run_backtest_single(
                     if trade.sl_moved_to_be:
                         trade.closed, trade.exit_bar, trade.exit_price, trade.exit_reason, trade.exit_date = True, bar_idx, trade.sl, "SL_BE", bar_date
                         trade.be_stopout_reason = "SL_AFTER_MOVE"
-                        gross_r = 0.0
+                        gross_r = float(params.be_offset_r)
                     else:
                         trade.closed, trade.exit_bar, trade.exit_price, trade.exit_reason, trade.exit_date = True, bar_idx, trade.sl, "SL", bar_date
                         gross_r = -1.0
 
                     if trade.partial_exited:
-                        gross_r = (trade.partial_take_pct * params.tp1_r_mult) + ((1.0 - trade.partial_take_pct) * (0.0 if trade.sl_moved_to_be else -1.0))
+                        gross_r = (trade.partial_take_pct * params.tp1_r_mult) + ((1.0 - trade.partial_take_pct) * (float(params.be_offset_r) if trade.sl_moved_to_be else -1.0))
 
                     apply_trade_costs(trade, gross_r, trade.exit_price, params)
 
@@ -827,9 +858,12 @@ def run_backtest_single(
                     tp2_hit = (bar_high >= trade.tp2) if is_long else (bar_low <= trade.tp2)
                     tp3_hit = (bar_high >= trade.tp3) if is_long else (bar_low <= trade.tp3)
 
-                    if tp3_hit: trade.tp1_hit = trade.tp2_hit = trade.tp3_hit = True
-                    elif tp2_hit: trade.tp1_hit = trade.tp2_hit = True
-                    elif tp1_hit: trade.tp1_hit = True
+                    if tp1_hit:
+                        trade.tp1_hit = True
+                    if tp2_hit:
+                        trade.tp2_hit = True
+                    if tp3_hit:
+                        trade.tp3_hit = True
 
                     # Apply ablation rules when TP1 is hit
                     if tp1_hit and not trade.closed:
@@ -868,9 +902,13 @@ def run_backtest_single(
                             be_allowed = be_allowed and vol_ok and inst_ok and rsi_ok
 
                         if be_allowed:
-                            # record pre-move SL and move to BE
+                            # record pre-move SL and move to BE (plus optional fee-offset R)
                             trade.sl_before_move = trade.sl if trade.sl_before_move == 0.0 else trade.sl_before_move
-                            trade.sl = trade.fill_price
+                            if params.be_offset_r > 0:
+                                offset = params.be_offset_r * trade.risk
+                                trade.sl = round(trade.fill_price + offset, 2) if is_long else round(trade.fill_price - offset, 2)
+                            else:
+                                trade.sl = trade.fill_price
                             trade.sl_moved_to_be = True
                             trade.sl_moved_bar = bar_idx
                             trade.sl_after_move = trade.sl
@@ -936,22 +974,12 @@ def run_backtest_single(
                 continue
             if strat in open_trades: continue
             
-            # Check SMA trend, ICT PD Array clearance, 60d overextension, and market regime
+            # Check structural, SMA trend, liquidity, ICT PD Array clearance, 60d overextension, and market regime
             if not passes_ict_crash_filters(
                 detector, bar_idx, bar_date_norm, sig, params, market_regime=market_regime
             ):
                 continue
 
-            # Check Minimum Volume filter
-            if params.min_volume_20d > 0:
-                if volumes is None:
-                    continue
-                v_start = max(0, bar_idx - 20)
-                v_sub = volumes[v_start:bar_idx]
-                vol_avg = float(np.mean(v_sub)) if len(v_sub) > 0 else float("nan")
-                if np.isnan(vol_avg) or vol_avg < params.min_volume_20d:
-                    continue
-                    
             if should_skip_date(bar_date, excluded_dates) or should_skip_date(bar_date_norm, excluded_dates):
                 continue
             if params.weekly_bias:
