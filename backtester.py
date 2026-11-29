@@ -75,6 +75,13 @@ class BacktestParams:
     require_sma_trend: bool = False
     min_volume_20d: float = 0.0
 
+    # ICT Crash-Resilience Filters (0 / 100 defaults keep legacy runs unchanged)
+    min_bear_pd_room_r: float = 0.0
+    max_stock_60d_gain_pct: float = 0.0
+    mkt_max_dd20_pct: float = 0.0
+    mkt_min_breadth50: float = 0.0
+    mkt_max_breadth50: float = 100.0
+
     # R-Multiples
     tp1_r_mult: float = 1.5
     tp2_r_mult: float = 3.0
@@ -205,6 +212,43 @@ def should_skip_date(bar_date: str, excluded_dates: Optional[set]) -> bool:
         return False
     normalized = normalize_date_value(bar_date)
     return bar_date in excluded_dates or normalized in excluded_dates
+
+
+def compute_market_regime(datasets: Dict[str, pd.DataFrame]) -> pd.DataFrame:
+    """Compute zero-lookahead NEPSE equal-weighted index drawdown and market breadth.
+
+    Returns a DataFrame indexed by normalized date string (YYYY/MM/DD) with columns:
+    mkt_idx, mkt_dd20, breadth20, breadth50.
+    """
+    closes_dict: Dict[str, pd.Series] = {}
+    for sym, df in datasets.items():
+        if df is None or len(df) < 30 or "Date" not in df.columns or "Close" not in df.columns:
+            continue
+        norm_dates = df["Date"].astype(str).map(normalize_date_value)
+        series = pd.Series(df["Close"].to_numpy(dtype=float), index=norm_dates)
+        series = series[~series.index.duplicated(keep="last")]
+        closes_dict[sym] = series
+
+    if not closes_dict:
+        return pd.DataFrame(columns=["mkt_idx", "mkt_dd20", "breadth20", "breadth50"])
+
+    panel = pd.DataFrame(closes_dict).sort_index()
+    mkt_ret = panel.pct_change(fill_method=None).mean(axis=1).fillna(0.0)
+    mkt_idx = (1.0 + mkt_ret).cumprod() * 1000.0
+    mkt_dd20 = (mkt_idx / mkt_idx.rolling(20, min_periods=1).max() - 1.0) * 100.0
+
+    active = panel.notna().sum(axis=1).replace(0, np.nan)
+    st_sma20 = panel.rolling(20, min_periods=15).mean()
+    st_sma50 = panel.rolling(50, min_periods=30).mean()
+    breadth20 = ((panel > st_sma20).sum(axis=1) / active * 100.0).fillna(0.0)
+    breadth50 = ((panel > st_sma50).sum(axis=1) / active * 100.0).fillna(0.0)
+
+    return pd.DataFrame({
+        "mkt_idx": mkt_idx,
+        "mkt_dd20": mkt_dd20,
+        "breadth20": breadth20,
+        "breadth50": breadth50,
+    })
 
 
 def broker_commission_rate(transaction_value: float, params: BacktestParams) -> float:
@@ -531,6 +575,15 @@ class IncrementalDetector:
             return None
         return min(candidates, key=lambda x: x[0]) if is_long else max(candidates, key=lambda x: x[0])
 
+    def get_nearest_bear_pd_above(self, price: float) -> Optional[float]:
+        """Return the bottom of the closest unmitigated Bearish FVG or Bearish OB above price."""
+        candidates = [
+            f.bottom for f in self.active_fvgs if f.type == "bearish" and f.bottom > price
+        ] + [
+            o.bottom for o in self.active_obs if o.type == "bearish" and o.bottom > price
+        ]
+        return min(candidates) if candidates else None
+
     def get_ob_signals(self, bar_idx: int, strategies: List[str], params: Optional[BacktestParams] = None) -> List[dict]:
         params = params or BacktestParams()
         signals = []
@@ -568,7 +621,8 @@ class IncrementalDetector:
                         
                     signals.append({
                         "strategy": strat, "direction": "LONG",
-                        "entry": entry, "sl": sl, "tp1": tp1, "tp2": tp2, "tp3": tp3,
+                        "entry": entry, "sl": sl, "ob_bottom": ob.bottom,
+                        "tp1": tp1, "tp2": tp2, "tp3": tp3,
                         "risk": risk, "signal_bar": bar_idx
                     })
 
@@ -605,8 +659,75 @@ class IncrementalDetector:
                     })
         return signals
 
+def passes_ict_crash_filters(
+    detector: IncrementalDetector,
+    bar_idx: int,
+    bar_date_norm: str,
+    sig: dict,
+    params: BacktestParams,
+    market_regime: Optional[pd.DataFrame] = None,
+) -> bool:
+    """Validate SMA trend, overhead Bearish PD Array clearance, 60d overextension, and market regime."""
+    bar_close = float(detector.closes[bar_idx])
+    if params.require_sma_trend:
+        sma50_arr = detector.df["SMA50"] if "SMA50" in detector.df.columns else None
+        sma200_arr = detector.df["SMA200"] if "SMA200" in detector.df.columns else None
+        if sma50_arr is None or sma200_arr is None:
+            return False
+        sma50 = float(sma50_arr.iloc[bar_idx])
+        sma200 = float(sma200_arr.iloc[bar_idx])
+        if np.isnan(sma50) or np.isnan(sma200):
+            return False
+        if sig.get("direction") == "LONG" and not (bar_close > sma50 and sma50 > sma200):
+            return False
+        if sig.get("direction") == "SHORT" and not (bar_close < sma50 and sma50 < sma200):
+            return False
+
+    if sig.get("direction") == "LONG":
+        if params.min_bear_pd_room_r > 0:
+            nearest_bear = detector.get_nearest_bear_pd_above(bar_close)
+            if nearest_bear is not None and sig.get("risk", 0.0) > 0:
+                room_r = (nearest_bear - sig["entry"]) / sig["risk"]
+                if room_r < params.min_bear_pd_room_r:
+                    return False
+
+        if params.max_stock_60d_gain_pct > 0:
+            base_idx = max(0, bar_idx - 60)
+            base_close = float(detector.closes[base_idx])
+            if base_close > 0:
+                gain_60d = (bar_close / base_close - 1.0) * 100.0
+                if gain_60d > params.max_stock_60d_gain_pct:
+                    return False
+
+        uses_regime = (
+            params.mkt_max_dd20_pct < 0
+            or params.mkt_min_breadth50 > 0
+            or params.mkt_max_breadth50 < 100.0
+        )
+        if uses_regime and market_regime is not None and not market_regime.empty:
+            if bar_date_norm not in market_regime.index:
+                return False
+            reg = market_regime.loc[bar_date_norm]
+            dd20 = float(reg["mkt_dd20"])
+            b50 = float(reg["breadth50"])
+            if params.mkt_max_dd20_pct < 0 and (np.isnan(dd20) or dd20 < params.mkt_max_dd20_pct):
+                return False
+            if params.mkt_min_breadth50 > 0 and (np.isnan(b50) or b50 < params.mkt_min_breadth50):
+                return False
+            if params.mkt_max_breadth50 < 100.0 and (np.isnan(b50) or b50 > params.mkt_max_breadth50):
+                return False
+
+    return True
+
+
 # ── Walk-Forward Engine ───────────────────────────────────────────────────────
-def run_backtest_single(df: pd.DataFrame, symbol: str, strategies: List[str], params: Optional[BacktestParams] = None) -> List[BTTrade]:
+def run_backtest_single(
+    df: pd.DataFrame,
+    symbol: str,
+    strategies: List[str],
+    params: Optional[BacktestParams] = None,
+    market_regime: Optional[pd.DataFrame] = None,
+) -> List[BTTrade]:
     params = params or BacktestParams()
     n = len(df)
     if n < WARMUP_BARS + 5: return []
@@ -623,8 +744,6 @@ def run_backtest_single(df: pd.DataFrame, symbol: str, strategies: List[str], pa
     closes = detector.closes
     dates = df["Date"].astype(str).to_numpy()
     volumes = df["Volume"].to_numpy(dtype=float) if "Volume" in df.columns else None
-    sma50_arr = df["SMA50"].to_numpy(dtype=float) if "SMA50" in df.columns else None
-    sma200_arr = df["SMA200"].to_numpy(dtype=float) if "SMA200" in df.columns else None
     atrs = detector.atrs
     rsis = detector.rsis
 
@@ -817,18 +936,11 @@ def run_backtest_single(df: pd.DataFrame, symbol: str, strategies: List[str], pa
                 continue
             if strat in open_trades: continue
             
-            # Check SMA trend filter
-            if params.require_sma_trend:
-                if sma50_arr is None or sma200_arr is None:
-                    continue
-                sma50 = sma50_arr[bar_idx]
-                sma200 = sma200_arr[bar_idx]
-                if np.isnan(sma50) or np.isnan(sma200):
-                    continue
-                if sig["direction"] == "LONG" and not (bar_close > sma50 and sma50 > sma200):
-                    continue
-                if sig["direction"] == "SHORT" and not (bar_close < sma50 and sma50 < sma200):
-                    continue
+            # Check SMA trend, ICT PD Array clearance, 60d overextension, and market regime
+            if not passes_ict_crash_filters(
+                detector, bar_idx, bar_date_norm, sig, params, market_regime=market_regime
+            ):
+                continue
 
             # Check Minimum Volume filter
             if params.min_volume_20d > 0:

@@ -3,9 +3,10 @@ NEPSE SMC Saptarishi Daily Pipeline (5:00 PM Automation)
 =========================================================
 Runs daily at 5:00 PM NPT:
 1. Refreshes/appends daily NEPSE price data using the scraper.
-2. Scans all 382 symbols across the 7 strictly profitable Saptarishi strategists.
-3. Formats entry range, stop loss, TP1, and TP2 targets.
-4. Sends real-time recommendations directly to Telegram.
+2. Computes the point-in-time ICT Market Regime (DD20 crash guard + Breadth > SMA50).
+3. Scans active NEPSE equities across the 7 Crash-Resilient Saptarishi strategists.
+4. Formats entry range, stop loss (4.5%-8% capped), TP1, and TP2 targets.
+5. Sends real-time recommendations & regime shield status directly to Telegram.
 
 Usage:
     python daily_saptarishi_pipeline.py                 # Runs scheduler waiting for 17:00 daily
@@ -21,7 +22,7 @@ import argparse
 import subprocess
 from datetime import datetime, date, timezone, timedelta
 from pathlib import Path
-from typing import List, Dict, Any, Tuple
+from typing import List, Dict, Any, Tuple, Optional
 from dataclasses import replace
 
 import json
@@ -45,111 +46,153 @@ TELEGRAM_BOT_TOKEN = "6578694344:AAGKwvfmwOK5FTG5ue3PJHVbHf3LWLsMtuY"
 TELEGRAM_CHAT_ID = "800851598"
 DAILY_RUN_TIME = "17:00"  # 5:00 PM daily after NEPSE close
 
-# ─── The 7 Saptarishi Strategists ─────────────────────────────────────────────
+# ─── The 7 Crash-Resilient ICT Saptarishi Strategists ─────────────────────────
 SAPTARISHI = [
     {
         "id": "vashistha",
         "name": "Rishi Vashistha (ऋषि वशिष्ठ)",
         "title": "The Supreme Master (Rank 1)",
-        "track_record": "+39.92R net | 27.1% WR",
+        "track_record": "+115.0R (4.5Y) | +5.9R (1Y Bear) | 41.4% WR | 3.9% 1Y MaxDD",
         "params": {
             "min_sl_pct": 5.0,
-            "tp1_r_mult": 3.0,
-            "tp2_r_mult": 8.0,
-            "partial_take_pct": 0.5,
-            "trade_timeout": 60,
-            "require_sma_trend": True,
-            "conditional_BE": True,
-        },
-    },
-    {
-        "id": "vishwamitra",
-        "name": "Rishi Vishwamitra (ऋषि विश्वामित्र)",
-        "title": "The Fearless Seeker (Rank 2)",
-        "track_record": "+35.44R net | 26.9% WR",
-        "params": {
-            "min_sl_pct": 5.0,
+            "max_sl_pct": 8.0,
             "tp1_r_mult": 3.0,
             "tp2_r_mult": 8.0,
             "partial_take_pct": 0.5,
             "trade_timeout": 60,
             "require_sma_trend": True,
             "conditional_BE": False,
+            "min_bear_pd_room_r": 3.0,
+            "max_stock_60d_gain_pct": 60.0,
+            "mkt_max_dd20_pct": -3.5,
+            "mkt_min_breadth50": 20.0,
+            "mkt_max_breadth50": 85.0,
+        },
+    },
+    {
+        "id": "atri",
+        "name": "Rishi Atri (ऋषि अत्रि)",
+        "title": "The Precision Hunter (Rank 2)",
+        "track_record": "+161.7R (4.5Y) | +5.1R (1Y Bear) | 50.3% WR | 3.3% 1Y MaxDD",
+        "params": {
+            "min_sl_pct": 4.5,
+            "max_sl_pct": 8.0,
+            "tp1_r_mult": 2.5,
+            "tp2_r_mult": 8.0,
+            "partial_take_pct": 0.5,
+            "trade_timeout": 60,
+            "require_sma_trend": True,
+            "conditional_BE": False,
+            "min_bear_pd_room_r": 3.0,
+            "max_stock_60d_gain_pct": 60.0,
+            "mkt_max_dd20_pct": -3.5,
+            "mkt_min_breadth50": 20.0,
+            "mkt_max_breadth50": 85.0,
         },
     },
     {
         "id": "agastya",
         "name": "Rishi Agastya (ऋषि अगस्त्य)",
         "title": "The Ocean-Drinker (Rank 3)",
-        "track_record": "+28.08R net | 32.9% WR",
+        "track_record": "+107.8R (4.5Y) | +6.4R (1Y Bear) | 50.0% WR | 2.3% 1Y MaxDD",
         "params": {
             "min_sl_pct": 5.0,
-            "tp1_r_mult": 2.0,
-            "tp2_r_mult": 8.0,
-            "partial_take_pct": 0.5,
-            "trade_timeout": 60,
-            "require_sma_trend": True,
-            "conditional_BE": True,
-        },
-    },
-    {
-        "id": "bharadwaja",
-        "name": "Rishi Bharadwaja (ऋषि भारद्वाज)",
-        "title": "The Golden Harmonizer (Rank 4)",
-        "track_record": "+24.72R net | 39.0% WR (Highest Consistency)",
-        "params": {
-            "min_sl_pct": 5.0,
-            "tp1_r_mult": 1.5,
-            "tp2_r_mult": 8.0,
-            "partial_take_pct": 0.5,
-            "trade_timeout": 60,
-            "require_sma_trend": True,
-            "conditional_BE": True,
-        },
-    },
-    {
-        "id": "atri",
-        "name": "Rishi Atri (ऋषि अत्रि)",
-        "title": "The Seer of Light (Rank 5)",
-        "track_record": "+19.45R net | 27.0% WR",
-        "params": {
-            "min_sl_pct": 3.0,
-            "tp1_r_mult": 3.0,
-            "tp2_r_mult": 8.0,
-            "partial_take_pct": 0.5,
-            "trade_timeout": 60,
-            "require_sma_trend": True,
-            "conditional_BE": True,
-        },
-    },
-    {
-        "id": "jamadagni",
-        "name": "Rishi Jamadagni (ऋषि जमदग्नि)",
-        "title": "The Discerning Warrior (Rank 6)",
-        "track_record": "+12.17R net | 33.4% WR",
-        "params": {
-            "min_sl_pct": 5.0,
+            "max_sl_pct": 8.0,
             "tp1_r_mult": 2.0,
             "tp2_r_mult": 8.0,
             "partial_take_pct": 0.5,
             "trade_timeout": 60,
             "require_sma_trend": True,
             "conditional_BE": False,
+            "min_bear_pd_room_r": 3.0,
+            "max_stock_60d_gain_pct": 60.0,
+            "mkt_max_dd20_pct": -3.5,
+            "mkt_min_breadth50": 20.0,
+            "mkt_max_breadth50": 85.0,
+        },
+    },
+    {
+        "id": "bharadwaja",
+        "name": "Rishi Bharadwaja (ऋषि भारद्वाज)",
+        "title": "The Golden Harmonizer (Rank 4 — Highest WR)",
+        "track_record": "+107.1R (4.5Y) | +7.2R (1Y Bear) | 57.7% WR | 1.4% 1Y MaxDD",
+        "params": {
+            "min_sl_pct": 5.0,
+            "max_sl_pct": 8.0,
+            "tp1_r_mult": 1.5,
+            "tp2_r_mult": 8.0,
+            "partial_take_pct": 0.5,
+            "trade_timeout": 60,
+            "require_sma_trend": True,
+            "conditional_BE": False,
+            "min_bear_pd_room_r": 3.0,
+            "max_stock_60d_gain_pct": 60.0,
+            "mkt_max_dd20_pct": -3.5,
+            "mkt_min_breadth50": 20.0,
+            "mkt_max_breadth50": 85.0,
+        },
+    },
+    {
+        "id": "vishwamitra",
+        "name": "Rishi Vishwamitra (ऋषि विश्वामित्र)",
+        "title": "The Fearless Seeker (Rank 5)",
+        "track_record": "+104.1R (4.5Y) | +5.9R (1Y Bear) | 40.4% WR | 3.0% 1Y MaxDD",
+        "params": {
+            "min_sl_pct": 5.0,
+            "max_sl_pct": 8.0,
+            "tp1_r_mult": 3.0,
+            "tp2_r_mult": 8.0,
+            "partial_take_pct": 0.5,
+            "trade_timeout": 60,
+            "require_sma_trend": True,
+            "conditional_BE": False,
+            "min_bear_pd_room_r": 2.0,
+            "max_stock_60d_gain_pct": 60.0,
+            "mkt_max_dd20_pct": -3.5,
+            "mkt_min_breadth50": 20.0,
+            "mkt_max_breadth50": 80.0,
+        },
+    },
+    {
+        "id": "jamadagni",
+        "name": "Rishi Jamadagni (ऋषि जमदग्नि)",
+        "title": "The Discerning Warrior (Rank 6)",
+        "track_record": "+99.0R (4.5Y) | +4.5R (1Y Bear) | 47.9% WR | 3.0% 1Y MaxDD",
+        "params": {
+            "min_sl_pct": 5.0,
+            "max_sl_pct": 8.0,
+            "tp1_r_mult": 2.0,
+            "tp2_r_mult": 8.0,
+            "partial_take_pct": 0.5,
+            "trade_timeout": 60,
+            "require_sma_trend": True,
+            "conditional_BE": False,
+            "min_bear_pd_room_r": 2.0,
+            "max_stock_60d_gain_pct": 60.0,
+            "mkt_max_dd20_pct": -3.5,
+            "mkt_min_breadth50": 20.0,
+            "mkt_max_breadth50": 80.0,
         },
     },
     {
         "id": "gautama",
         "name": "Rishi Gautama (ऋषि गौतम)",
         "title": "The Patient Sage (Rank 7)",
-        "track_record": "+2.85R net | 33.7% WR",
+        "track_record": "+89.1R (4.5Y) | +5.5R (1Y Bear) | 55.9% WR | 3.0% 1Y MaxDD",
         "params": {
-            "min_sl_pct": 3.0,
-            "tp1_r_mult": 2.0,
+            "min_sl_pct": 5.0,
+            "max_sl_pct": 8.0,
+            "tp1_r_mult": 1.5,
             "tp2_r_mult": 8.0,
             "partial_take_pct": 0.5,
             "trade_timeout": 60,
             "require_sma_trend": True,
-            "conditional_BE": True,
+            "conditional_BE": False,
+            "min_bear_pd_room_r": 2.0,
+            "max_stock_60d_gain_pct": 60.0,
+            "mkt_max_dd20_pct": -3.5,
+            "mkt_min_breadth50": 20.0,
+            "mkt_max_breadth50": 80.0,
         },
     },
 ]
@@ -216,13 +259,11 @@ def load_symbol_names() -> Dict[str, str]:
     return {}
 
 
-# ─── Step 2: Saptarishi Scan ──────────────────────────────────────────────────
-def scan_saptarishi_recommendations(lookback_bars: int = 3) -> Dict[str, Any]:
-    """Scans NEPSE symbols in symbol_names.json across the 7 Saptarishi strategists."""
+def load_equity_datasets() -> Tuple[List[Tuple[str, pd.DataFrame]], pd.DataFrame]:
+    """Load filtered NEPSE equity datasets and compute the point-in-time market regime."""
     symbol_names = load_symbol_names()
-    print(f"\n[Step 2/3] Scanning {len(symbol_names) or 'all'} NEPSE symbols across 7 Saptarishi Strategists...")
     csv_files = sorted(CSV_DIR.glob("*.csv"))
-    datasets = []
+    datasets: List[Tuple[str, pd.DataFrame]] = []
     for fp in csv_files:
         sym = get_symbol(fp)
         if symbol_names and sym.upper() not in symbol_names:
@@ -231,64 +272,106 @@ def scan_saptarishi_recommendations(lookback_bars: int = 3) -> Dict[str, Any]:
         if df is not None and len(df) >= 30:
             df = df.drop_duplicates(subset=["Date"], keep="last").reset_index(drop=True)
             datasets.append((sym, df))
+    market_regime = backtester.compute_market_regime(dict(datasets))
+    return datasets, market_regime
 
-    print(f"Loaded {len(datasets)} active datasets.")
 
-    # We collect candidate setups grouped by symbol
-    # symbol -> dict of setup info + list of recommending rishis
+def summarize_latest_regime(market_regime: pd.DataFrame, universe_size: int) -> Dict[str, Any]:
+    """Summarize latest market regime state for console logging and Telegram weather banner."""
+    if market_regime is None or market_regime.empty:
+        return {
+            "date": "N/A", "dd20": 0.0, "b50": 0.0, "b20": 0.0,
+            "state": "UNKNOWN", "badge": "⚪ Market Regime Unavailable",
+            "universe_size": universe_size,
+        }
+    latest_date = str(market_regime.index[-1])
+    row = market_regime.iloc[-1]
+    dd20 = float(row["mkt_dd20"])
+    b50 = float(row["breadth50"])
+    b20 = float(row["breadth20"])
+
+    if dd20 < -3.5:
+        state = "CRASH_SHIELD"
+        badge = f"🛡️ CRASH SHIELD ACTIVE — Index {dd20:.2f}% from 20d peak (&lt; -3.5%)"
+    elif b50 < 20.0:
+        state = "BEAR_DEPTH"
+        badge = f"🔴 BEAR BREADTH SHIELD — Only {b50:.1f}% stocks &gt; SMA50 (&lt; 20%)"
+    elif b50 > 85.0:
+        state = "EUPHORIA_CAP"
+        badge = f"🟠 EUPHORIA DISTRIBUTION SHIELD — {b50:.1f}% stocks &gt; SMA50 (&gt; 85%)"
+    else:
+        state = "GOLDILOCKS"
+        badge = f"🟢 GOLDILOCKS BULL REGIME — DD20: {dd20:.2f}% | Breadth50: {b50:.1f}%"
+
+    return {
+        "date": latest_date,
+        "dd20": round(dd20, 2),
+        "b50": round(b50, 1),
+        "b20": round(b20, 1),
+        "state": state,
+        "badge": badge,
+        "universe_size": universe_size,
+    }
+
+
+# ─── Step 2: Saptarishi Scan ──────────────────────────────────────────────────
+def scan_saptarishi_recommendations(
+    lookback_bars: int = 3,
+    preloaded: Optional[Tuple[List[Tuple[str, pd.DataFrame]], pd.DataFrame]] = None,
+) -> Dict[str, Any]:
+    """Scans NEPSE symbols in symbol_names.json across the 7 Crash-Resilient Saptarishi strategists."""
+    datasets, market_regime = preloaded if preloaded is not None else load_equity_datasets()
+    print(f"\n[Step 2/3] Scanning {len(datasets)} active NEPSE equities across 7 Saptarishi Strategists...")
+    reg_info = summarize_latest_regime(market_regime, len(datasets))
+    print(f"Latest Market Regime ({reg_info['date']}): DD20={reg_info['dd20']:.2f}% | Breadth50={reg_info['b50']:.1f}% | Breadth20={reg_info['b20']:.1f}% -> {reg_info['state']}")
+
+    rishi_params = [
+        (rishi, replace(backtester.BacktestParams(), include_fees_and_tax=True, **rishi["params"]))
+        for rishi in SAPTARISHI
+    ]
+
     symbol_setups: Dict[str, Dict[str, Any]] = {}
+    for sym, df in datasets:
+        n = len(df)
+        detector = backtester.IncrementalDetector(df)
+        for i in range(20, n):
+            detector.update(i)
 
-    for rishi in SAPTARISHI:
-        p = replace(backtester.BacktestParams(), include_fees_and_tax=True, **rishi["params"])
-        for sym, df in datasets:
-            n = len(df)
-            detector = backtester.IncrementalDetector(df)
-            for i in range(20, n):
-                detector.update(i)
-
-            # Check recent bars
-            start_bar = max(20, n - lookback_bars)
+        ltp = float(df.at[n - 1, "Close"])
+        start_bar = max(20, n - lookback_bars)
+        for rishi, p in rishi_params:
             for b_idx in range(start_bar, n):
                 sig_list = detector.get_ob_signals(b_idx, ["OB_Part"], params=p)
                 for s in sig_list:
                     if s.get("direction") != "LONG":
                         continue
-
-                    # SMA trend confirmation
-                    sma50 = df.at[b_idx, "SMA50"] if "SMA50" in df.columns else float("nan")
-                    sma200 = df.at[b_idx, "SMA200"] if "SMA200" in df.columns else float("nan")
-                    if pd.isna(sma50) or pd.isna(sma200):
-                        continue
-                    if not (df.at[b_idx, "Close"] > sma50 and sma50 > sma200):
+                    bar_date = str(df.at[b_idx, "Date"])
+                    bar_date_norm = backtester.normalize_date_value(bar_date)
+                    if not backtester.passes_ict_crash_filters(
+                        detector, b_idx, bar_date_norm, s, p, market_regime=market_regime
+                    ):
                         continue
 
-                    # Current market price (latest bar)
-                    ltp = float(df.at[n - 1, "Close"])
                     ob_top = float(s["entry"])
-                    ob_bottom = float(s["sl"] / (1 - 0.01))  # approximate OB bottom
+                    ob_bottom = float(s.get("ob_bottom", s["sl"] / (1 - 0.01)))
                     sl_price = float(s["sl"])
                     risk = ob_top - sl_price
                     sl_pct = (risk / ob_top) * 100.0
 
-                    # Check if trade is already invalidated by current price
-                    # If price broke below SL, setup is invalidated
                     if ltp <= sl_price:
                         continue
-
-                    # Status classification
                     if ltp <= ob_top * 1.01:
                         status = "🎯 In Entry Zone"
                     elif ltp < s["tp1"]:
                         status = "⏳ Pullback Pending"
                     else:
-                        # Already hit TP1, skip new entry
                         continue
 
                     key = f"{sym}_{s['signal_bar']}"
                     if key not in symbol_setups:
                         symbol_setups[key] = {
                             "symbol": sym,
-                            "signal_date": str(df.at[b_idx, "Date"]),
+                            "signal_date": bar_date,
                             "latest_date": str(df.at[n - 1, "Date"]),
                             "ltp": ltp,
                             "ob_top": round(ob_top, 2),
@@ -311,19 +394,32 @@ def scan_saptarishi_recommendations(lookback_bars: int = 3) -> Dict[str, Any]:
 
 
 # ─── Step 3: Format & Send Telegram Report ────────────────────────────────────
-def send_daily_report(setups: Dict[str, Dict[str, Any]], scraped_success: bool = True) -> None:
+def send_daily_report(
+    setups: Dict[str, Dict[str, Any]],
+    scraped_success: bool = True,
+    regime_info: Optional[Dict[str, Any]] = None,
+) -> None:
     print(f"\n[Step 3/3] Preparing and sending Telegram recommendations...")
     now_str = datetime.now().strftime("%Y-%m-%d %I:%M %p")
+    reg_block = ""
+    if regime_info:
+        reg_block = (
+            f"{regime_info['badge']}\n"
+            f"📊 <i>Regime ({regime_info['date']}): DD20 {regime_info['dd20']:.2f}% | "
+            f"&gt;SMA50: {regime_info['b50']:.1f}% | &gt;SMA20: {regime_info['b20']:.1f}%</i>\n\n"
+        )
+    uni_n = regime_info["universe_size"] if regime_info else 270
 
     if not setups:
         msg = (
             f"🕉️ <b>NEPSE SMC Daily Saptarishi Report</b>\n"
             f"📅 <i>{now_str}</i>\n\n"
+            f"{reg_block}"
             f"🛡️ <b>Capital Preservation Active:</b>\n"
-            f"All 382 stocks were scanned across the 7 Saptarishi models. "
-            f"No order blocks met the strict 5%–3% stop loss, 8R payout, and SMA trend criteria today.\n\n"
-            f"<i>\"The highest wisdom in trading is knowing when not to swing.\"</i>\n"
-            f"✅ <b>Capital protected for the next high-conviction setup.</b>"
+            f"Scanned {uni_n} NEPSE equities across the 7 Crash-Resilient ICT Saptarishi models. "
+            f"No setups cleared both the Macro Crash Shield &amp; Overhead Bearish PD Array filters today.\n\n"
+            f"<i>\"Institutional Rule: When HTF/Market conditions don't align, sidelines for now.\"</i>\n"
+            f"✅ <b>Capital protected in cash (1.5% risk sizing, max 2/day).</b>"
         )
         send_telegram_message(msg)
         print("Sent 'Capital Preservation' message to Telegram.")
@@ -333,7 +429,9 @@ def send_daily_report(setups: Dict[str, Dict[str, Any]], scraped_success: bool =
     header = (
         f"🕉️ <b>NEPSE SMC Daily Saptarishi Recommendations</b>\n"
         f"📅 <i>Scan Time: {now_str}</i>\n"
+        f"{reg_block}"
         f"🎯 <b>Actionable Setups Found: {len(setups)}</b>\n"
+        f"⚖️ <i>Risk Guide: 1.5% account risk/trade (cap 20% slot, max 2 new/day, move SL to BE at TP1)</i>\n"
         f"────────────────────────"
     )
     send_telegram_message(header)
@@ -457,9 +555,11 @@ def run_daily_pipeline(skip_refresh: bool = False):
     else:
         print("[Step 1/3] Skipping data scrape (--skip-refresh enabled).")
 
-    setups = scan_saptarishi_recommendations(lookback_bars=3)
+    datasets, market_regime = load_equity_datasets()
+    regime_info = summarize_latest_regime(market_regime, len(datasets))
+    setups = scan_saptarishi_recommendations(lookback_bars=3, preloaded=(datasets, market_regime))
     upsert_tracked_signals(setups)
-    send_daily_report(setups, scraped_success=scraped_ok)
+    send_daily_report(setups, scraped_success=scraped_ok, regime_info=regime_info)
     print("\n[Done] Daily Saptarishi Pipeline finished successfully.")
 
 
