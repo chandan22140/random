@@ -1,0 +1,98 @@
+filename,rel_path,disposition,status,primary_family,families,duplicate_of,notes
+2022 Content.pdf,2022 Content.pdf,course,course,order_block,order_block;fvg_retest;mss;liquidity_sweep;ote_retracement;market_structure_component;pd_arrays,,Multi-topic ICT course/notes covering core concepts
+2022 mentorship ict.pdf,2022 mentorship ict.pdf,course,course,order_block,order_block;fvg_retest;mss;liquidity_sweep;ote_retracement;market_structure_component;pd_arrays,,Multi-topic ICT course/notes covering core concepts
+Advanced_Market_Structure-TTrades_edu.pdf,Advanced_Market_Structure-TTrades_edu.pdf,overlay,overlay,market_structure_component,market_structure_component;mss,,Basic & advanced STH/ITH/LTH structure component
+AMD_STD-TTrades_edu.pdf,AMD_STD-TTrades_edu.pdf,strategy,proxy,amd_session,amd_session;amd_swing;sd_projection,,Power of 3 / AMD paired with SD projection overlay
+Basic_Market_Structure-TTrades_edu.pdf,Basic_Market_Structure-TTrades_edu.pdf,overlay,overlay,market_structure_component,market_structure_component;mss,,Basic & advanced STH/ITH/LTH structure component
+BreakerBlocks-TTrades_edu (1).pdf,BreakerBlocks-TTrades_edu (1).pdf,strategy,proxy,breaker_block,breaker_block,,Failed OB after liquidity sweep
+Broadening_Formations-TTrades.pdf,Broadening_Formations-TTrades.pdf,strategy,proxy,broadening_reversal,broadening_reversal,,Expanding swing megaphone reversal
+CISD-TTrades_edu.pdf,CISD-TTrades_edu.pdf,strategy,proxy,cisd,cisd,,Opposing delivery-leg open break
+Daily_Bias-TTrades_edu.pdf,Daily_Bias-TTrades_edu.pdf,overlay,overlay,daily_bias_two_session,daily_bias_two_session;daily_bias_pullback,,Two-completed-session contextual bias
+Discount__Premium-TTrades_edu.pdf,Discount__Premium-TTrades_edu.pdf,overlay,overlay,pd_arrays,pd_arrays,,Premium/discount dealing-range overlay
+Econ_Calendar_TTrades.pdf,Econ_Calendar_TTrades.pdf,blocked,blocked,news_macro_events_canonical,news_macro_events_canonical,,Economic event / macro timestamps missing from NSE OHLCV
+ERL_IRL_Model_TTrades.pdf,ERL_IRL_Model_TTrades.pdf,strategy,proxy,irl_to_erl,irl_to_erl;erl_to_irl,,Internal/external range liquidity transitions
+Fair_Value_Gaps_-TTrades_edu.pdf,Fair_Value_Gaps_-TTrades_edu.pdf,strategy,direct,fvg_retest,fvg_retest,,3-candle wick gap (within-day for intraday)
+ICT 2024 Mentorship Lecture 1 Notes PDF Download (1).pdf,ICT 2024 Mentorship Lecture 1 Notes PDF Download (1).pdf,duplicate,duplicate,order_block,order_block;fvg_retest;mss;liquidity_sweep;ote_retracement;market_structure_component;pd_arrays,ICT 2024 Mentorship Lecture 1 Notes.pdf,Duplicate of ICT 2024 Mentorship Lecture 1 Notes.pdf (exact/stem match)
+ICT 2024 Mentorship Lecture 1 Notes.pdf,ICT 2024 Mentorship Lecture 1 Notes.pdf,course,course,order_block,order_block;fvg_retest;mss;liquidity_sweep;ote_retracement;market_structure_component;pd_arrays,,Multi-topic ICT course/notes covering core concepts
+ICT 2024 Mentorship Lecture 2 Notes PDF Download (1).pdf,ICT 2024 Mentorship Lecture 2 Notes PDF Download (1).pdf,duplicate,duplicate,order_block,order_block;fvg_retest;mss;liquidity_sweep;ote_retracement;market_structure_component;pd_arrays,ICT 2024 Mentorship Lecture 2 Notes.pdf,Duplicate of ICT 2024 Mentorship Lecture 2 Notes.pdf (exact/stem match)
+ICT 2024 Mentorship Lecture 2 Notes.pdf,ICT 2024 Mentorship Lecture 2 Notes.pdf,course,course,order_block,order_block;fvg_retest;mss;liquidity_sweep;ote_retracement;market_structure_component;pd_arrays,,Multi-topic ICT course/notes covering core concepts
+ICT 2024 Mentorship Lecture 3 Notes PDF Download (1).pdf,ICT 2024 Mentorship Lecture 3 Notes PDF Download (1).pdf,duplicate,duplicate,order_block,order_block;fvg_retest;mss;liquidity_sweep;ote_retracement;market_structure_component;pd_arrays,ICT 2024 Mentorship Lecture 3 Notes.pdf,Duplicate of ICT 2024 Mentorship Lecture 3 Notes.pdf (exact/stem match)
+ICT 2024 Mentorship Lecture 3 Notes.pdf,ICT 2024 Mentorship Lecture 3 Notes.pdf,course,course,order_block,order_block;fvg_retest;mss;liquidity_sweep;ote_retracement;market_structure_component;pd_arrays,,Multi-topic ICT course/notes covering core concepts
+ICT 2024 Mentorship Lecture 4 Notes PDF Download (1).pdf,ICT 2024 Mentorship Lecture 4 Notes PDF Download (1).pdf,duplicate,duplicate,order_block,order_block;fvg_retest;mss;liquidity_sweep;ote_retracement;market_structure_component;pd_arrays,ICT 2024 Mentorship Lecture 4 Notes.pdf,Duplicate of ICT 2024 Mentorship Lecture 4 Notes.pdf (exact/stem match)
+ICT 2024 Mentorship Lecture 4 Notes.pdf,ICT 2024 Mentorship Lecture 4 Notes.pdf,course,course,order_block,order_block;fvg_retest;mss;liquidity_sweep;ote_retracement;market_structure_component;pd_arrays,,Multi-topic ICT course/notes covering core concepts
+ICT 2024 Mentorship Lecture 5 Notes PDF Download (1).pdf,ICT 2024 Mentorship Lecture 5 Notes PDF Download (1).pdf,duplicate,duplicate,order_block,order_block;fvg_retest;mss;liquidity_sweep;ote_retracement;market_structure_component;pd_arrays,ICT 2024 Mentorship Lecture 5 Notes.pdf,Duplicate of ICT 2024 Mentorship Lecture 5 Notes.pdf (exact/stem match)
+ICT 2024 Mentorship Lecture 5 Notes.pdf,ICT 2024 Mentorship Lecture 5 Notes.pdf,course,course,order_block,order_block;fvg_retest;mss;liquidity_sweep;ote_retracement;market_structure_component;pd_arrays,,Multi-topic ICT course/notes covering core concepts
+ICT Balanced Price Range PDF Download.pdf,ICT Balanced Price Range PDF Download.pdf,strategy,proxy,balanced_price_range,balanced_price_range,,Opposing FVG overlap
+ICT Breaker Block PDF Download.pdf,ICT Breaker Block PDF Download.pdf,strategy,proxy,breaker_block,breaker_block,,Failed OB after liquidity sweep
+ICT CISD PDF Download.pdf,ICT CISD PDF Download.pdf,strategy,proxy,cisd,cisd,,Opposing delivery-leg open break
+ICT Daily Bias PDF Download.pdf,ICT Daily Bias PDF Download.pdf,overlay,overlay,daily_bias_two_session,daily_bias_two_session;daily_bias_pullback,,Two-completed-session contextual bias
+ICT Fair Value Gap PDF Download.pdf,ICT Fair Value Gap PDF Download.pdf,strategy,direct,fvg_retest,fvg_retest,,3-candle wick gap (within-day for intraday)
+ICT High & Low Resistance Liquidity Run PDF Download (1).pdf,ICT High & Low Resistance Liquidity Run PDF Download (1).pdf,strategy,overlay,hl_resistance_liquidity,hl_resistance_liquidity;liquidity_run;liquidity_sweep,,HRLR/LRLR classification & continuation run
+ICT Implied Fair value Gap – IFVG PDF Download.pdf,ICT Implied Fair value Gap – IFVG PDF Download.pdf,strategy,proxy,implied_fvg,implied_fvg;ifvg;fvg_retest,,Body-gap with overlapping wicks; also covers IFVG
+ICT Internal and External Range Liquidity PDF Download (1).pdf,ICT Internal and External Range Liquidity PDF Download (1).pdf,strategy,proxy,irl_to_erl,irl_to_erl;erl_to_irl;liquidity_sweep;liquidity_run,,Internal/external range liquidity transitions
+ICT Inversion Fair Value Gap PDF Download.pdf,ICT Inversion Fair Value Gap PDF Download.pdf,strategy,proxy,ifvg,ifvg;fvg_retest,,Decisively violated FVG polarity flip
+ICT Judas Swing PDF Download.pdf,ICT Judas Swing PDF Download.pdf,strategy,proxy,judas_swing_nse,judas_swing_nse,,NSE 09:15 IST open false-drive proxy
+ICT Kill Zones Times PDF Download.pdf,ICT Kill Zones Times PDF Download.pdf,overlay,overlay,killzone_time_overlay,killzone_time_overlay;london_ny_reversal_canonical,,Coarse NSE IST window framing; FX killzones blocked
+ICT Liquidity Pool PDF Download.pdf,ICT Liquidity Pool PDF Download.pdf,strategy,direct,liquidity_sweep,liquidity_sweep;liquidity_run,,Liquidity sweep and run family
+ICT Liquidity Sweep and Liquidity Run PDF Download.pdf,ICT Liquidity Sweep and Liquidity Run PDF Download.pdf,strategy,direct,liquidity_sweep,liquidity_sweep;liquidity_run,,Liquidity sweep and run family
+ICT Liquidity Void PDF Download.pdf,ICT Liquidity Void PDF Download.pdf,strategy,proxy,liquidity_void,liquidity_void;liquidity_sweep;liquidity_run,,Multi-bar directional expansion pocket
+ICT Macro Times PDF Download.pdf,ICT Macro Times PDF Download.pdf,blocked,blocked,news_macro_events_canonical,news_macro_events_canonical,,Economic event / macro timestamps missing from NSE OHLCV
+ICT Market Maker Sell Model PDF Download.pdf,ICT Market Maker Sell Model PDF Download.pdf,strategy,proxy,mmxm,mmxm,,4-stage sequence proxy (OC->Expansion->SMR->FVG)
+ICT Market Structure Shift PDF Download.pdf,ICT Market Structure Shift PDF Download.pdf,strategy,direct,mss,mss;market_structure_component,,2L2R swing shift & structure component
+ICT Mitigation Block PDF Download.pdf,ICT Mitigation Block PDF Download.pdf,strategy,proxy,mitigation_block,mitigation_block,,Failed swing without sweep
+ICT Order Block PDF Download.pdf,ICT Order Block PDF Download.pdf,strategy,proxy,order_block,order_block;ctrl_raw_ob,,Filtered OB + raw OB control
+ICT PD Array PDF Download.pdf,ICT PD Array PDF Download.pdf,overlay,overlay,pd_arrays,pd_arrays,,Premium/discount dealing-range overlay
+ICT Power of 3 PDF Download.pdf,ICT Power of 3 PDF Download.pdf,strategy,proxy,amd_session,amd_session;amd_swing,,Session (intraday) and swing PO3 proxies
+ICT Rejection Block PDF Download (1).pdf,ICT Rejection Block PDF Download (1).pdf,strategy,proxy,rejection_block,rejection_block,,Dominant extreme wick body-edge limit
+ICT Silver Bullet Strategy PDF Download.pdf,ICT Silver Bullet Strategy PDF Download.pdf,strategy,proxy,silver_bullet_nse,silver_bullet_nse;silver_bullet_canonical,,Coarse NSE local-hour proxy; US EST/1m canonical blocked
+ICT Turtle Soup PDF Download.pdf,ICT Turtle Soup PDF Download.pdf,strategy,direct,turtle_soup,turtle_soup,,Aged N-bar false breakout reclaim
+ICT Vacuum Block PDF Download (1).pdf,ICT Vacuum Block PDF Download (1).pdf,strategy,proxy,vacuum_block,vacuum_block,,True inter-bar / opening gap proxy
+ICT Weekly Range Profiles PDF Download.pdf,ICT Weekly Range Profiles PDF Download.pdf,strategy,proxy,weekly_range_profile,weekly_range_profile,,Prior-week sweep & expansion proxy
+ICT-2024-Mentorship-Lecture-1-21.pdf,ICT-2024-Mentorship-Lecture-1-21.pdf,course,course,order_block,order_block;fvg_retest;mss;liquidity_sweep;ote_retracement;market_structure_component;pd_arrays,,Multi-topic ICT course/notes covering core concepts
+ICT-Block-LumiTraders-2.pdf,ICT-Block-LumiTraders-2.pdf,course,course,order_block,order_block;breaker_block;mitigation_block;rejection_block;propulsion_block;vacuum_block,,Multi-block compendium covering ICT block taxonomy
+ICT_Advance_Market_Structure_–_STH_ITH_&_LTH_PDF_Download.pdf,ICT_Advance_Market_Structure_–_STH_ITH_&_LTH_PDF_Download.pdf,overlay,overlay,market_structure_component,market_structure_component;mss,,Basic & advanced STH/ITH/LTH structure component
+Ict_Leaked_courses-Liquidity-Book (1).pdf,Ict_Leaked_courses-Liquidity-Book (1).pdf,strategy,direct,liquidity_sweep,liquidity_sweep;liquidity_run;turtle_soup,,Multi-chapter liquidity course book
+Important_Liquidity_Levels-TTrades_edu.pdf,Important_Liquidity_Levels-TTrades_edu.pdf,strategy,direct,liquidity_sweep,liquidity_sweep;liquidity_run,,Liquidity sweep and run family
+Intraday_Bias-TTrades_edu.pdf,Intraday_Bias-TTrades_edu.pdf,overlay,overlay,daily_bias_two_session,daily_bias_two_session;daily_bias_pullback,,Two-completed-session contextual bias
+Inversion-TTrades_edu.pdf,Inversion-TTrades_edu.pdf,strategy,proxy,ifvg,ifvg,,Decisively violated FVG polarity flip
+IRL-ERL-TTrades_edu.pdf,IRL-ERL-TTrades_edu.pdf,strategy,proxy,irl_to_erl,irl_to_erl;erl_to_irl,,Internal/external range liquidity transitions
+Killzones-TTrades_edu.pdf,Killzones-TTrades_edu.pdf,overlay,overlay,killzone_time_overlay,killzone_time_overlay;london_ny_reversal_canonical,,Coarse NSE IST window framing; FX killzones blocked
+Lecture 1-20 COMPLETE.pdf,Lecture 1-20 COMPLETE.pdf,course,course,order_block,order_block;fvg_retest;mss;liquidity_sweep;ote_retracement;market_structure_component;pd_arrays,,Multi-topic ICT course/notes covering core concepts
+Liquidity in Forex PDF Download.pdf,Liquidity in Forex PDF Download.pdf,strategy,direct,liquidity_sweep,liquidity_sweep;liquidity_run,,Liquidity sweep and run family
+Liquidity-TTrades_edu.pdf,Liquidity-TTrades_edu.pdf,strategy,direct,liquidity_sweep,liquidity_sweep;liquidity_run,,Liquidity sweep and run family
+London Reversal TTrades.pdf,London Reversal TTrades.pdf,strategy,proxy,nse_early_reversal,nse_early_reversal;london_ny_reversal_canonical;killzone_time_overlay,,Early NSE substitute; exact London FX timing blocked
+Market_Structure_Shift-TTrades_edu.pdf,Market_Structure_Shift-TTrades_edu.pdf,strategy,direct,mss,mss;market_structure_component,,2L2R swing shift & structure component
+Mitigation_Blocks-TTrades_edu (1).pdf,Mitigation_Blocks-TTrades_edu (1).pdf,strategy,proxy,mitigation_block,mitigation_block,,Failed swing without sweep
+MMXM_Twitter_Model_TTrades.pdf,MMXM_Twitter_Model_TTrades.pdf,strategy,proxy,mmxm,mmxm,,4-stage sequence proxy (OC->Expansion->SMR->FVG)
+Month 1 Notes.pdf,Month 1 Notes.pdf,course,course,order_block,order_block;fvg_retest;mss;liquidity_sweep;ote_retracement;market_structure_component;pd_arrays,,Multi-topic ICT course/notes covering core concepts
+Month 10 Notes.pdf,Month 10 Notes.pdf,course,course,order_block,order_block;fvg_retest;mss;liquidity_sweep;ote_retracement;market_structure_component;pd_arrays,,Multi-topic ICT course/notes covering core concepts
+Month 11 Notes.pdf,Month 11 Notes.pdf,course,course,order_block,order_block;fvg_retest;mss;liquidity_sweep;ote_retracement;market_structure_component;pd_arrays,,Multi-topic ICT course/notes covering core concepts
+Month 12 Notes.pdf,Month 12 Notes.pdf,course,course,order_block,order_block;fvg_retest;mss;liquidity_sweep;ote_retracement;market_structure_component;pd_arrays,,Multi-topic ICT course/notes covering core concepts
+Month 2 Notes.pdf,Month 2 Notes.pdf,course,course,order_block,order_block;fvg_retest;mss;liquidity_sweep;ote_retracement;market_structure_component;pd_arrays,,Multi-topic ICT course/notes covering core concepts
+Month 3 Notes.pdf,Month 3 Notes.pdf,course,course,order_block,order_block;fvg_retest;mss;liquidity_sweep;ote_retracement;market_structure_component;pd_arrays,,Multi-topic ICT course/notes covering core concepts
+Month 4 Notes.pdf,Month 4 Notes.pdf,course,course,order_block,order_block;fvg_retest;mss;liquidity_sweep;ote_retracement;market_structure_component;pd_arrays,,Multi-topic ICT course/notes covering core concepts
+Month 5 Notes.pdf,Month 5 Notes.pdf,course,course,order_block,order_block;fvg_retest;mss;liquidity_sweep;ote_retracement;market_structure_component;pd_arrays,,Multi-topic ICT course/notes covering core concepts
+Month 6 Notes.pdf,Month 6 Notes.pdf,course,course,order_block,order_block;fvg_retest;mss;liquidity_sweep;ote_retracement;market_structure_component;pd_arrays,,Multi-topic ICT course/notes covering core concepts
+Month 7 Notes.pdf,Month 7 Notes.pdf,course,course,order_block,order_block;fvg_retest;mss;liquidity_sweep;ote_retracement;market_structure_component;pd_arrays,,Multi-topic ICT course/notes covering core concepts
+Month 8 Notes.pdf,Month 8 Notes.pdf,course,course,order_block,order_block;fvg_retest;mss;liquidity_sweep;ote_retracement;market_structure_component;pd_arrays,,Multi-topic ICT course/notes covering core concepts
+Month 9 Notes.pdf,Month 9 Notes.pdf,course,course,order_block,order_block;fvg_retest;mss;liquidity_sweep;ote_retracement;market_structure_component;pd_arrays,,Multi-topic ICT course/notes covering core concepts
+MSS_vs_CISD-TTrades_edu.pdf,MSS_vs_CISD-TTrades_edu.pdf,strategy,proxy,cisd,cisd;mss;market_structure_component,,Compares CISD delivery-leg shift vs 2L2R MSS
+MSS_vs_Liquidity_Grab-TTrades_edu.pdf,MSS_vs_Liquidity_Grab-TTrades_edu.pdf,strategy,direct,mss,mss;liquidity_sweep;market_structure_component;liquidity_run,,Compares 2L2R MSS vs liquidity sweep/grab
+NY Manipulation TTrades.pdf,NY Manipulation TTrades.pdf,strategy,proxy,nse_late_reversal,nse_late_reversal;london_ny_reversal_canonical;killzone_time_overlay,,Late NSE substitute; exact NY timing blocked
+NY Reversal TTrades.pdf,NY Reversal TTrades.pdf,strategy,proxy,nse_late_reversal,nse_late_reversal;london_ny_reversal_canonical;killzone_time_overlay,,Late NSE substitute; exact NY timing blocked
+OHLC_OLHC_TTrades.pdf,OHLC_OLHC_TTrades.pdf,strategy,proxy,amd_session,amd_session;amd_swing,,Session (intraday) and swing PO3/OHLC-OLHC proxies
+Orderblocks-TTrades_edu.pdf,Orderblocks-TTrades_edu.pdf,strategy,proxy,order_block,order_block;ctrl_raw_ob,,Filtered OB + raw OB control
+OTE-TTrades_edu.pdf,OTE-TTrades_edu.pdf,strategy,direct,ote_retracement,ote_retracement,,0.618-0.786 retracement limit
+Position_Sizing-TTrades_edu.pdf,Position_Sizing-TTrades_edu.pdf,overlay,overlay,,,,External position sizing/risk overlay managed by engine
+Power_Of_Three-TTrades_edu.pdf,Power_Of_Three-TTrades_edu.pdf,strategy,proxy,amd_session,amd_session;amd_swing,,Session (intraday) and swing PO3/OHLC-OLHC proxies
+Propulsion_Block-TTrades_edu.pdf,Propulsion_Block-TTrades_edu.pdf,strategy,proxy,propulsion_block,propulsion_block,,Nested OB continuation
+Relative_Strength_ES.NQ-TTrades.pdf,Relative_Strength_ES.NQ-TTrades.pdf,strategy,proxy,rs_nifty_proxy,rs_nifty_proxy;es_nq_smt_canonical,,NSE vs NIFTYBEES proxy; US futures blocked
+Silver_Bullet_AM-TTrades_edu.pdf,Silver_Bullet_AM-TTrades_edu.pdf,strategy,proxy,silver_bullet_nse,silver_bullet_nse;silver_bullet_canonical,,Coarse NSE local-hour proxy; US EST/1m canonical blocked
+SMT-TTrades_edu.pdf,SMT-TTrades_edu.pdf,strategy,proxy,smt_niftybees,smt_niftybees;es_nq_smt_canonical,,Synchronous NIFTYBEES proxy; ES/NQ blocked
+Sons_Model-TTrades_edu.pdf,Sons_Model-TTrades_edu.pdf,strategy,proxy,sons,sons,,Nearby stop-cluster sweep proxy
+Sons_Model_HTF-TTrades_edu.pdf,Sons_Model_HTF-TTrades_edu.pdf,strategy,proxy,htf_sons,htf_sons;sons,,HTF stop sweep + current-TF shift proxy
+Standard_Deviation_Projections-TTrades_edu.pdf,Standard_Deviation_Projections-TTrades_edu.pdf,overlay,overlay,sd_projection,sd_projection,,Target projection overlay (-1/-2/-2.5/-4 SD)
+The ICT Bible - V1 - By Ali Khan.pdf,The ICT Bible - V1 - By Ali Khan.pdf,duplicate,duplicate,order_block,order_block;fvg_retest;mss;liquidity_sweep;ote_retracement;market_structure_component;pd_arrays,The ICT Bible V1 - By Ali Khan.pdf,Duplicate of The ICT Bible V1 - By Ali Khan.pdf (exact/stem match)
+The ICT Bible V1 - By Ali Khan.pdf,The ICT Bible V1 - By Ali Khan.pdf,course,course,order_block,order_block;fvg_retest;mss;liquidity_sweep;ote_retracement;market_structure_component;pd_arrays,,Multi-topic ICT course/notes covering core concepts
+Time_Levels_TTrades.pdf,Time_Levels_TTrades.pdf,overlay,overlay,killzone_time_overlay,killzone_time_overlay;london_ny_reversal_canonical,,Coarse NSE IST window framing; FX killzones blocked
+Unicorn_Model-TTrades_edu.pdf,Unicorn_Model-TTrades_edu.pdf,strategy,proxy,unicorn,unicorn;breaker_block;fvg_retest,,Breaker + overlapping FVG confluence

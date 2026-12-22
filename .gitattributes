@@ -1,0 +1,6 @@
+# Caption checkpoint revisions hash these source files byte for byte.
+indian_ict_caption_*.py -text whitespace=cr-at-eol
+indian_ict_wide_book_models.py -text whitespace=cr-at-eol
+indian_ict_wide_caption_signals.py -text whitespace=cr-at-eol
+indian_ict_wide_signals.py -text whitespace=cr-at-eol
+indian_joint_engine.py -text whitespace=cr-at-eol

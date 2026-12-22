@@ -1,0 +1,428 @@
+{
+  "schema_version": 1,
+  "scope": "mmxm and supplemental ICT22 / gap / raid / IPDA strategies on NSE OHLCV",
+  "research_assumptions": [
+    "All signals are strictly causal using only OHLCV bars <= t and NIFTYBEES benchmark where applicable.",
+    "No canonical FX/US futures session alignment (London 02:00-05:00 EST, NY midnight/07:00-10:00 EST, 17:00-18:00 EST NDOG, Fri-Sun NWOG) is invented for NSE cash equities.",
+    "Missing external datasets (intermarket SMT peers beyond NIFTYBEES, economic calendar timestamps, Level-2/DOM, sub-minute 15s charts) are not synthesized.",
+    "Absolute liquidity targets returned by PATCHES are computed strictly from levels confirmed on or before bar t; NaN means no eligible target for that signal; None means the source does not define a mechanical target.",
+    "NDOG/NWOG NSE proxies measure completed prior NSE session/week close to the symbol's first valid bar open of the new session/week, which mixes overnight news, corporate actions, and pre-open auction prints."
+  ],
+  "captions": [
+    {
+      "id": "5_l311HP87c",
+      "read_full": true,
+      "txt_path": "output/ict_books_yt/captions/txt/5_l311HP87c__2022_Content.txt",
+      "lines_read": "1-543",
+      "words": 3034,
+      "duration": "20:28",
+      "caption_source": "auto:en",
+      "source_pdfs": [
+        "2022 Content.pdf [p.18]"
+      ],
+      "evidence": [
+        {
+          "time": "01:31-03:18",
+          "rule": "Clean/smooth equal lows hold sell stops (sell-side liquidity); clean/relative equal highs hold buy stops (buy-side liquidity)."
+        },
+        {
+          "time": "04:24-05:48",
+          "rule": "Nearest opposing clean liquidity pool acts as the draw on liquidity (magnet) until reached, at which point bias must be reassessed."
+        },
+        {
+          "time": "06:45-07:05",
+          "rule": "In a bullish weekly profile, price near or below the weekly opening price offers lower-risk long location; risk increases approaching the opposing buy-stop pool."
+        },
+        {
+          "time": "08:16-09:32",
+          "rule": "After sweeping prior-week clean lows, expect Mon-Wed expansion toward opposing highs; Tuesday drop below opening price into a bullish OB is described as a Judas swing."
+        },
+        {
+          "time": "11:56-12:09",
+          "rule": "Defines a short-term swing low as a single candle with a higher low left and higher low right (1L1R; codebase uses stricter 2L2R for causal noise reduction)."
+        },
+        {
+          "time": "13:11-13:20",
+          "rule": "Pairing of orders: running a short-term swing low pairs sell stops with smart-money buying at discount."
+        },
+        {
+          "time": "13:27-15:21",
+          "rule": "High-probability bullish OB consists of all consecutive down-closed candles (not just one candle) that swept stops and moved away; sensitive entry zone is high to open, and stop goes below the lowest low of all consecutive down-closed candles."
+        },
+        {
+          "time": "17:21-17:32",
+          "rule": "Repeatedly sweeps prior short-term swing lows before dynamic rallies in a bullish trend."
+        },
+        {
+          "time": "18:26-19:02",
+          "rule": "FX-specific context: London creates daily low and NY continues toward big-figure/institutional levels (139.00/139.10/139.20). Not portable directly to NSE cash stocks."
+        }
+      ],
+      "affected_slugs": [
+        "mmxm",
+        "ict22_edge",
+        "ict22_mid",
+        "ict22_market",
+        "ict22_break_fvg",
+        "ict22_mid_htf",
+        "ict22_mid_room",
+        "single_raid",
+        "dual_raid",
+        "order_block",
+        "ctrl_raw_ob",
+        "weekly_range_profile",
+        "liquidity_sweep",
+        "liquidity_run"
+      ],
+      "disposition": "applied_in_scope_and_noted_out_of_scope (opposing liquidity draw-on-liquidity targets and true sweep extreme stops applied to mmxm/ict22/raid; consecutive-candle OB and weekly FX session observations logged as out-of-scope audit notes)"
+    },
+    {
+      "id": "WwmS47Gb3M0",
+      "read_full": true,
+      "txt_path": "output/ict_books_yt/captions/txt/WwmS47Gb3M0__MMXM_Twitter_Model_TTrades.txt",
+      "lines_read": "1-250",
+      "words": 1906,
+      "duration": "09:25",
+      "caption_source": "auto:en",
+      "source_pdfs": [
+        "MMXM_Twitter_Model_TTrades.pdf [p.11]"
+      ],
+      "evidence": [
+        {
+          "time": "00:24-00:58",
+          "rule": "MMXM Twitter Model: move from external liquidity (PDH/PDL) to internal liquidity (opposing H1 FVG); require M15 MSS + SMT; short only above midnight EST open, long only below midnight EST open."
+        },
+        {
+          "time": "01:35-01:45",
+          "rule": "Model is fractal across HTF/MTF/LTF triplets (e.g., D/H1/M15 or W/H4/H1)."
+        },
+        {
+          "time": "02:34-03:08",
+          "rule": "Accepts CISD or IFVG in addition to MSS after PDH/PDL purge; gold example uses SMT with silver, stop at FVG candle low instead of full sweep low to achieve 2R minimum (sweep low was 1.4R) targeting the opposing H1 FVG."
+        },
+        {
+          "time": "03:40-04:32",
+          "rule": "Prefers unmitigated opposing H1 FVG above/below range equilibrium over already-tapped FVG; NQ example pairs PDL sweep with ES SMT, MSS, long below midnight open, stop on low for >= 2R targeting H1 FVG / equilibrium."
+        },
+        {
+          "time": "05:25-05:56",
+          "rule": "Can enter directly on MSS candle close when already on the favorable side of midnight open (FX example uses GBP/GBPCAD SMT)."
+        },
+        {
+          "time": "06:33-07:25",
+          "rule": "Partially mitigated FVG example uses IFVG/CISD entry, stop below 50% of sweep wick, achieving 2.26R to opposing H1 FVG."
+        },
+        {
+          "time": "08:13-09:06",
+          "rule": "Final example substitutes daily open for midnight EST open, confirming inversion + OB close after PDH raid targeting lower H1 FVG (also checks 2R partial)."
+        }
+      ],
+      "affected_slugs": [
+        "mmxm",
+        "ict22_edge",
+        "ict22_mid",
+        "ict22_market",
+        "ict22_mid_htf",
+        "ict22_mid_room",
+        "erl_to_irl"
+      ],
+      "disposition": "partially_applied_with_nse_constraints (applied minimum-R target-clearance discipline in mmxm profile 1 and verified opposing-target framing in mmxm/ict22; did not invent midnight-EST open or missing multi-asset SMT pairs like gold/silver, NQ/ES, GBP/GBPCAD; noted erl_to_irl conceptual overlap as out-of-scope)"
+    },
+    {
+      "id": "pkI4AgC4OPI",
+      "read_full": true,
+      "txt_path": "output/ict_books_yt/captions/txt/pkI4AgC4OPI__Lecture_1_20_COMPLETE.txt",
+      "lines_read": "1-4372",
+      "words": 30728,
+      "duration": "02:56:23",
+      "caption_source": "auto:en",
+      "source_pdfs": [
+        "Lecture 1-20 COMPLETE.pdf [p.12]"
+      ],
+      "audit_note": "Despite the filename Lecture_1_20_COMPLETE, this transcript is a single 2h56m23s livestream corresponding to ICT 2024 Mentorship Lecture #2 (linked from Lecture 1-20 COMPLETE.pdf p.12, which is an image-based 55-page notes compilation covering Lectures 1-20), not all 20 lectures combined.",
+      "evidence": [
+        {
+          "time": "07:37-07:45",
+          "rule": "Correction note: speaker clarifies prior slip confusing second stage reaccumulation (MMBM) vs redistribution (MMSM)."
+        },
+        {
+          "time": "13:09-14:55",
+          "rule": "Intraday journaling workflow uses 15m/5m/1m charts (optional 15s) aligned strictly to New York local time; no higher than 15m for the initial drill."
+        },
+        {
+          "time": "35:28-39:15",
+          "rule": "15-second chart used optionally to refine missed entries or tighten stops (not required; sub-minute data blocked on NSE panel)."
+        },
+        {
+          "time": "49:24-54:45",
+          "rule": "Beginner rule: mark 07:00 AM NY and ignore London (02:00-05:00 AM NY) REH/REL unless morning price reaches London H/L; hunt REH/REL post-07:00 AM on 15m, 5m, 1m."
+        },
+        {
+          "time": "59:06-59:50",
+          "rule": "Smooth relative equal highs/lows made jagged signals a liquidity engagement, shifting focus toward the opposing REH/REL."
+        },
+        {
+          "time": "01:01:58-01:02:15",
+          "rule": "Judas swing manipulation establishes the opposite extreme before distribution (NY session framing)."
+        },
+        {
+          "time": "01:03:24-01:10:45",
+          "rule": "FVG (SIBI/BISI) volume-imbalance nuance: keep original FVG bounds (low, CE, high) and note remaining unfilled portion; when a volume imbalance sits inside a FVG, speaker advises ignoring wicks up to CE and anchoring to candle bodies (auto-caption nuanced; retained standard 3-candle wick FVG mechanically and documented caveat)."
+        },
+        {
+          "time": "01:13:30-01:13:54",
+          "rule": "High-probability relative equal highs: the right-side high is slightly lower than the left-side high (repeated at 02:55:25)."
+        },
+        {
+          "time": "01:14:48-01:29:40",
+          "rule": "First FVG inside the stop-hunt leg prior to reversal acts as high-probability IFVG; if absent, fall back to breaker (lowest down-closed consecutive candles for bearish breaker, stop above highest high of all consecutive breaker candles)."
+        },
+        {
+          "time": "01:17:32-01:17:45",
+          "rule": "Passing reference to new week opening gaps (NWOGs) as directional draw."
+        },
+        {
+          "time": "01:33:46-01:36:14",
+          "rule": "First 30 minutes after 07:00, 08:00, and 09:00 AM NY treated as pre-session/Judas manipulation opposing the expected draw (NY clock only; not portable to NSE)."
+        },
+        {
+          "time": "01:37:06-01:37:28",
+          "rule": "OTE reference after MSS (speaker misstates '62 to 72%' and '70.5%' live and remarks needing audio edit)."
+        },
+        {
+          "time": "01:42:05-01:42:15",
+          "rule": "For longer intraday holds beyond 07:00-09:00 AM ranges, reference previous day's high/low as next logical liquidity objective."
+        },
+        {
+          "time": "01:45:25-01:47:05",
+          "rule": "When both REH and REL exist, wait for one side to be raided and target the opposite; once an inefficiency has been overlapped and worked multiple times, skip it as low probability (and skip after both sides of range have run)."
+        },
+        {
+          "time": "01:53:56-01:55:30",
+          "rule": "Fibonacci SD projections (1, 2, 2.5 SD) over hourly range are explicitly described as 'mathematically by itself... absolutely useless information' unless converging with real liquidity pools."
+        },
+        {
+          "time": "02:27:41-02:36:15",
+          "rule": "Immediate rebalance (next candle taps prior candle high/low and expands) and breakaway gap (FVG left open on strong run)."
+        },
+        {
+          "time": "02:38:19-02:52:20",
+          "rule": "Price delivery continuum theory: optional 15s refinements using down-closed candle or midpoint of wick for missed entries (blocked on NSE single-TF OHLCV)."
+        }
+      ],
+      "affected_slugs": [
+        "mmxm",
+        "ict22_edge",
+        "ict22_mid",
+        "ict22_market",
+        "ict22_break_fvg",
+        "ict22_mid_htf",
+        "ict22_mid_room",
+        "single_raid",
+        "dual_raid",
+        "nwog_fade",
+        "nwog_continue",
+        "fvg_retest",
+        "ifvg",
+        "breaker_block",
+        "ote_retracement",
+        "sd_projection"
+      ],
+      "disposition": "partially_applied_with_non_portable_blocks (applied fresh post-MSS FVG enforcement, range-raid target/invalidation logic, and liquidity-pool targets over standalone SD math; blocked NY 07:00/08:00/09:00 AM, London 02:00-05:00 AM, and 15s chart mechanics; no IPDA 20/40/60 rules appear in this transcript)"
+    }
+  ],
+  "pdf_audit_notes": [
+    {
+      "pdf": "ICT_books/ICT Market Maker Sell Model PDF Download.pdf",
+      "pages": "1-3",
+      "key_rules": "4 components: Original Consolidation, Engineering Liquidity (buy-side higher lows / sell-side lower highs), Smart Money Reversal at HTF PD array, Liquidity Hunt sweeping engineered lows/highs to final target = Original Consolidation boundary (also mentions Fib 1/0/-1/-1.5/-2/-2.5 from SMR extreme to MSS level). Stop beyond last swing high/low made before MSS."
+    },
+    {
+      "pdf": "ICT_books/2022 mentorship ict.pdf",
+      "pages": "Ch 4 p.50-51, Ch 23 p.300-301, Ch 27 p.318-325, Ch 30 p.374-375, Ch 33 p.400-406",
+      "key_rules": "Ch 4: MSS must be quick with displacement close (not wick only). Ch 23: NWOG (Fri close to Sun open) and NDOG (5pm to 6pm EST) act as dynamic fair value/liquidity voids, CE=50%, up-gap acts as support and down-gap as resistance, institutions seek to fill gaps. Ch 27: PDH/PDL are primary liquidity pools; do not blindly fade PDH/PDL without HTF/PD-array confluence. Ch 33: IPDA data ranges strictly on Daily timeframe (20/40/60 trading days excluding weekends), cut 60d range in half for equilibrium; once both sides cleared, market is in equilibrium and next draw lies outside 60d; IPDA alone does not specify entry/exit."
+    },
+    {
+      "pdf": "ICT_books/MMXM_Twitter_Model_TTrades.pdf",
+      "pages": "1-11",
+      "key_rules": "Visual slide companion to WwmS47Gb3M0 showing D/H1/M15 and fractal W/H4/H1 schematics with [0:00] midnight open, PDH/PWH purge, SMT, MSS, and opposing H1/H4 FVG target."
+    },
+    {
+      "pdf": "ICT_books/2022 Content.pdf",
+      "pages": "1-31",
+      "key_rules": "Topic index compilation listing MSS, entry/stop types, liquidity/killzones, breaker, weekly profile, PO3, HRLR/LRLR, Fib settings, high-impact news, and video links."
+    }
+  ],
+  "strategies": [
+    {
+      "slug": "mmxm",
+      "change": "Replaced sliding [t-18..t-11] OC snapshot and unguarded SMR logic with an explicit causal 4-stage state machine: (1) latch a tight Original Consolidation box (8 valid bars <= oc_rng_max*ATR) before departure, (2) require directional expansion away >= exp_atr*ATR outside OC (tracking the farthest extreme since departure), (3) require SMR with an edge-triggered displacement MSS close crossing last confirmed swing (body >= disp_atr*ATR, close in reversal direction) and sweeping/turning after the expansion extreme, (4) trigger on the first fresh post-SMR 3-candle FVG within smr_lb bars (entry at CE), cancelling immediately if price violates the SMR extreme or already returns past the OC target.",
+      "stop": "SMR reversal extreme (min of tracked SMR leg low and FVG candle-1 low for MMBM long; max of SMR leg high and FVG candle-1 high for MMSM short).",
+      "target": "Frozen Original Consolidation opposite edge (oc_hi for MMBM long, oc_lo for MMSM short), strictly known at signal time; enforced positive clearance (>0 profile 2, >=1.0R profile 0, >=2.0R profile 1 reflecting WwmS47Gb3M0 2R discipline). Non-eligible targets suppressed / NaN.",
+      "limitations": "Single-TF NSE OHLCV adaptation of the multi-TF MMBM/MMSM curve. Omits HTF PD-array terminus verification, correlated-asset SMT (no ES/NQ/silver peers), and midnight-EST open filter. Latched OC tracking captures full expansion legs (so profile 0/2 synthetic counts rise vs sliding-window baseline), while profile 1's >=2.0R gate filters strictly.",
+      "sources": [
+        "ICT Market Maker Sell Model PDF Download.pdf [p.1-3]",
+        "WwmS47Gb3M0 (MMXM_Twitter_Model_TTrades.txt, 00:24-09:06)",
+        "5_l311HP87c (2022_Content.txt, 04:24-05:48)",
+        "pkI4AgC4OPI (Lecture_1_20_COMPLETE.txt, 01:45:25-01:47:05)"
+      ]
+    },
+    {
+      "slug": "ict22_edge",
+      "change": "Hardened causal _sequence state machine: track true running sweep extreme (updating anchor if price sweeps deeper prior to MSS rather than freezing on first reclaim wick), cancel pending raid/break setups if price closes beyond anchor invalidation before FVG completion, allow fresh FVG completing on break bar or consecutive displacement bars (0 <= t - break_bar <= 2 instead of disconnected bar +3), enforce valid[t-1] and same-session continuity check on intraday FVG leg, and ensure stop spans both sweep extreme and FVG candle-1 extreme. Near-edge entry (width=0.0, policy=0).",
+      "stop": "True sweep/raid leg extreme combined with FVG candle-1 extreme (min for long, max for short).",
+      "target": "Nearest strictly eligible untouched causal opposing liquidity pool above long / below short entry chosen from (prev_sw_h/l, last_ith/itl, prev_sess_h/l, prev_week_h/l); skips last_sw_h/l since just broken on MSS; NaN if no eligible pool exists. Explicit research assumption: mechanical pool precedence substitutes for discretionary draw-on-liquidity selection.",
+      "limitations": "Single-TF NSE OHLCV proxy without NY 07:00-09:00 AM / Killzone / midnight-EST gating, multi-asset SMT, or 15s continuation refinements. Volume-imbalance wick-trimming nuance from pkI4AgC4OPI (01:07:07-01:10:10) is documented rather than applied mechanically.",
+      "sources": [
+        "2022 mentorship ict.pdf [Ch 4 p.50-51, Ch 27 p.318-325]",
+        "5_l311HP87c (2022_Content.txt, 04:24-05:48, 11:56-13:20)",
+        "pkI4AgC4OPI (Lecture_1_20_COMPLETE.txt, 59:06-01:47:05)"
+      ]
+    },
+    {
+      "slug": "ict22_mid",
+      "change": "Same hardened causal _sequence state machine as ict22_edge with 50% FVG consequent encroachment midpoint limit entry (width=1.0, policy=0).",
+      "stop": "True sweep/raid leg extreme combined with FVG candle-1 extreme.",
+      "target": "Same nearest strictly eligible untouched causal opposing liquidity pool as ict22_edge; NaN if none exists.",
+      "limitations": "Same single-TF NSE OHLCV limitations as ict22_edge; midpoint fill requires subsequent bar touch with no intra-bar path ordering.",
+      "sources": [
+        "2022 mentorship ict.pdf [Ch 4 p.50-51, Ch 27 p.318-325]",
+        "5_l311HP87c (2022_Content.txt, 04:24-05:48)",
+        "pkI4AgC4OPI (Lecture_1_20_COMPLETE.txt, 01:10:10-01:47:05)"
+      ]
+    },
+    {
+      "slug": "ict22_market",
+      "change": "Same hardened causal _sequence state machine as ict22_mid with next-eligible-open market entry (policy=3, entry=close at signal).",
+      "stop": "True sweep/raid leg extreme combined with FVG candle-1 extreme.",
+      "target": "Same nearest strictly eligible untouched causal opposing liquidity pool as ict22_edge; NaN if none exists.",
+      "limitations": "Next-open execution incurs gap/slippage risk between signal close and next open; same single-TF NSE caveats as ict22_edge.",
+      "sources": [
+        "2022 mentorship ict.pdf [Ch 4 p.50-51]",
+        "WwmS47Gb3M0 (MMXM_Twitter_Model_TTrades.txt, 05:43)"
+      ]
+    },
+    {
+      "slug": "ict22_break_fvg",
+      "change": "Same hardened causal _sequence state machine with require_sweep=False (break + FVG control): edge-triggered displacement break with valid[t-1], invalidation cancellation if price closes past break-bar extreme before FVG completes, consecutive FVG window 0 <= t - break_bar <= 2, stop now includes FVG candle-1 extreme as well as break bar extreme.",
+      "stop": "min(break_bar_low, fvg_c1_low) for long; max(break_bar_high, fvg_c1_high) for short.",
+      "target": "Same nearest strictly eligible untouched causal opposing liquidity pool as ict22_edge; NaN if none exists.",
+      "limitations": "Control without prior liquidity sweep; vulnerable to chasing extended breakouts in choppy ranges.",
+      "sources": [
+        "2022 mentorship ict.pdf [Ch 4 p.50-51]",
+        "pkI4AgC4OPI (Lecture_1_20_COMPLETE.txt, 01:10:10-01:47:05)"
+      ]
+    },
+    {
+      "slug": "ict22_mid_htf",
+      "change": "Same hardened causal _sequence as ict22_mid gated by completed_week_bias == side and daily_bias == side; computes completed_week_bias via base._compute_group_ohlc if missing from caller features dict. Restricted TIMEFRAMES to ('1h', '2h', '1d') because on '1w' week_id equals session_id making completed_week_bias degenerate with daily_bias.",
+      "stop": "True sweep/raid leg extreme combined with FVG candle-1 extreme.",
+      "target": "Same nearest strictly eligible untouched causal opposing liquidity pool as ict22_edge; NaN if none exists.",
+      "limitations": "Uses completed-period OHLC bias instead of discretionary HTF PD-array narrative or NY midnight open; disabled on '1w' to prevent redundant degenerate filter.",
+      "sources": [
+        "2022 mentorship ict.pdf [Ch 27 p.318-325]",
+        "WwmS47Gb3M0 (MMXM_Twitter_Model_TTrades.txt, 00:24-01:45)"
+      ]
+    },
+    {
+      "slug": "ict22_mid_room",
+      "change": "Same hardened causal _sequence as ict22_mid requiring >= 1.5R clearance to prev_week_h (long) / prev_week_l (short) (note: >= 2.0R option noted from WwmS47Gb3M0 03:01/04:18, retained 1.5R baseline matching family definition).",
+      "stop": "True sweep/raid leg extreme combined with FVG candle-1 extreme.",
+      "target": "prev_week_h (long) / prev_week_l (short) — matches the exact clearance boundary used by the strategy.",
+      "limitations": "Clearance target uses completed prior ISO week extreme; NaN prior week suppresses signals cleanly. Same single-TF NSE limitations as ict22_edge.",
+      "sources": [
+        "2022 mentorship ict.pdf [Ch 27 p.318-325]",
+        "WwmS47Gb3M0 (MMXM_Twitter_Model_TTrades.txt, 03:01, 04:18)"
+      ]
+    },
+    {
+      "slug": "ndog_fade",
+      "change": "Fixed per-symbol first-valid-bar-in-group detection (handles stocks halted on bar 0 of a session instead of relying on global group boundary), ensured remaining unfilled gap distance >= 0.25 * abs(opening_gap) (prevents fading after >=75% of the gap already filled on bar 1), retained existing profile gap thresholds (0.30, 0.15, 0.60) ATR for comparability.",
+      "stop": "First valid session bar extreme (low for long fade of gap-down, high for short fade of gap-up).",
+      "target": "prev_sess_c (completed prior NSE session close — full gap fill per Ch 23).",
+      "limitations": "NSE proxy only: NOT canonical 17:00-18:00 EST futures NDOG. Overnight news, earnings, corporate actions/splits, and pre-open auction prints distort NSE opening gaps. Next-open entry (policy=3) carries gap risk between bar-1 close and bar-2 open.",
+      "sources": [
+        "2022 mentorship ict.pdf [Ch 23 p.300-301]"
+      ]
+    },
+    {
+      "slug": "ndog_continue",
+      "change": "Fixed per-symbol first-valid-bar-in-group detection and added Ch 23 midpoint (CE) hold check: bar 1 must extend in gap direction (direction*(close-open) > 0) AND must not violate the gap consequent encroachment midpoint 0.5*(open+prev_sess_c) on the opposing wick (up-gap holds as support, down-gap holds as resistance). Retained profile thresholds (0.30, 0.15, 0.60) ATR.",
+      "stop": "First valid session bar opposite extreme (low for long gap-up continuation, high for short gap-down continuation).",
+      "target": "None (Ch 23 defines NDOG/CE as support/resistance/rebalance target for fades, not a mechanical exit target for continuation away from the gap).",
+      "limitations": "NSE proxy only (not 17:00-18:00 EST futures NDOG); exposed to corporate actions/splits and opening-range whipsaw; next-open policy=3.",
+      "sources": [
+        "2022 mentorship ict.pdf [Ch 23 p.300-301]"
+      ]
+    },
+    {
+      "slug": "nwog_fade",
+      "change": "Same fixes as ndog_fade using week_id and prev_week_c: per-symbol first-valid-bar-in-week detection and remaining unfilled gap >= 0.25 * abs(opening_gap).",
+      "stop": "First valid bar of the week extreme (low for long, high for short).",
+      "target": "prev_week_c (completed prior ISO week close — full weekly gap fill per Ch 23).",
+      "limitations": "NSE cash proxy only: NOT canonical Friday-close to Sunday-open FX/futures NWOG. Corporate actions and weekend macro news contaminate equity gaps. Next-open policy=3.",
+      "sources": [
+        "2022 mentorship ict.pdf [Ch 23 p.300-301]",
+        "pkI4AgC4OPI (Lecture_1_20_COMPLETE.txt, 01:17:32-01:17:45)"
+      ]
+    },
+    {
+      "slug": "nwog_continue",
+      "change": "Same fixes as ndog_continue using week_id and prev_week_c: per-symbol first-valid-bar-in-week detection plus CE midpoint hold check (opposing wick does not break 0.5*(open+prev_week_c)).",
+      "stop": "First valid bar of the week opposite extreme (low for long, high for short).",
+      "target": "None (Ch 23 does not define a mechanical continuation exit target).",
+      "limitations": "NSE cash proxy only (not Friday-to-Sunday futures NWOG); weekend news and splits contaminate gaps. Next-open policy=3.",
+      "sources": [
+        "2022 mentorship ict.pdf [Ch 23 p.300-301]"
+      ]
+    },
+    {
+      "slug": "dual_raid",
+      "change": "Fixed critical state-swallow and invalidation bug in _range_raids: cancel pending first-raid state immediately if an intervening bar closes strictly outside [bound_lo, bound_hi] (true breakout invalidates the range) or horizon expires; enforce favorable clearance to range equilibrium (side*(mid - close) > 0) so already-reverted bars do not fire late counter-trend entries; keep windows (10, 5, 20) and horizon=6.",
+      "stop": "Second-raid bar extreme (low for long sweep of bound_lo, high for short sweep of bound_hi).",
+      "target": "Fixed range equilibrium midpoint 0.5 * (bound_hi + bound_lo) of the two-sided-raided prior range (reflecting Ch 33 equilibrium reference after both sides are cleared; explicit research assumption since pkI4AgC4OPI 01:46:45 notes lower probability after both sides run).",
+      "limitations": "Equilibrium target is an explicit adaptation; pkI4AgC4OPI cautions that choppy ranges already raided on both sides can be lower probability. Next-open policy=3.",
+      "sources": [
+        "5_l311HP87c (2022_Content.txt, 04:24-05:48)",
+        "pkI4AgC4OPI (Lecture_1_20_COMPLETE.txt, 01:45:25-01:47:05)",
+        "2022 mentorship ict.pdf [Ch 33 p.403]"
+      ]
+    },
+    {
+      "slug": "single_raid",
+      "change": "Fixed strict interior close check (close < hi for long, close > lo for short instead of <= hi / >= lo) so opposing target always has positive room; preserved windows (10, 5, 20) and strict min_valid=window.",
+      "stop": "Raid bar extreme (low for long, high for short).",
+      "target": "Opposing boundary of the fixed prior window range (prior_hi for long raid of prior_lo, prior_lo for short raid of prior_hi).",
+      "limitations": "Single-bar wick-raid control without HTF confluence or displacement confirmation; susceptible to trend breakouts. Next-open policy=3.",
+      "sources": [
+        "5_l311HP87c (2022_Content.txt, 04:24-05:48)",
+        "pkI4AgC4OPI (Lecture_1_20_COMPLETE.txt, 01:45:25)"
+      ]
+    },
+    {
+      "slug": "ipda_range_fade",
+      "change": "Enforced Daily-only timeframe guard per Ch 33 ('Use the Daily Time Frame ONLY'), preserved IPDA lookback mapping (40, 20, 60) with min_valid=window, enforced favorable clearance to the 50% IPDA equilibrium midpoint (side*(mid - close) > 0), resolving the accidental clone overlap between single_raid[profile=2, win=20] and ipda_range_fade[profile=1, win=20] on daily data.",
+      "stop": "Raid bar extreme (low for long, high for short).",
+      "target": "50% equilibrium midpoint 0.5 * (hi + lo) of the prior 20/40/60-session IPDA range (per Ch 33 p.405 'cut that range in half').",
+      "limitations": "Ch 33 explicitly discloses IPDA data ranges alone do not dictate entries/exits without HTF PD-array and time confluence. Body-sweep rejection-block variant on wick-heavy extremes (Ch 33 p.402) is noted rather than parameterized arbitrarily. Daily timeframe only.",
+      "sources": [
+        "2022 mentorship ict.pdf [Ch 33 p.402-406]"
+      ]
+    },
+    {
+      "slug": "ipda_range_continue",
+      "change": "Fixed missing edge-trigger bug (previous code fired continuously on every same-side candle outside the 20/40/60-day range): now requires valid[t-1] closing inside the range (c[t-1] <= hi[t] for long, c[t-1] >= lo[t] for short) before breaking out with directional body. Enforced Daily-only timeframe guard per Ch 33 and preserved (40, 20, 60) profile mapping.",
+      "stop": "Breakout bar opposite extreme (low for long, high for short).",
+      "target": "None (Ch 33 instructs looking beyond the 60-day range to weekly/monthly PD arrays once 20/40/60 stops clear, without defining a mechanical single-TF daily exit price).",
+      "limitations": "Daily timeframe only. Ch 33 discloses IPDA ranges alone are context rather than standalone mechanical triggers; next-open policy=3.",
+      "sources": [
+        "2022 mentorship ict.pdf [Ch 33 p.402-406]"
+      ]
+    }
+  ],
+  "out_of_scope_audit_notes": [
+    "order_block / ctrl_raw_ob: 5_l311HP87c (13:27-15:21) defines bullish OB as ALL consecutive down-closed candles (stop below lowest low of the entire consecutive run) rather than a single opposite-color candle; left unpatched in indian_ict_caption_models.py because scope is mmxm and supplemental ICT22/gap/raid/IPDA.",
+    "erl_to_irl: WwmS47Gb3M0 (00:24-09:06) closely resembles erl_to_irl plus MSS/CISD/IFVG, SMT, and midnight/daily open filter; left unpatched as supplemental out-of-scope note.",
+    "sd_projection: pkI4AgC4OPI (01:53:56-01:55:30) warns standalone SD math is useless without liquidity-pool convergence."
+  ]
+}

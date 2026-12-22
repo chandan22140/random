@@ -1,0 +1,576 @@
+{
+  "branch": "sessions",
+  "scope_slugs": [
+    "amd_session",
+    "amd_swing",
+    "judas_swing_nse",
+    "silver_bullet_nse",
+    "nse_early_reversal",
+    "nse_late_reversal",
+    "weekly_range_profile"
+  ],
+  "notes": [
+    "All 13 assigned transcripts in output/ict_books_yt/captions/txt were read in full; timestamps verified against output/ict_books_yt/captions/json.",
+    "Catalog metadata anomaly: 6zTz7WMdMWg is named Silver_Bullet_AM_TTrades_edu.txt and mapped to Silver_Bullet_AM-TTrades_edu.pdf in captions_index.csv, but the actual transcript content teaches Intraday Bias (prior-candle high/low sweep vs close framing).",
+    "Relevant local PDFs without assigned transcripts (ICT Judas Swing PDF Download.pdf, ICT Weekly Range Profiles PDF Download.pdf, ICT Power of 3 PDF Download.pdf, ICT Silver Bullet Strategy PDF Download.pdf) were also inspected directly.",
+    "No canonical US EST/London/NY/FX session alignment, DST conversion, sub-minute bars, or economic calendar release timestamps are invented or imported; NSE IST windows are explicit coarse research substitutes."
+  ],
+  "captions": [
+    {
+      "id": "0OjlQ91TZiU",
+      "file": "output/ict_books_yt/captions/txt/0OjlQ91TZiU__Position_Sizing_TTrades_edu.txt",
+      "source_pdfs": [
+        "Position_Sizing-TTrades_edu.pdf"
+      ],
+      "read_full": true,
+      "evidence": [
+        {
+          "time": "00:50",
+          "rule": "Win-rate and risk-to-reward expectancy table only holds when risk per trade is kept constant (1R)."
+        },
+        {
+          "time": "02:00",
+          "rule": "Prefer fixed dollar or fixed percentage risk over fixed contract size; fixed contract size skews realised R across differing stop distances."
+        },
+        {
+          "time": "04:25",
+          "rule": "Position size formula: defined_risk / (value_per_point * stop_size), rounding down fractional contracts/units (05:07)."
+        },
+        {
+          "time": "09:35",
+          "rule": "On prop-firm accounts, size risk as 7-10% of allowable drawdown rather than nominal account balance (09:43)."
+        }
+      ],
+      "affected_slugs": [],
+      "disposition": "engine_only_no_signal_change: Position sizing belongs in the backtest engine, not signal generation."
+    },
+    {
+      "id": "6zTz7WMdMWg",
+      "file": "output/ict_books_yt/captions/txt/6zTz7WMdMWg__Silver_Bullet_AM_TTrades_edu.txt",
+      "source_pdfs": [
+        "Silver_Bullet_AM-TTrades_edu.pdf"
+      ],
+      "read_full": true,
+      "evidence": [
+        {
+          "time": "00:12",
+          "rule": "Filename mismatch: despite filename Silver_Bullet_AM_TTrades_edu.txt, transcript teaches Intraday Bias (prerequisite: Daily Bias)."
+        },
+        {
+          "time": "00:38",
+          "rule": "Previous candle high/low frames either continuation (close outside) or reversal (sweep and fail to displace outside)."
+        },
+        {
+          "time": "01:14",
+          "rule": "Failure to displace/close outside prior candle high or low targets the opposite side of that prior candle's range (01:28)."
+        },
+        {
+          "time": "03:52",
+          "rule": "Inside bar gives no new direction (trend continuation); sweeping both sides of the prior range removes bias."
+        },
+        {
+          "time": "10:21",
+          "rule": "Swing points with failure to displace frame next-candle/next-day reversal back into the range."
+        },
+        {
+          "time": "23:14",
+          "rule": "Example execution enforces >= 2R clearance to target (also 2.3R example at 24:15); framework is fractal across timeframes (24:39)."
+        }
+      ],
+      "affected_slugs": [
+        "silver_bullet_nse",
+        "nse_early_reversal",
+        "nse_late_reversal",
+        "weekly_range_profile"
+      ],
+      "disposition": "catalog_mismatch_recorded_and_applied_context: Reinforced double-sweep no-bias suppression and opposite-extreme targeting across reversal/session models."
+    },
+    {
+      "id": "EYzP7c24AwM",
+      "file": "output/ict_books_yt/captions/txt/EYzP7c24AwM__Time_Levels_TTrades.txt",
+      "source_pdfs": [
+        "Time_Levels_TTrades.pdf"
+      ],
+      "read_full": true,
+      "evidence": [
+        {
+          "time": "00:24",
+          "rule": "Key EST time levels: 18:00 new daily candle, 00:00 midnight open, 08:30 news embargo lift, 09:30 NYSE open, 10:00 and 14:00 new 4-hour candle opens (all EST, 00:55)."
+        },
+        {
+          "time": "01:21",
+          "rule": "Midnight and 08:30 opens act as S/R and premium/discount reference (below open when bullish = discount; above when bearish = premium)."
+        },
+        {
+          "time": "01:35",
+          "rule": "Judas swing / order block forms as an opposing run at midnight, 08:30, or 09:30 that is then closed through (02:39, 02:45)."
+        },
+        {
+          "time": "04:32",
+          "rule": "Opposing run at a key open against anticipated bias followed by closure back through it validates the order block / manipulation leg."
+        },
+        {
+          "time": "05:17",
+          "rule": "Retests of propulsion/order blocks aligned with midnight/08:30 open provide continuation framing."
+        }
+      ],
+      "affected_slugs": [
+        "amd_session",
+        "judas_swing_nse",
+        "nse_early_reversal",
+        "nse_late_reversal"
+      ],
+      "disposition": "proxy_preserved_est_blocked: Canonical US EST 18:00/00:00/08:30/09:30/10:00/14:00 timestamps cannot map onto NSE cash hours; preserved explicit NSE open as discount/premium anchor and opposing-run CISD confirmation."
+    },
+    {
+      "id": "hKCMqh0ZsY0",
+      "file": "output/ict_books_yt/captions/txt/hKCMqh0ZsY0__Econ_Calendar_TTrades.txt",
+      "source_pdfs": [
+        "Econ_Calendar_TTrades.pdf"
+      ],
+      "read_full": true,
+      "evidence": [
+        {
+          "time": "00:35",
+          "rule": "General rule: avoid trading prior to the first high-impact news event of the week and skip Mondays (00:40, 02:16)."
+        },
+        {
+          "time": "01:08",
+          "rule": "Separate ForexFactory red-folder news into High (avoid day prior + release, trade after), Medium (avoid session prior + release, 01:42), Low (no restriction, 01:29)."
+        },
+        {
+          "time": "02:38",
+          "rule": "NFP protocol: watch Tue/Wed, avoid Thu (day prior to Friday NFP), focus post-NFP release on Friday."
+        },
+        {
+          "time": "05:02",
+          "rule": "Weekly profile templates include Midweek Reversal (Mon-Tue down, Wed low, Thu-Fri continuation, 07:22) and Consolidation Reversal (Thu sweeps low, Fri continuation, 08:49)."
+        },
+        {
+          "time": "05:40",
+          "rule": "Project weekly manipulation / failure swing to -4.0 SD (and -2.0 to -2.5 SD) to frame weekly expansion targets (06:25)."
+        }
+      ],
+      "affected_slugs": [
+        "weekly_range_profile"
+      ],
+      "disposition": "news_gate_blocked_profile_rules_applied: No RBI/CPI/FOMC/NFP/earnings calendar timestamps exist in NSE OHLCV so news gating is blocked; applied Monday skip (diw >= 1) and Tue-Thu weekly reversal window (diw <= 3) with opposite prior-week extreme target."
+    },
+    {
+      "id": "IeXtmeKqjnQ",
+      "file": "output/ict_books_yt/captions/txt/IeXtmeKqjnQ__NY_Manipulation_TTrades.txt",
+      "source_pdfs": [
+        "NY Manipulation TTrades.pdf"
+      ],
+      "read_full": true,
+      "evidence": [
+        {
+          "time": "00:54",
+          "rule": "NY Manipulation profile: London consolidates or fails to reach an HTF PD array; NY (08:30/09:30 EST, 02:10) manipulates that range."
+        },
+        {
+          "time": "01:23",
+          "rule": "Entry requires a change in state of delivery (CISD) after manipulating the prior session range."
+        },
+        {
+          "time": "01:47",
+          "rule": "Target draws toward previous day high/low or opposite side of the manipulated range (with failure swings along the path, 04:35, 05:10)."
+        },
+        {
+          "time": "04:14",
+          "rule": "Prefer retest entry in discount (long) / premium (short) of the dealing range rather than chasing extended moves."
+        },
+        {
+          "time": "08:27",
+          "rule": "Pair opposing range / PDH target with -2.0 to -2.5 SD projection confluence from the manipulation leg."
+        }
+      ],
+      "affected_slugs": [
+        "nse_late_reversal"
+      ],
+      "disposition": "material_fix_applied: Added causal opposing-run CISD confirmation, double-sweep suppression, and opposite morning-range extreme mechanical target to nse_late_reversal (explicit NSE afternoon substitute)."
+    },
+    {
+      "id": "kTWXpAo1uE8",
+      "file": "output/ict_books_yt/captions/txt/kTWXpAo1uE8__Standard_Deviation_Projections_TTrades_edu.txt",
+      "source_pdfs": [
+        "Standard_Deviation_Projections-TTrades_edu.pdf"
+      ],
+      "read_full": true,
+      "evidence": [
+        {
+          "time": "00:46",
+          "rule": "Fibonacci projection settings: 1, 0, -1, -2, -2.5, -4."
+        },
+        {
+          "time": "01:31",
+          "rule": "Anchor strictly on the manipulation leg: the swing that swept liquidity before changing state of delivery / shifting structure (01:35, 01:43)."
+        },
+        {
+          "time": "03:51",
+          "rule": "-2.0 to -2.5 SD signals retracement or reversal; displacing through it targets -4.0 SD max expansion (04:08), after which expect retracement to equilibrium (04:19)."
+        },
+        {
+          "time": "05:11",
+          "rule": "Pair SD zones with resting PD arrays / liquidity; liquidity just before -2.0 SD is treated as low-hanging fruit target (12:45)."
+        },
+        {
+          "time": "09:55",
+          "rule": "Top-down weekly example: classic sell week with Tuesday high projects hourly manipulation leg into Thursday -2.0 to -2.5 SD."
+        }
+      ],
+      "affected_slugs": [
+        "amd_session",
+        "amd_swing",
+        "weekly_range_profile"
+      ],
+      "disposition": "material_fix_applied: Applied causal manipulation-leg -2.0 SD target via base.sd_projection_levels to amd_session and amd_swing; weekly_range_profile uses opposite prior-week extreme liquidity target."
+    },
+    {
+      "id": "MPeeE55rNOw",
+      "file": "output/ict_books_yt/captions/txt/MPeeE55rNOw__Killzones_TTrades_edu.txt",
+      "source_pdfs": [
+        "Killzones-TTrades_edu.pdf"
+      ],
+      "read_full": true,
+      "evidence": [
+        {
+          "time": "01:00",
+          "rule": "All killzones are defined in New York / EST time with daylight-savings alignment (01:11)."
+        },
+        {
+          "time": "01:48",
+          "rule": "FX killzones (EST): Asia 20:00-00:00, London 02:00-05:00, NY AM 07:00-10:00 (01:54), London Close 10:00-12:00 (03:06)."
+        },
+        {
+          "time": "02:10",
+          "rule": "Indices killzones (EST): NY AM 08:30-11:00, PM 13:30-16:00 (02:12, 04:08); Asia and London unchanged."
+        },
+        {
+          "time": "12:29",
+          "rule": "Silver Bullet narrows a killzone to a 1-hour EST window (e.g., 10:00-11:00 EST, 12:53); killzone highs/lows serve as liquidity pivots."
+        }
+      ],
+      "affected_slugs": [
+        "silver_bullet_nse",
+        "nse_early_reversal",
+        "nse_late_reversal"
+      ],
+      "disposition": "proxy_preserved_est_blocked: Canonical EST FX/US-index killzones remain blocked on NSE cash equities; retained explicit NSE IST proxy buckets."
+    },
+    {
+      "id": "o0v4KQxZbpU",
+      "file": "output/ict_books_yt/captions/txt/o0v4KQxZbpU__Silver_Bullet_AM_TTrades_edu.txt",
+      "source_pdfs": [
+        "Silver_Bullet_AM-TTrades_edu.pdf"
+      ],
+      "read_full": true,
+      "evidence": [
+        {
+          "time": "00:28",
+          "rule": "Entries are taken strictly inside the 10:00-11:00 AM EST Silver Bullet window (01:24)."
+        },
+        {
+          "time": "00:48",
+          "rule": "Framework: mark the previous hour's candle high and low (09:00-10:00 candle, 00:50, 00:58)."
+        },
+        {
+          "time": "01:54",
+          "rule": "Wait for a stop raid strictly beyond either the prior-hour high or low, then enter reversal (breaker/FVG/OB) back inside."
+        },
+        {
+          "time": "01:14",
+          "rule": "Mechanical target is the opposite side of the previous hour's candle (used consistently across backtest trades, e.g., 13:08)."
+        },
+        {
+          "time": "06:29",
+          "rule": "Trade management in backtest: move stop to break-even once price reaches 3R (06:32)."
+        },
+        {
+          "time": "09:44",
+          "rule": "Cancel unfilled resting limit orders once the 1-hour window closes (11:00)."
+        },
+        {
+          "time": "28:03",
+          "rule": "Sample caveat: FX Replay test covered only 15 trades over 45 days (28:25) on NQ/NAS100 with ~5R average RR (27:49)."
+        }
+      ],
+      "affected_slugs": [
+        "silver_bullet_nse"
+      ],
+      "disposition": "Applied previous reference-range raid, FVG limit, opposite reference-range target, exclusive window-close order cancellation, and 3R break-even from the next completed-bar decision. NSE minute-data proxy."
+    },
+    {
+      "id": "Pcbyc9TdNsU",
+      "file": "output/ict_books_yt/captions/txt/Pcbyc9TdNsU__AMD_STD_TTrades_edu.txt",
+      "source_pdfs": [
+        "AMD_STD-TTrades_edu.pdf"
+      ],
+      "read_full": true,
+      "evidence": [
+        {
+          "time": "00:33",
+          "rule": "AMD = Accumulation (consolidation range), Manipulation (false breakout / liquidity sweep, 00:35), Distribution (real move opposite manipulation, 00:40)."
+        },
+        {
+          "time": "02:05",
+          "rule": "Manipulation must be followed by aggressive displacement back into the range plus MSS/CISD; otherwise continuation is likely."
+        },
+        {
+          "time": "02:52",
+          "rule": "Project the manipulation leg (swing making the sweep extreme) to -2.0 to -2.5 SD first target and -4.0 SD max expansion (03:26)."
+        },
+        {
+          "time": "05:02",
+          "rule": "Box setup uses candle bodies to define consolidation and enters on retest of the body extreme (06:04) with stop at manipulation extreme."
+        },
+        {
+          "time": "08:34",
+          "rule": "Cross-session template: Asia accumulates, London manipulates, NY distributes toward low-hanging fruit just before -2.0 SD (10:14)."
+        }
+      ],
+      "affected_slugs": [
+        "amd_session",
+        "amd_swing"
+      ],
+      "disposition": "material_fix_applied: Added aggressive displacement + causal CISD confirmation and manipulation-leg -2.0 SD target to both amd_session and amd_swing; kept wick-based accumulation box explicitly noted as conservative proxy."
+    },
+    {
+      "id": "sIcsLFSNoXM",
+      "file": "output/ict_books_yt/captions/txt/sIcsLFSNoXM__OHLC_OLHC_TTrades.txt",
+      "source_pdfs": [
+        "OHLC_OLHC_TTrades.pdf"
+      ],
+      "read_full": true,
+      "evidence": [
+        {
+          "time": "01:07",
+          "rule": "Directional candle: open -> small manipulation wick -> expansion -> close (wick smaller than body, 01:40)."
+        },
+        {
+          "time": "06:01",
+          "rule": "Reversal candle: open -> directional run that fails and reverses -> wick larger than body (06:36)."
+        },
+        {
+          "time": "09:31",
+          "rule": "Indecision candle: long wicks on both sides with open and close near each other (10:10), resembling broadening/seek-and-destroy days (10:33)."
+        },
+        {
+          "time": "11:50",
+          "rule": "Avoid expecting more than 3 consecutive directional expansion candles of the same type without a reversal or consolidation."
+        }
+      ],
+      "affected_slugs": [
+        "amd_session",
+        "amd_swing",
+        "weekly_range_profile"
+      ],
+      "disposition": "context_recorded_partial_use: Underpins OLHC/OHLC framing for AMD/PO3 and weekly reversal profiles; 3-candle exhaustion rule logged as research limitation without arbitrary filtering."
+    },
+    {
+      "id": "TCFvsZeYvV8",
+      "file": "output/ict_books_yt/captions/txt/TCFvsZeYvV8__Power_Of_Three_TTrades_edu.txt",
+      "source_pdfs": [
+        "Power_Of_Three-TTrades_edu.pdf"
+      ],
+      "read_full": true,
+      "evidence": [
+        {
+          "time": "00:34",
+          "rule": "Power of Three requires higher-timeframe order flow / draw on liquidity narrative rather than isolated pattern matching."
+        },
+        {
+          "time": "02:27",
+          "rule": "Two entry styles: (1) reversal inside manipulation (inversion/CISD/box setup, 04:29), (2) continuation inside distribution (02:42)."
+        },
+        {
+          "time": "03:09",
+          "rule": "PO3/AMD is fractal across intraday and higher timeframes."
+        },
+        {
+          "time": "14:50",
+          "rule": "When accumulation is unclear, identify aggressive move out and aggressive move back into a range first, then map the prior box backward."
+        }
+      ],
+      "affected_slugs": [
+        "amd_session",
+        "amd_swing"
+      ],
+      "disposition": "material_fix_applied: Enforced aggressive displacement back into range and causal CISD confirmation inside manipulation leg."
+    },
+    {
+      "id": "xdzyejskSKE",
+      "file": "output/ict_books_yt/captions/txt/xdzyejskSKE__NY_Reversal_TTrades.txt",
+      "source_pdfs": [
+        "NY Reversal TTrades.pdf"
+      ],
+      "read_full": true,
+      "evidence": [
+        {
+          "time": "00:57",
+          "rule": "NY Reversal occurs when London never reached a relevant HTF PD array; price extends into NY to hit the level and reverse."
+        },
+        {
+          "time": "02:02",
+          "rule": "Wait for a true change in state of delivery (CISD) after sweeping the key level; watch out for fake CISD before liquidity purge (03:43)."
+        },
+        {
+          "time": "03:14",
+          "rule": "Targets are opposing low-resistance liquidity / session highs-lows and failure swings (08:32)."
+        },
+        {
+          "time": "06:28",
+          "rule": "Example trades require >= 2R target clearance (2.65R at 06:28; 2R at 08:40); key NY triggers are 08:30, 09:30, 10:00 EST (09:41)."
+        }
+      ],
+      "affected_slugs": [
+        "nse_late_reversal"
+      ],
+      "disposition": "material_fix_applied: Required causal CISD confirmation after single-side sweep of the morning range and assigned opposite morning-range extreme as mechanical target."
+    },
+    {
+      "id": "y6SnEdASVLY",
+      "file": "output/ict_books_yt/captions/txt/y6SnEdASVLY__London_Reversal_TTrades.txt",
+      "source_pdfs": [
+        "London Reversal TTrades.pdf"
+      ],
+      "read_full": true,
+      "evidence": [
+        {
+          "time": "01:19",
+          "rule": "Classic expansion day: London (02:00-05:00 EST) sweeps/manipulates forming the daily candle wick (01:41)."
+        },
+        {
+          "time": "01:31",
+          "rule": "London reverses via CISD / MSS (03:02); NY (08:30-12:00 EST, 00:43) continues off London's reversal (01:51)."
+        },
+        {
+          "time": "03:58",
+          "rule": "Retests of OB / propulsion block offer continuation entries; examples target 2R (04:03) or HTF equilibrium."
+        }
+      ],
+      "affected_slugs": [
+        "nse_early_reversal"
+      ],
+      "disposition": "material_fix_applied: Removed non-sweep fallback (sess_o - sess_l >= 0.45 * rng), required real liquidity raid of prior-session or prior-confirmed swing extreme plus causal CISD/MSS reclaim, and assigned opposite prior-session extreme target."
+    }
+  ],
+  "strategies": [
+    {
+      "slug": "amd_session",
+      "change": "Kept intraday NSE early-box accumulation (<=10:15/10:45/10:00 IST) -> post-box single-side sweep -> distribution reclaim before afternoon cutoff (14:00/13:30/14:30 IST). Added mandatory aggressive displacement candle (body >= 0.50/0.80/0.30 ATR) AND causal opposing-run CISD close-through (open of first opposing candle in the run leading into the sweep). Preserved double-sweep suppression (swept both sides = no bias). Policy remains 3 (next-open market).",
+      "stop": "Running post-accumulation manipulation extreme (man_lo for long, man_hi for short).",
+      "target": "Absolute price: -2.0 SD projection of the causal manipulation leg via base.sd_projection_levels(leg_lo, leg_hi, side)['-2.0'], where bull leg anchors man_lo to max(acc_hi, pre_sweep_hi) and bear leg anchors min(acc_lo, pre_sweep_lo) to man_hi. NaN when invalid or not strictly ahead of entry.",
+      "limitations": [
+        "Explicit NSE IST research proxy replacing canonical Asia/London/NY midnight-EST AMD; no overnight futures auction data.",
+        "Accumulation box uses full wicks rather than Box-Setup candle bodies (conservative liquidity boundary proxy).",
+        "No HTF narrative / daily-bias gate or -2.5/-4.0 SD partial scaling; engine uses scalar entry_policy=3."
+      ],
+      "sources": [
+        "Pcbyc9TdNsU (00:33, 02:05, 02:52, 05:02, 08:34)",
+        "TCFvsZeYvV8 (00:34, 02:27, 04:29, 14:50)",
+        "kTWXpAo1uE8 (00:46, 01:31, 03:51, 05:11)",
+        "EYzP7c24AwM (01:21, 02:39)",
+        "sIcsLFSNoXM (01:07, 06:01)",
+        "ICT Power of 3 PDF Download.pdf"
+      ]
+    },
+    {
+      "slug": "amd_swing",
+      "change": "Kept multi-bar causal consolidation box (W=10/15/7 ending man_w=5/4/7 bars earlier) and tight range filter (<=3.0/2.3/3.8 ATR). Fixed manipulation detection to include same-bar sweep-and-reclaim (min(rec_lo, l[t]) / max(rec_hi, h[t])), suppressed double sweeps across the manipulation window, and added mandatory causal opposing-run CISD close-through alongside displacement (body >= 0.60/0.90/0.40 ATR) before firing edge-triggered signal. Policy remains 3 (next-open market).",
+      "stop": "Manipulation-window extreme (man_lo for long, man_hi for short).",
+      "target": "Absolute price: -2.0 SD projection of the causal manipulation leg via base.sd_projection_levels(leg_lo, leg_hi, side)['-2.0'], anchored from man_lo to box_hi (long) or box_lo to man_hi (short). NaN when invalid or not strictly ahead of entry.",
+      "limitations": [
+        "Pure single-TF OHLCV swing PO3 proxy; omits HTF narrative, economic news timing, and 3-candle exhaustion filter.",
+        "Anchor uses prior box boundary (box_hi/box_lo) as conservative manipulation-leg origin when sub-bar swing pivot is unobserved."
+      ],
+      "sources": [
+        "Pcbyc9TdNsU (00:33, 02:05, 02:52)",
+        "TCFvsZeYvV8 (02:27, 03:09, 14:50)",
+        "kTWXpAo1uE8 (00:46, 01:31, 03:51)",
+        "sIcsLFSNoXM (06:01, 11:50)"
+      ]
+    },
+    {
+      "slug": "judas_swing_nse",
+      "change": "Kept intraday NSE opening false-drive latch (<=10:00/09:45/10:15 IST, >=0.40/0.70/0.25 ATR from sess_o; profile 1 also requires PDH/PDL raid) and reversal deadline (<=10:30/10:15/11:00 IST). Replaced bare close-across-open trigger with mandatory reversal confirmation: directional candle reclaim past sess_o AND causal opposing-run CISD (profile 1 requires both CISD and MSS past last_sw_h/last_sw_l) with minimum body displacement. Policy remains 3 (next-open market).",
+      "stop": "Intraday Judas-swing extreme (sess_l for long, sess_h for short).",
+      "target": "Absolute price: prior-session liquidity extreme (prev_sess_h for long, prev_sess_l for short) per ICT Judas Swing PDF p.4. NaN when missing or not strictly ahead of entry.",
+      "limitations": [
+        "Explicit NSE 09:15 IST opening substitute proxy; NOT canonical 00:00-05:00 EST London/NY Judas Swing.",
+        "PDF p.4 describes FVG/OB pullback limit entry; retained next-open policy=3 because scalar policy and 15m/1h bar widths make FVG-only fills inside a 45-75 min opening window sparse.",
+        "No daily-bias external filter or news/gap-open exclusion; 2h bars cannot resolve opening reversals inside rev_end."
+      ],
+      "sources": [
+        "ICT Judas Swing PDF Download.pdf (pp.1-4)",
+        "EYzP7c24AwM (01:35, 02:39, 04:32)"
+      ]
+    },
+    {
+      "slug": "silver_bullet_nse",
+      "change": "Material rewrite to match o0v4KQxZbpU AM model within coarse NSE substitute buckets: replaced arbitrary 2L2R swing sweep with strictly prior completed reference-hour range (09:15-09:59 IST -> active 10:00-11:00/11:15 IST; afternoon profile 0/2: 12:30-13:29 IST -> active 13:30-14:30/14:45 IST). Tracks single-side sweep strictly inside the active window (suppressing double-swept windows per 6zTz7WMdMWg), requires chronological same-session 3-candle FVG with gap >= 0.15/0.25/0.08 ATR reclaiming back inside the reference range, and limits to one signal per window per symbol. Policy remains 0 (resting limit at FVG midpoint/CE). The minute replay cancels unfilled orders at the stated window close and moves stops to raw entry after a completed post-fill bar touches 3R.",
+      "stop": "Worse of FVG candle-1 extreme and active-window manipulation extreme: min(l[t-2], man_lo) for long, max(h[t-2], man_hi) for short.",
+      "target": "Absolute price: opposite extreme of the strictly prior reference-hour bucket (ref_hi for long, ref_lo for short) per o0v4KQxZbpU (01:14). NaN when missing or not strictly ahead of entry.",
+      "limitations": "NSE 1m and 5m adaptation using explicit IST windows. The original New York window and synchronized index futures require separate data. Post-fill management uses completed OHLC bars. Fees and slippage still apply at break-even.",
+      "sources": [
+        "o0v4KQxZbpU (00:28, 00:48, 01:14, 01:54, 06:29, 09:44, 28:03)",
+        "6zTz7WMdMWg (00:12, 01:14, 03:52)",
+        "MPeeE55rNOw (01:00, 12:29, 12:53)",
+        "ICT Silver Bullet Strategy PDF Download.pdf (pp.1-3)"
+      ]
+    },
+    {
+      "slug": "nse_early_reversal",
+      "change": "Kept explicit NSE early-session substitute windows (09:45-11:15 / 10:00-11:00 / 09:30-11:30 IST). Removed the non-sweep fallback (sess_o - sess_l >= 0.45 * rng) from profiles 0 and 2: profiles 0 and 1 now require prior-session extreme raid (pdl/pdh), and profile 2 allows pdl/pdh or a pre-session confirmed 2L2R swing raid (never an arbitrary percentage of range). Added double-sweep suppression and mandatory causal opposing-run CISD confirmation (profile 1 requires both CISD and MSS past last_sw_h/last_sw_l) alongside close past sess_o and directional candle. Policy remains 3 (next-open market).",
+      "stop": "Early-session manipulation extreme (sess_l for long, sess_h for short).",
+      "target": "Absolute price: opposite prior-session extreme (prev_sess_h for long, prev_sess_l for short). NaN when missing or not strictly ahead of entry (e.g., if session already passed it).",
+      "limitations": [
+        "Explicit NSE substitute proxy; exact London 02:00-05:00 EST FX killzone and overnight session handoff are blocked.",
+        "No OB/propulsion-block pullback limit entry (scalar policy=3) or 2R minimum-clearance filter.",
+        "No prior-day HTF bias gate."
+      ],
+      "sources": [
+        "y6SnEdASVLY (00:43, 01:19, 01:31, 01:51, 03:02, 04:03)",
+        "6zTz7WMdMWg (01:14, 03:52)",
+        "EYzP7c24AwM (01:21, 02:39)",
+        "MPeeE55rNOw (01:00, 01:48)"
+      ]
+    },
+    {
+      "slug": "nse_late_reversal",
+      "change": "Kept completed morning-range framing (09:15-12:30 IST) and explicit NSE afternoon substitute windows (13:15-14:45 / 13:30-14:30 / 13:00-15:00 IST). Replaced bare 3-bar-high breakout check with mandatory causal opposing-run CISD close-through and directional candle after single-side morning-range sweep (profile 1 also requires breaking prior 3-bar extreme). Preserved double-sweep suppression (swept both m_hi and m_lo = no bias). Policy remains 3 (next-open market).",
+      "stop": "Afternoon manipulation extreme (aft_lo for long, aft_hi for short).",
+      "target": "Absolute price: opposite completed morning-range extreme (m_hi for long, m_lo for short) per IeXtmeKqjnQ and xdzyejskSKE. NaN when invalid or not strictly ahead of entry.",
+      "limitations": [
+        "Explicit NSE afternoon substitute proxy; exact NY 08:30-11:00 EST killzone, COMEX open, and US macro releases are blocked.",
+        "Does not verify whether morning range failed to reach an HTF PD array (single-TF morning range only).",
+        "No 2R minimum-clearance gate or discount/premium retest limit entry (scalar policy=3)."
+      ],
+      "sources": [
+        "IeXtmeKqjnQ (00:54, 01:23, 01:47, 02:10, 04:14, 08:27)",
+        "xdzyejskSKE (00:57, 02:02, 03:14, 03:43, 06:28, 08:40)",
+        "6zTz7WMdMWg (01:14, 03:52)",
+        "EYzP7c24AwM (01:21, 02:39)",
+        "MPeeE55rNOw (01:00, 02:10)"
+      ]
+    },
+    {
+      "slug": "weekly_range_profile",
+      "change": "Kept non-weekly guard and base._compute_week_open_running(f). Skips diw == 0 (Monday / first session of week per hKCMqh0ZsY0 00:40 and PDF Classic Tue/Wed/Thu profiles) and expands window to diw <= 3/2/3 (covering Tuesday, Wednesday, and Consolidation Thursday reversals). Removed profile 2 midpoint sweep so all profiles sweep real prior-week external liquidity (prev_week_l / prev_week_h). Added Seek-and-Destroy double-sweep suppression ((wl < pwl) & (wh > pwh) -> no trade per PDF pp.10-11) and mandatory causal opposing-run CISD close-through with displacement (body >= 0.60/1.00/0.40 ATR). Fires at most once per side per week. Policy remains 3 (next-open market).",
+      "stop": "Week-to-date manipulation extreme (wl for long, wh for short).",
+      "target": "Absolute price: opposite prior-week extreme (prev_week_h for long, prev_week_l for short). NaN when missing or not strictly ahead of entry.",
+      "limitations": [
+        "Economic calendar timestamps (RBI/CPI/FOMC/NFP/earnings) are absent in NSE OHLCV; news-day avoidance and NFP protocol from hKCMqh0ZsY0 are blocked.",
+        "Uses 0-indexed trading-day-in-week (diw), which shifts relative to calendar weekday during NSE holiday weeks.",
+        "Does not distinguish HTF premium/discount array context or weekly -4.0 SD max-expansion scaling."
+      ],
+      "sources": [
+        "ICT Weekly Range Profiles PDF Download.pdf (pp.1-13)",
+        "hKCMqh0ZsY0 (00:35, 00:40, 02:38, 05:02, 05:40, 08:49)",
+        "6zTz7WMdMWg (01:14, 03:52)",
+        "kTWXpAo1uE8 (09:55)",
+        "sIcsLFSNoXM (11:50)"
+      ]
+    }
+  ]
+}

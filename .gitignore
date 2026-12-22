@@ -4,3 +4,16 @@ __pycache__/
 .DS_Store
 Thumbs.db
 *.log
+.env
+.env.*
+!.env.example
+.venv/
+/ICT_books/
+/indian_data/
+/output/ict_books_yt/
+/output/indian_ict_overnight/
+/output/indian_joint/
+/output/indian_ob/
+/output/indian_ob_craft/
+/output/indian_turtle/
+/output/nse-ict-handoff.*

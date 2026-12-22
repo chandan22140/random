@@ -1,0 +1,577 @@
+{
+  "branch": "structure",
+  "assigned_videos": [
+    "1YRs4Z1lMws",
+    "27S9gjgcSlI",
+    "3OivsP1j_UE",
+    "AdmnWLjf8rY",
+    "c_mh19e3mhI",
+    "g3oDYq4P9ZE",
+    "MlMsG7li9zY",
+    "mwmWNCTEYtY",
+    "q1NmxUTm4n4",
+    "q40pRwjuPYQ",
+    "sgAnVR6RSDg",
+    "Tjk9bXERZy0",
+    "U8xH2dEgH5A",
+    "umyCqr_0NsI",
+    "YESqIoA7Wyg"
+  ],
+  "scope_slugs": [
+    "irl_to_erl",
+    "erl_to_irl",
+    "sons",
+    "htf_sons",
+    "broadening_reversal",
+    "liquidity_sweep",
+    "liquidity_run",
+    "turtle_soup",
+    "ote_retracement",
+    "smt_niftybees",
+    "rs_nifty_proxy",
+    "daily_bias_pullback"
+  ],
+  "pdf_sources_reviewed": [
+    "ICT Turtle Soup PDF Download.pdf",
+    "ICT High & Low Resistance Liquidity Run PDF Download (1).pdf",
+    "ICT Liquidity Sweep and Liquidity Run PDF Download.pdf",
+    "ICT Liquidity Pool PDF Download.pdf",
+    "OTE-TTrades_edu.pdf",
+    "SMT-TTrades_edu.pdf",
+    "IRL-ERL-TTrades_edu.pdf",
+    "ERL_IRL_Model_TTrades.pdf",
+    "Sons_Model-TTrades_edu.pdf",
+    "Sons_Model_HTF-TTrades_edu.pdf",
+    "Broadening_Formations-TTrades.pdf",
+    "Daily_Bias-TTrades_edu.pdf",
+    "Relative_Strength_ES.NQ-TTrades.pdf"
+  ],
+  "assumptions": [
+    "Single-timeframe causal NSE OHLCV plus aligned NIFTYBEES benchmark OHLC only; no future bars, sub-minute/30s/1m data, US futures (ES/NQ/YM), DXY, or FX killzone timestamps.",
+    "No canonical NSE session alignment is invented; intraday prior-session and prior-week references reuse strictly completed group OHLC from build_features.",
+    "Fixed FX pip stops (40/50 pips in Liquidity Pool PDF) and NQ point caps (12 handles in Son's Model) are not portable to NSE equities; stops use causal structural raid/origin/FVG extremes.",
+    "target is an absolute float32 price known at the signal bar (NaN where ineligible for that signal), or None where the source does not define a mechanical target price."
+  ],
+  "captions": [
+    {
+      "id": "1YRs4Z1lMws",
+      "read_full": true,
+      "txt_path": "output/ict_books_yt/captions/txt/1YRs4Z1lMws__OTE_TTrades_edu.txt",
+      "source_pdf": "OTE-TTrades_edu.pdf [p.10]",
+      "evidence": [
+        {
+          "time": "00:38-00:46",
+          "rule": "Fibonacci settings are 0, 0.5, 0.62, 0.705, 0.79, and 1; OTE zone is 0.62 to 0.79 with midpoint 0.705."
+        },
+        {
+          "time": "02:04-02:45",
+          "rule": "Anchor Fib from swing high to swing low for bearish retracements and swing low to swing high for bullish retracements."
+        },
+        {
+          "time": "03:07-03:35",
+          "rule": "From the 0.62-0.79 retracement, target opposing liquidity resting past the 0 level (sellside below swing low / buyside above swing high)."
+        },
+        {
+          "time": "05:24-05:35",
+          "rule": "Align OTE with overlapping PD arrays such as an FVG or order block mean threshold (50% of body) when the OB open lies outside OTE."
+        },
+        {
+          "time": "08:30-08:35",
+          "rule": "Out-of-killzone touches are skipped in canonical FX/futures workflow (killzone timing not portable to NSE cash)."
+        },
+        {
+          "time": "10:39-11:50",
+          "rule": "Prefers 0.705 entry (0.62 if prioritizing fill), stop at swing origin (1.0), targets opposing swing extreme (3.4R example) with 2 to 2.5 SD confluence."
+        }
+      ],
+      "affected_slugs": ["ote_retracement"],
+      "disposition": "patch"
+    },
+    {
+      "id": "27S9gjgcSlI",
+      "read_full": true,
+      "txt_path": "output/ict_books_yt/captions/txt/27S9gjgcSlI__SMT_TTrades_edu.txt",
+      "source_pdf": "SMT-TTrades_edu.pdf [p.12]",
+      "evidence": [
+        {
+          "time": "01:06-01:25",
+          "rule": "Correlated assets normally mirror HH/HL or LH/LL; SMT divergence occurs when one makes a lower low / higher high while the other holds a higher low / lower high."
+        },
+        {
+          "time": "02:55-03:05",
+          "rule": "SMT is a confluence to a reversal, not a standalone blind entry trigger; wait for structure/displacement/setup alignment."
+        },
+        {
+          "time": "04:43-05:05",
+          "rule": "Not all SMTs matter; focus on key liquidity levels such as session highs/lows, previous day highs/lows, and HTF POIs."
+        },
+        {
+          "time": "07:56-08:15",
+          "rule": "Wait for displacement/breaker/FVG confirmation after SMT before entering; target opposing equal highs/lows or failure swings."
+        },
+        {
+          "time": "10:07-10:30",
+          "rule": "Trading the asset that swept liquidity places the stop beyond a high-resistance liquidity extreme."
+        },
+        {
+          "time": "12:26-12:35",
+          "rule": "Inversely correlated pairs compare opposite extremes (HH vs LL); not applicable to stock-vs-NIFTYBEES positively correlated proxy."
+        },
+        {
+          "time": "15:33-16:45",
+          "rule": "SMT can also occur when one asset taps into an FVG while the correlated asset fails to reach its corresponding FVG (requires aligned multi-TF/LTF)."
+        }
+      ],
+      "affected_slugs": ["smt_niftybees"],
+      "disposition": "patch"
+    },
+    {
+      "id": "3OivsP1j_UE",
+      "read_full": true,
+      "txt_path": "output/ict_books_yt/captions/txt/3OivsP1j_UE__IRL_ERL_TTrades_edu.txt",
+      "source_pdf": "IRL-ERL-TTrades_edu.pdf [p.11]",
+      "evidence": [
+        {
+          "time": "00:46-01:05",
+          "rule": "Market alternates between external range liquidity (old swing highs/lows) and internal range liquidity (fair value gaps); IRL->ERL after respecting FVG, ERL->IRL after failing to displace beyond swing extreme."
+        },
+        {
+          "time": "03:27-03:35",
+          "rule": "If price displaces through an FVG instead of respecting it, it creates an inversion rather than continuing IRL->ERL."
+        },
+        {
+          "time": "05:36-05:45",
+          "rule": "After IRL tap and confirmation shift, stop goes at the swept high/low inside the FVG and target is the opposing external swing high/low."
+        },
+        {
+          "time": "10:10-10:20",
+          "rule": "The IRL/ERL cycle applies on any timeframe (weekly, daily, 4H, 1H, 5m)."
+        }
+      ],
+      "affected_slugs": ["irl_to_erl", "erl_to_irl"],
+      "disposition": "patch"
+    },
+    {
+      "id": "AdmnWLjf8rY",
+      "read_full": true,
+      "txt_path": "output/ict_books_yt/captions/txt/AdmnWLjf8rY__Sons_Model_HTF_TTrades_edu.txt",
+      "source_pdf": "Sons_Model_HTF-TTrades_edu.pdf [p.9]",
+      "evidence": [
+        {
+          "time": "00:35-01:08",
+          "rule": "Framework 1: 4H/1H DOL (old high/low/imbalance), 15m stop raid in opposite direction of DOL plus candle close back in, then 1m FVG entry targeting DOL."
+        },
+        {
+          "time": "05:06-05:40",
+          "rule": "Framework 2: D1/4H DOL, 1H stop raid in opposite direction of DOL (discretionary option skips waiting for 1H close back in), then 5m FVG/inversion entry targeting DOL."
+        },
+        {
+          "time": "06:40-06:50",
+          "rule": "Failure swings before DOL can be used for earlier profit taking to avoid round-tripping to breakeven."
+        },
+        {
+          "time": "08:32-08:40",
+          "rule": "Stop loss is placed beyond the stop-raid extreme or high/low of day."
+        },
+        {
+          "time": "11:04-11:30",
+          "rule": "When structural DOL yields too small R (e.g. 1.14R), standard deviation projections (2.0 or 4.0 SD) may be used as alternative targets."
+        }
+      ],
+      "affected_slugs": ["htf_sons"],
+      "disposition": "patch"
+    },
+    {
+      "id": "c_mh19e3mhI",
+      "read_full": true,
+      "txt_path": "output/ict_books_yt/captions/txt/c_mh19e3mhI__Relative_Strength_ES_NQ_TTrades.txt",
+      "source_pdf": "Relative_Strength_ES.NQ-TTrades.pdf [p.7]",
+      "evidence": [
+        {
+          "time": "00:34-00:55",
+          "rule": "Relative strength/weakness compares two correlated assets to identify which is more bullish (stronger) or bearish (weaker)."
+        },
+        {
+          "time": "00:58-01:45",
+          "rule": "Judge RS/RW via swing points (taking vs failing to take highs/lows), candle closures, and candle sizes."
+        },
+        {
+          "time": "02:08-02:45",
+          "rule": "Look for shorts in the relatively weaker asset and longs in the relatively stronger asset when reacting off PD arrays (OB/FVG)."
+        },
+        {
+          "time": "04:40-05:10",
+          "rule": "Use the ratio chart (Asset A / Asset B): rising ratio means A is stronger than B (prefer A longs); falling ratio means A is weaker than B (prefer A shorts)."
+        },
+        {
+          "time": "11:16-11:45",
+          "rule": "Research hypothesis: reversals (sweep and reclaim) on the A/B ratio chart can precede or signal a change in correlation/leadership."
+        }
+      ],
+      "affected_slugs": ["rs_nifty_proxy"],
+      "disposition": "patch"
+    },
+    {
+      "id": "g3oDYq4P9ZE",
+      "read_full": true,
+      "txt_path": "output/ict_books_yt/captions/txt/g3oDYq4P9ZE__Daily_Bias_TTrades_edu.txt",
+      "source_pdf": "Daily_Bias-TTrades_edu.pdf [p.9]",
+      "evidence": [
+        {
+          "time": "00:28-01:15",
+          "rule": "Frame daily bias and DOL using previous day high/low (PDH/PDL): trending continuation seeks prior extreme; failure to displace flips bias to the opposite extreme."
+        },
+        {
+          "time": "02:28-02:35",
+          "rule": "Taking PDH and failing to close above it frames bearish bias targeting PDL (and mirrored for PDL sweeps)."
+        },
+        {
+          "time": "03:04-03:50",
+          "rule": "Outside bar taking both sides resolves by which extreme failed to hold close; gap above and close back inside is bearish toward PDL."
+        },
+        {
+          "time": "04:54-05:15",
+          "rule": "Same continuation/reversal framework applies to previous week high and low (PWH/PWL)."
+        },
+        {
+          "time": "08:27-08:50",
+          "rule": "Next Day Model: failure to displace beyond a swing high/low or respect of a PD array anticipates an OHLC (bearish) or OLHC (bullish) next candle toward DOL."
+        },
+        {
+          "time": "15:37-15:45",
+          "rule": "Execution enters on an FVG aligned with daily bias, stop beyond the raid/FVG high or low, targeting fixed 2R, PDL/PDH, or next swing point."
+        }
+      ],
+      "affected_slugs": ["daily_bias_pullback"],
+      "disposition": "patch"
+    },
+    {
+      "id": "MlMsG7li9zY",
+      "read_full": true,
+      "txt_path": "output/ict_books_yt/captions/txt/MlMsG7li9zY__Discount_Premium_TTrades_edu.txt",
+      "source_pdf": "Discount__Premium-TTrades_edu.pdf [p.8]",
+      "evidence": [
+        {
+          "time": "00:43-00:55",
+          "rule": "Equilibrium is the 0.5 Fib of the swing high-to-low dealing range; above 0.5 is premium, below 0.5 is discount."
+        },
+        {
+          "time": "01:39-01:55",
+          "rule": "Buying in discount and selling in premium improves R:R (>1R to opposing range extreme); look for long PD arrays in discount and short PD arrays in premium."
+        },
+        {
+          "time": "07:42-07:50",
+          "rule": "OTE entry deepens discount/premium entry versus equilibrium (3.43R vs 1.6R example)."
+        }
+      ],
+      "affected_slugs": ["irl_to_erl", "ote_retracement"],
+      "disposition": "component_supporting_patch"
+    },
+    {
+      "id": "mwmWNCTEYtY",
+      "read_full": true,
+      "txt_path": "output/ict_books_yt/captions/txt/mwmWNCTEYtY__ERL_IRL_Model_TTrades.txt",
+      "source_pdf": "ERL_IRL_Model_TTrades.pdf [p.13]",
+      "evidence": [
+        {
+          "time": "00:34-00:45",
+          "rule": "Internal range liquidity is explicitly a 3-candle fair value gap (non-overlapping outer wicks); external range liquidity is swing highs/lows."
+        },
+        {
+          "time": "01:50-02:15",
+          "rule": "Model sequence: HTF ERL->IRL or IRL->ERL, then on LTF killzone -> stop raid -> market structure shift -> FVG entry -> target 2R (or HTF draw as runner)."
+        },
+        {
+          "time": "04:44-04:59",
+          "rule": "Stop placed at the FVG candle-1 extreme or swept swing low/high; targets 2R (vs 3.16R to full HTF FVG)."
+        },
+        {
+          "time": "10:05-10:15",
+          "rule": "On aggressive displacement, enter at FVG consequent encroachment (50%) or premium/discount of the leg."
+        },
+        {
+          "time": "12:39-12:48",
+          "rule": "Timeframe triplet scales upward from D1/H1/5m to Monthly/D1/H1 for swing trading."
+        }
+      ],
+      "affected_slugs": ["irl_to_erl", "erl_to_irl"],
+      "disposition": "patch"
+    },
+    {
+      "id": "q1NmxUTm4n4",
+      "read_full": true,
+      "txt_path": "output/ict_books_yt/captions/txt/q1NmxUTm4n4__Relative_Strength_ES_NQ_TTrades.txt",
+      "source_pdf": "Relative_Strength_ES.NQ-TTrades.pdf [p.4]",
+      "evidence": [
+        {
+          "time": "00:11-00:35",
+          "rule": "SMT occurs when correlated assets diverge at a key low/high: one breaks the level while the other fails to break it."
+        },
+        {
+          "time": "04:06-04:20",
+          "rule": "SMT can also occur within a fair value gap when one asset retraces into the FVG and the correlated asset fails to reach its corresponding FVG."
+        },
+        {
+          "time": "05:10-07:05",
+          "rule": "Uses SMT as confluence for an LTF entry model; optionally uses the correlated asset sweeping its liquidity target as a discretionary early exit signal (not known at entry)."
+        }
+      ],
+      "affected_slugs": ["smt_niftybees", "rs_nifty_proxy"],
+      "disposition": "patch"
+    },
+    {
+      "id": "q40pRwjuPYQ",
+      "read_full": true,
+      "txt_path": "output/ict_books_yt/captions/txt/q40pRwjuPYQ__Sons_Model_TTrades_edu.txt",
+      "source_pdf": "Sons_Model-TTrades_edu.pdf [p.6]",
+      "evidence": [
+        {
+          "time": "00:10-00:25",
+          "rule": "ICT Son's Model (Cameron's model) has three components: (1) Draw on Liquidity, (2) Stop Raid, (3) Entry — NOT a nearby equal-bar stop cluster."
+        },
+        {
+          "time": "00:25-01:15",
+          "rule": "Component 1: H1 or M15 old high/low/FVG DOL. Component 2: M5 stop raid in the opposite direction of DOL plus an up-close candle (long) or down-close candle (short) closing back in."
+        },
+        {
+          "time": "01:16-01:40",
+          "rule": "Component 3: Drop to 30s chart after the M5 close and enter on a same-direction FVG. NQ-specific 12-handle max stop and fixed 1:1 target are discussed (30s bars unavailable in NSE OHLCV)."
+        },
+        {
+          "time": "07:54-08:45",
+          "rule": "TTrades adjustment: replace fixed 1:1 with structural targets (previous high/low or FVG DOL) for higher R:R."
+        },
+        {
+          "time": "08:57-09:10",
+          "rule": "Discretionary variant drops to LTF immediately on the stop raid without waiting for the raid candle close."
+        }
+      ],
+      "affected_slugs": ["sons"],
+      "disposition": "patch_major_semantic_fix"
+    },
+    {
+      "id": "sgAnVR6RSDg",
+      "read_full": true,
+      "txt_path": "output/ict_books_yt/captions/txt/sgAnVR6RSDg__Basic_Market_Structure_TTrades_edu.txt",
+      "source_pdf": "Basic_Market_Structure-TTrades_edu.pdf [p.14]",
+      "evidence": [
+        {
+          "time": "00:41-01:15",
+          "rule": "Uptrend consists of higher highs and higher lows; downtrend consists of lower highs and lower lows based on confirmed swing points."
+        },
+        {
+          "time": "01:22-02:12",
+          "rule": "Market structure shift requires displacement and candle close beyond the swing extreme that made the prior trend extreme."
+        },
+        {
+          "time": "02:21-03:05",
+          "rule": "LTF shifts against the HTF trend are often just HTF retracements; align structure shifts with HTF order flow."
+        }
+      ],
+      "affected_slugs": ["liquidity_run", "liquidity_sweep", "erl_to_irl", "irl_to_erl"],
+      "disposition": "component_supporting_patch"
+    },
+    {
+      "id": "Tjk9bXERZy0",
+      "read_full": true,
+      "txt_path": "output/ict_books_yt/captions/txt/Tjk9bXERZy0__Broadening_Formations_TTrades.txt",
+      "source_pdf": "Broadening_Formations-TTrades.pdf [p.21]",
+      "evidence": [
+        {
+          "time": "00:31-01:10",
+          "rule": "Broadening formation is a constantly expanding range; when price raids one side and fails to break out, it rotates back through the range toward the other side."
+        },
+        {
+          "time": "05:25-06:00",
+          "rule": "Use the expanding edges as POIs (optionally paired with SMT) and target the opposite edge of the broadening formation."
+        },
+        {
+          "time": "06:48-07:10",
+          "rule": "Combines conceptually with Power of 3 (consolidation -> manipulation past edge -> distribution to opposite side)."
+        },
+        {
+          "time": "08:20-08:30",
+          "rule": "If HTF order flow opposes reaching the full opposite side, equilibrium (0.5) of the range serves as a nearer target."
+        },
+        {
+          "time": "08:56-09:05",
+          "rule": "On the higher timeframe, a broadening formation manifests as an outside bar taking both prior high and low."
+        }
+      ],
+      "affected_slugs": ["broadening_reversal"],
+      "disposition": "patch"
+    },
+    {
+      "id": "U8xH2dEgH5A",
+      "read_full": true,
+      "txt_path": "output/ict_books_yt/captions/txt/U8xH2dEgH5A__Liquidity_TTrades_edu.txt",
+      "source_pdf": "Liquidity-TTrades_edu.pdf [p.8]",
+      "evidence": [
+        {
+          "time": "00:27-00:48",
+          "rule": "Swing low has higher lows on each side (sell-side liquidity); swing high has lower highs on each side (buy-side liquidity)."
+        },
+        {
+          "time": "03:10-03:25",
+          "rule": "Two types of liquidity pools: isolated old highs/lows and clustered relatively equal highs/lows."
+        },
+        {
+          "time": "05:18-06:15",
+          "rule": "Key liquidity levels always marked: previous week high/low, previous day high/low, and session highs/lows."
+        }
+      ],
+      "affected_slugs": ["liquidity_sweep", "liquidity_run", "daily_bias_pullback", "smt_niftybees"],
+      "disposition": "component_supporting_patch"
+    },
+    {
+      "id": "umyCqr_0NsI",
+      "read_full": true,
+      "txt_path": "output/ict_books_yt/captions/txt/umyCqr_0NsI__Advanced_Market_Structure_TTrades_edu.txt",
+      "source_pdf": "Advanced_Market_Structure-TTrades_edu.pdf [p.17]",
+      "evidence": [
+        {
+          "time": "00:53-01:35",
+          "rule": "Intermediate-term low/high (ITL/ITH) is either a short-term low/high flanked by higher STLs / lower STHs, OR a swing formed by rebalancing a fair value gap."
+        },
+        {
+          "time": "01:43-02:18",
+          "rule": "Long-term low/high (LTL/LTH) forms off a reaction to a higher-timeframe level, flanked by STLs/STHs."
+        },
+        {
+          "time": "04:48-04:55",
+          "rule": "Taking out an intermediate-term high/low provides stronger shift confirmation than a minor short-term swing."
+        },
+        {
+          "time": "06:01-06:12",
+          "rule": "In uptrends, short-term lows may be swept to reach discount before continuing higher."
+        }
+      ],
+      "affected_slugs": ["erl_to_irl", "irl_to_erl", "liquidity_sweep"],
+      "disposition": "component_note_no_separate_slug"
+    },
+    {
+      "id": "YESqIoA7Wyg",
+      "read_full": true,
+      "txt_path": "output/ict_books_yt/captions/txt/YESqIoA7Wyg__Important_Liquidity_Levels_TTrades_edu.txt",
+      "source_pdf": "Important_Liquidity_Levels-TTrades_edu.pdf [p.10]",
+      "evidence": [
+        {
+          "time": "00:37-01:20",
+          "rule": "Three candle outcomes: consolidation (inside), one-sided run (takes high or low), or outside (takes both sides)."
+        },
+        {
+          "time": "01:33-05:30",
+          "rule": "Previous month, previous week, and previous day highs/lows act as draws on liquidity or reversal levels upon failure to displace."
+        },
+        {
+          "time": "06:30-06:50",
+          "rule": "FX/index session liquidity uses Asia 20-00, London 02-05, NY AM 08:30-11:00 EST (not portable to NSE cash 09:15-15:30 IST)."
+        },
+        {
+          "time": "08:29-08:36",
+          "rule": "Projects manipulation legs using 2 to 2.5 and 4 to 4.5 standard deviations for confluence."
+        }
+      ],
+      "affected_slugs": ["liquidity_sweep", "daily_bias_pullback", "htf_sons", "turtle_soup"],
+      "disposition": "component_supporting_patch"
+    }
+  ],
+  "strategies": [
+    {
+      "slug": "irl_to_erl",
+      "change": "Invalidate internal FVG state on close through far edge (preventing inverted/failed FVGs from firing), require discount/premium alignment on profiles 0/1 (long FVG mid <= EQ, short >= EQ), track lowest/highest wick during tag/retest before displacement, and freeze opposing external swing (last_sw_h/last_sw_l) as absolute target strictly beyond entry.",
+      "stop": "min(ib_lo, tag_ext) for long; max(is_hi, tag_ext) for short — covers both the FVG far edge and any wick formed during the IRL tag.",
+      "target": "Frozen external range liquidity (last_sw_h long / last_sw_l short) strictly on the profit side of entry; NaN if unavailable or already breached.",
+      "limitations": "Single-TF 2L2R dealing range proxy rather than multi-TF HTF FVG + LTF MSS/FVG nesting from mwmWNCTEYtY. Next-open entry (policy=3) executes after displacement confirmation rather than LTF limit refinement.",
+      "sources": ["3OivsP1j_UE", "mwmWNCTEYtY", "MlMsG7li9zY", "IRL-ERL-TTrades_edu.pdf", "ERL_IRL_Model_TTrades.pdf"]
+    },
+    {
+      "slug": "erl_to_irl",
+      "change": "Replace wrong equilibrium (0.5) IRL proxy with tracked unmitigated opposing 3-candle FVG (actual definition of IRL in 3OivsP1j_UE and mwmWNCTEYtY). Require sweep reclaim/failure to displace past the external swing/PDH-PDL before firing reversal FVG limit (policy=0) with CE (profiles 0/1) or near-edge (profile 2) entry, and invalidate opposing target FVGs once closed through or filled.",
+      "stop": "min(l[t-2], el_ext) for long; max(h[t-2], eh_ext) for short — FVG candle-1 / external sweep extreme.",
+      "target": "Near edge of the tracked unmitigated opposing 3-candle FVG (flo long / fhi short) strictly on the profit side of entry; NaN (and signal suppressed) when no eligible opposing IRL FVG exists.",
+      "limitations": "Tracks only the most recent opposing unmitigated FVG per side on a single TF (8 GB RAM constraint). Does not enforce FX killzone timing or separate HTF/LTF MSS nesting.",
+      "sources": ["3OivsP1j_UE", "mwmWNCTEYtY", "ERL_IRL_Model_TTrades.pdf", "IRL-ERL-TTrades_edu.pdf"]
+    },
+    {
+      "slug": "sons",
+      "change": "Major semantic fix: replace invented equal-bar stop cluster logic with causal single-TF proxy of ICT Son's / Cameron's Model (q40pRwjuPYQ): (1) identify unhit opposing swing Draw on Liquidity (last_sw_h / last_sw_l), (2) detect opposite-direction stop raid (l < last_sw_l / h > last_sw_h) plus reclaim close (bullish close back above swept low for long; bearish close back below swept high for short), (3) require subsequent same-direction 3-candle FVG limit entry (policy=0; CE profiles 0/1, near edge profile 2) while DOL remains ahead.",
+      "stop": "min(l[t-2], raid_ext) for long; max(h[t-2], raid_ext) for short — replaces NQ-specific 12-handle cap.",
+      "target": "Frozen opposing swing Draw on Liquidity (last_sw_h long / last_sw_l short) strictly on the profit side of entry; NaN when unavailable or already reached.",
+      "limitations": "30-second chart entry refinement and NQ 12-handle stop cap from q40pRwjuPYQ are unavailable/non-portable on NSE equity OHLCV; uses single-TF confirmed swings and FVG proxy. Structural DOL target follows TTrades' adjustment (07:54-08:45) instead of fixed 1:1.",
+      "sources": ["q40pRwjuPYQ", "Sons_Model-TTrades_edu.pdf"]
+    },
+    {
+      "slug": "htf_sons",
+      "change": "Align entry and target with AdmnWLjf8rY: anchor HTF stop raid and DOL to completed prior-week (delivery or profile 1) / prior-session (intraday profiles 0/2) extremes. Profiles 0/1 require reclaim close back inside the HTF range with directional candle close (Framework A); profile 2 allows wick-only raid arming (Framework B discretionary variant). Replace market 3-bar breakout close with subsequent same-direction 3-candle FVG limit entry (policy=0; CE profiles 0/1, near edge profile 2) targeting the opposite HTF extreme.",
+      "stop": "min(l[t-2], sl_ext) for long; max(h[t-2], sh_ext) for short — swept HTF extreme / HOD-LOD proxy.",
+      "target": "Frozen opposite completed HTF extreme (prev_week_h/l or prev_sess_h/l) strictly on the profit side of entry; NaN if ineligible. Returns empty on weekly timeframe (no higher completed period in panel).",
+      "limitations": "Cannot reproduce 4H/1H->15m->1m or D1/4H->1H->5m multi-TF stacks on single-TF OHLCV. Omits optional 2.0/4.0 SD fallback targets when DOL R is small and omits FX midnight open framing.",
+      "sources": ["AdmnWLjf8rY", "Sons_Model_HTF-TTrades_edu.pdf", "YESqIoA7Wyg"]
+    },
+    {
+      "slug": "broadening_reversal",
+      "change": "Add missing opposite-boundary target (lsh long / lsl short), enforce price remains strictly inside the target side (c < lsh long / c > lsl short), add edge-trigger suppression so consecutive wick taps do not spam duplicate entries, and require stronger reclaim close (past bar-t-1 midpoint on profile 1). Stop remains the raid bar extreme.",
+      "stop": "Raid bar low (long) / raid bar high (short).",
+      "target": "Frozen opposite expanded swing boundary (last_sw_h long / last_sw_l short) strictly on profit side of entry; NaN if ineligible.",
+      "limitations": "Uses discrete confirmed 2L2R swing pairs rather than oblique trendlines. Omits SMT edge pairing and economic-calendar Seek-and-Destroy day filtering (unavailable in NSE OHLCV).",
+      "sources": ["Tjk9bXERZy0", "Broadening_Formations-TTrades.pdf"]
+    },
+    {
+      "slug": "liquidity_sweep",
+      "change": "Add explicit opposing liquidity pool target (prev_sess_h if PDL swept else last_sw_h; mirrored for shorts) per ICT Liquidity Pool PDF p.2-3 and YESqIoA7Wyg. On strict profile 1, gate sweeps to align with ms_trend direction per ICT Liquidity Sweep PDF p.2-3. Keep profiles 0/2 un-gated by ms_trend so PDH/PDL reversal sweeps before MSS remain testable. Suppress signals where close already exited past the target pool.",
+      "stop": "Raid bar extreme (l long / h short) — replaces non-portable 40/50 FX pip stop.",
+      "target": "Opposing liquidity pool frozen at signal bar (prev_sess_h/l when PD level swept, else last_sw_h/l) strictly on profit side of entry; NaN if unavailable or breached.",
+      "limitations": "Single-bar wick reclaim proxy (multi-bar raids handled by Turtle Soup / HTF SONS). Cannot observe resting stop-order volume on NSE OHLCV.",
+      "sources": ["U8xH2dEgH5A", "YESqIoA7Wyg", "ICT Liquidity Sweep and Liquidity Run PDF Download.pdf", "ICT Liquidity Pool PDF Download.pdf"]
+    },
+    {
+      "slug": "liquidity_run",
+      "change": "Fix missing prevailing trend alignment and missing prior opposite-side inducement sweep specified in ICT Liquidity Sweep and Liquidity Run PDF p.4-5. Require ms_trend == +1 (long) / -1 (short), a prior opposite-side swing raid within lookback (12/8/20 bars), and decisive displacement close (CLV >= 0.70/0.80/0.60) past the prior swing high/low (last_sw_h/last_sw_l or EQH/EQL pool); profile 1 additionally requires a same-direction FVG created on the run leg (HRLR/LRLR PDF p.2).",
+      "stop": "Breakout signal bar opposite extreme (l long / h short).",
+      "target": "None — source defines continuation to a new high/low with no mechanical exit price.",
+      "limitations": "Single-TF trend/inducement proxy; no HTF institutional orderflow tape or news-event gating.",
+      "sources": ["ICT Liquidity Sweep and Liquidity Run PDF Download.pdf", "ICT High & Low Resistance Liquidity Run PDF Download (1).pdf", "U8xH2dEgH5A"]
+    },
+    {
+      "slug": "turtle_soup",
+      "change": "Add explicit opposite N-bar range extreme target (full_hi long / full_lo short) per ICT Turtle Soup PDF p.1 ('after hunting the liquidity of one side price move to hunt the liquidity of other side'). On strict profile 1, require alignment with completed daily_bias (intraday/delivery) or ms_trend (weekly) per PDF p.2 HTF order flow guidance. Guard target strictly on profit side of entry.",
+      "stop": "Raid bar wick extreme (l long / h short).",
+      "target": "Frozen opposite N-bar rolling range extreme (full_hi long / full_lo short) strictly on profit side of entry; NaN if already reached.",
+      "limitations": "Uses aged 20/30/12-bar rolling range on completed bars; no tick-level intra-bar penetration modeling.",
+      "sources": ["ICT Turtle Soup PDF Download.pdf", "YESqIoA7Wyg", "g3oDYq4P9ZE"]
+    },
+    {
+      "slug": "ote_retracement",
+      "change": "Use exact source Fib levels (0.705 profile 0, 0.79 profile 1, 0.62 profile 2) from 1YRs4Z1lMws (00:42). Add missing target at the swing endpoint (lsh long / lsl short). Check origin remains intact across confirmation bars (min(l[t-1], l[t]) > lsl long; max(h[t-1], h[t]) < lsh short). On strict profile 1, require an overlapping same-side 3-candle FVG in the impulse leg overlapping the 0.62-0.79 OTE zone (1YRs4Z1lMws 04:00-05:40).",
+      "stop": "Impulse leg origin extreme (last_sw_l long / last_sw_h short).",
+      "target": "Impulse leg endpoint / ERL (last_sw_h long / last_sw_l short) strictly on profit side of entry (~2.39R at 0.705, ~3.76R at 0.79, ~1.63R at 0.62).",
+      "limitations": "Single-TF 2L2R leg proxy without killzone gating or -2/-2.5 SD runner projections. Limit entry fires on swing confirmation bar when price is still resting on the favorable side of the Fib level.",
+      "sources": ["1YRs4Z1lMws", "MlMsG7li9zY", "OTE-TTrades_edu.pdf"]
+    },
+    {
+      "slug": "smt_niftybees",
+      "change": "Fix negative div_atr on profile 2 (0.0 instead of -0.05 so benchmark cannot also break its level and be called SMT). Add synchronous PDH/PDL session-level SMT check alongside swing-level SMT (27S9gjgcSlI 04:55). Require NIFTYBEES to actually show a directional pullback into the sync window rather than trivially holding above an old swing during a steady trend. Require displacement body confirmation (not just c > h[t-1]) per 27S9gjgcSlI 02:55-05:10. Expose opposing liquidity level target (prev_sess_h/l for PD SMT, else last_sw_h/l).",
+      "stop": "Stock sweep extreme (l long / h short) — trading the sweeper places stop behind high-resistance liquidity (27S9gjgcSlI 10:07).",
+      "target": "Frozen opposing stock liquidity level (prev_sess_h/l for PD-level SMT, else last_sw_h/l) strictly on profit side of entry; NaN if ineligible.",
+      "limitations": "Single equity vs NIFTYBEES proxy (not ES/NQ/YM futures, sector indices, or tick-synchronized feeds). Low-beta/idiosyncratic stocks generate spurious divergences. Cannot model correlated-asset early-exit timing (q1NmxUTm4n4 07:00) or nested FVG SMT.",
+      "sources": ["27S9gjgcSlI", "q1NmxUTm4n4", "SMT-TTrades_edu.pdf"]
+    },
+    {
+      "slug": "rs_nifty_proxy",
+      "change": "Replace unfiltered 10-bar breakout chase with leadership-gated FVG retracement limit entry (policy=0, CE on profiles 0/1, near edge on profile 2) aligned with c_mh19e3mhI (enter stronger asset long / weaker asset short at PD arrays). Compute explicit stock/NIFTYBEES ratio log-return and 5-bar slope, require ratio leadership >= threshold and aligned benchmark structure (bench_c > bench_last_sw_l & bench_ms_trend >= 0 on profile 0/1; mirrored short).",
+      "stop": "FVG candle-1 extreme (l[t-2] long / h[t-2] short).",
+      "target": "None — source frames asset selection and directional leadership rather than a standalone mechanical target price.",
+      "limitations": "Stock-vs-NIFTYBEES ETF proxy rather than ES/NQ index futures. No beta neutralization or index constituent weighting. Does not model ratio-chart reversal theory (11:16) as a separate signal.",
+      "sources": ["c_mh19e3mhI", "q1NmxUTm4n4", "Relative_Strength_ES.NQ-TTrades.pdf"]
+    },
+    {
+      "slug": "daily_bias_pullback",
+      "change": "Add explicit PDH/PDL target (falling back to last_sw_h/last_sw_l when PDH/PDL is already surpassed, per g3oDYq4P9ZE 10:15-10:35) strictly on profit side of entry. Gate signals so completed prior session exists and target remains ahead. On strict profile 1, require aligned completed_week_bias (computed causally from prior ISO weeks if absent in features) matching PWH/PWL bias from g3oDYq4P9ZE 04:54. Keep FVG limit entry (CE profiles 0/1, near edge profile 2) and optional strong reclaim rejection bar on profiles 0/2.",
+      "stop": "FVG candle-1 extreme (l[t-2] long / h[t-2] short) for FVG triggers; signal bar extreme (l[t] / h[t]) for rejection-bar triggers.",
+      "target": "Frozen prev_sess_h (long) / prev_sess_l (short), or next confirmed swing last_sw_h / last_sw_l if prior-session extreme is already beyond entry; NaN if neither lies on profit side.",
+      "limitations": "Depends strictly on completed sessions s-2 and s-1 (plus completed ISO weeks on profile 1); ignores earnings, news gaps, and monthly bias. Returns empty on weekly timeframe.",
+      "sources": ["g3oDYq4P9ZE", "YESqIoA7Wyg", "Daily_Bias-TTrades_edu.pdf"]
+    }
+  ]
+}

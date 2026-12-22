@@ -1,0 +1,509 @@
+{
+  "branch": "blocks",
+  "assigned_clips": [
+    "75S4vwD4P1U",
+    "9PKJ0U1gl4g",
+    "bbWPoajy2MY",
+    "DMUiDBnTYc8",
+    "E89d1HArbgM",
+    "ZVUDpCyvxfQ",
+    "_94CPMjWi9E",
+    "uDJI2AbyyCs"
+  ],
+  "scope_slugs": [
+    "order_block",
+    "breaker_block",
+    "mitigation_block",
+    "propulsion_block",
+    "fvg_retest",
+    "ifvg",
+    "mss",
+    "cisd"
+  ],
+  "audit_notes_book_models": "Audited indian_ict_wide_book_models.py (184 lines): none of the 8 scope slugs are defined or overridden there; it only defines ict22_*, ndog_*, nwog_*, dual_raid, single_raid, and ipda_range_*. All 8 scope slugs reside in indian_ict_wide_signals.py (FAMILIES and _STRATEGY_DISPATCH). No edits made to either file.",
+  "research_assumptions": [
+    "Single-timeframe NSE OHLCV only: no multi-TF intrabar path, order-book queue, news timestamps, or canonical FX/US-futures killzone/midnight-EST sessions.",
+    "Important-level / HTF PD array requirement is proxied causally using completed prior-session OHLC (prev_sess_h/l), completed prior-week OHLC (prev_week_h/l), confirmed 2L2R swings (last_sw_h/l, prev_sw_h/l), active un-invalidated prior FVGs, and active prior OBs.",
+    "Mitigation-block SMT proxy (profile 1) uses aligned NIFTYBEES 1D benchmark OHLC only; sector-index or ES/NQ/YM SMT is unavailable.",
+    "All liquidity targets are causal prices known at signal bar t (confirmed 2L2R swings, completed prior-session/prior-week extremes, or causal sd_projection_levels from completed manipulation legs). Non-None target arrays emit NaN whenever no eligible target exists strictly beyond entry.",
+    "All signals preserve strict causality (no future bars) and reuse indian_ict_wide_signals helpers (_finalize_signal, _resolve_conflict, _empty_signal, _rolling_prev_max_min_count, sd_projection_levels, compute_pd_arrays)."
+  ],
+  "captions": [
+    {
+      "id": "75S4vwD4P1U",
+      "read_full": true,
+      "txt_path": "output/ict_books_yt/captions/txt/75S4vwD4P1U__BreakerBlocks_TTrades_edu_1.txt",
+      "source_pdfs": "BreakerBlocks-TTrades_edu (1).pdf [p.20]",
+      "words": 2499,
+      "duration": "13:28",
+      "evidence": [
+        {
+          "time": "00:35-00:58",
+          "rule": "Bullish breaker block formation is Low -> High -> Lower Low -> Higher High; mark out the single or series of up-close candles between the Low and the High."
+        },
+        {
+          "time": "02:38-03:42",
+          "rule": "Bearish breaker block formation is High -> Low -> Higher High -> Lower Low; mark out the single or series of down-close candles between the High and the Low."
+        },
+        {
+          "time": "03:57-04:28",
+          "rule": "Pair breaker blocks with displacement (e.g., an overlapping fair value gap, which forms the Unicorn model)."
+        },
+        {
+          "time": "04:35-05:18",
+          "rule": "Stop loss has two options: either just beyond the breaker block (and overlapping FVG) or at the manipulation swing low/high; entry at either breaker edge or overlapping FVG start."
+        },
+        {
+          "time": "06:12-06:58",
+          "rule": "Entering at breaker edge increases fill rate vs waiting for deeper FVG; stopping just beyond the breaker block improves R:R vs swing extreme."
+        },
+        {
+          "time": "07:11-07:35",
+          "rule": "Breaker vs Order Block distinction: breaker marks the whole series of opposite-side candles including wicks, whereas an order block focuses on the opening price of the candle series."
+        },
+        {
+          "time": "08:06-08:55",
+          "rule": "Manipulation-leg projection target: project the leg creating the lower low (bullish) or higher high (bearish) outward, targeting -2.0 to -2.5 (up to -4.0/-4.5)."
+        },
+        {
+          "time": "10:18-11:45",
+          "rule": "Alternative targets include opposing liquidity such as equal lows/highs or prior swing extremes; HTF PD array / killzone framing provides context (killzone unavailable canonically on NSE)."
+        },
+        {
+          "time": "13:05",
+          "rule": "Losses still occur even with sweep + displacement + Unicorn confluence; stop discipline is mandatory."
+        }
+      ],
+      "affected_slugs": [
+        "breaker_block",
+        "order_block",
+        "mitigation_block"
+      ],
+      "disposition": "Applied directly to breaker_block (strict L-H-LL-HH chronology, actual up-close/down-close candle series extraction with wicks, displacement/FVG option, breaker-series stop vs manipulation-extreme stop, and SD projection -2.0 target via sd_projection_levels). Cross-referenced for OB vs breaker distinction and mitigation block candle-series extraction."
+    },
+    {
+      "id": "9PKJ0U1gl4g",
+      "read_full": true,
+      "txt_path": "output/ict_books_yt/captions/txt/9PKJ0U1gl4g__Propulsion_Block_TTrades_edu.txt",
+      "source_pdfs": "Propulsion_Block-TTrades_edu.pdf [p.9]",
+      "words": 1553,
+      "duration": "09:03",
+      "evidence": [
+        {
+          "time": "00:40-01:07",
+          "rule": "Order block review: single or series of up-close/down-close candles into an important level before displacement closes past the opening price of that candle series."
+        },
+        {
+          "time": "01:07-01:46",
+          "rule": "Propulsion block is an order block formed off another order block: opposite-close candle(s) retest a prior validated OB, then price closes past the opening price of the retesting candle(s)."
+        },
+        {
+          "time": "01:37-01:45",
+          "rule": "Opening price of the propulsion block is expected to be very sensitive; price should not break/close beyond the mean threshold (50% of body range)."
+        },
+        {
+          "time": "02:48-03:05",
+          "rule": "Entry at propulsion block opening price; stop on the other side of the body (preferred) or at the swing high/low."
+        },
+        {
+          "time": "04:00-04:09",
+          "rule": "Strict close requirement: a wick through the opening price does NOT validate the block; require an actual candle close past the opening price."
+        },
+        {
+          "time": "04:16-04:22",
+          "rule": "Targets sell-side liquidity (prior swing low) for shorts / buy-side liquidity (prior swing high, 06:02) for longs, or discretionary 2R (08:28)."
+        },
+        {
+          "time": "05:12-06:05",
+          "rule": "Bullish propulsion block respects mean threshold on retest, enters at opening price, stops on other side of body, targets buy-side liquidity."
+        },
+        {
+          "time": "08:13-08:37",
+          "rule": "Safer stop alternative is intermediate-term low/high; body-side stop is acceptable for propulsion blocks when mean threshold is respected."
+        }
+      ],
+      "affected_slugs": [
+        "propulsion_block",
+        "order_block"
+      ],
+      "disposition": "Applied directly to propulsion_block (multi-bar base OB requiring important level and close past opening price; multi-bar retest candle series into active base OB; close past propulsion opening price instead of candle high; body-extreme stop for profiles 0/2 and wick-extreme stop for profile 1; opposing BSL/SSL liquidity target). Cross-referenced for order_block close-past-open validation."
+    },
+    {
+      "id": "bbWPoajy2MY",
+      "read_full": true,
+      "txt_path": "output/ict_books_yt/captions/txt/bbWPoajy2MY__Mitigation_Blocks_TTrades_edu_1.txt",
+      "source_pdfs": "Mitigation_Blocks-TTrades_edu (1).pdf [p.15]",
+      "words": 1834,
+      "duration": "10:24",
+      "evidence": [
+        {
+          "time": "00:31-00:58",
+          "rule": "Mitigation block differs from breaker by failure swing (no sweep): bullish L -> H -> HL -> HH; bearish H -> L -> LH -> LL."
+        },
+        {
+          "time": "01:23",
+          "rule": "Standalone mitigation block is higher probability when overlapping with a fair value gap."
+        },
+        {
+          "time": "02:04-02:25",
+          "rule": "Author explicitly warns against trading standalone failure-swing mitigation blocks because un-swept highs/lows become liquidity targets likely to be run."
+        },
+        {
+          "time": "02:29-03:48",
+          "rule": "Exception for standalone failure-swing mitigation block: SMT divergence where correlated instrument swept the extreme while this instrument failed to sweep; failed swing creates liquidity that later becomes a target."
+        },
+        {
+          "time": "04:04-07:05",
+          "rule": "Preferred mitigation-block context is Market Maker curve continuation: old opposing order blocks on the left side of the curve that get violated (closed through) are dragged over and retested for reaccumulation/redistribution; target original consolidation / opposing extreme."
+        },
+        {
+          "time": "07:40",
+          "rule": "Breaker is conceptually a form of mitigation."
+        },
+        {
+          "time": "08:47",
+          "rule": "Mitigation block zone boundaries can use wicks or bodies (research parameter)."
+        }
+      ],
+      "affected_slugs": [
+        "mitigation_block"
+      ],
+      "disposition": "Applied directly to mitigation_block (strict chronological L-H-HL / H-L-LH verification; actual candle-series block extraction between outer and intermediate swings; profile 0 requires overlapping/impulse FVG per 01:23; profile 1 requires synchronous NIFTYBEES SMT proxy per 02:29-03:45; profile 2 exposes unconstrained failure-swing ablation; causal opposing liquidity target). Documented limitation: NIFTYBEES is a coarse market proxy, not ES/NQ/YM SMT."
+    },
+    {
+      "id": "DMUiDBnTYc8",
+      "read_full": true,
+      "txt_path": "output/ict_books_yt/captions/txt/DMUiDBnTYc8__Orderblocks_TTrades_edu.txt",
+      "source_pdfs": "Orderblocks-TTrades_edu.pdf [p.9]",
+      "words": 2934,
+      "duration": "14:59",
+      "evidence": [
+        {
+          "time": "00:36-01:15",
+          "rule": "Order block is a single or series of opposite-close candles into an important level before displacement closes past the opening price of that single/series of candles."
+        },
+        {
+          "time": "01:18-01:25",
+          "rule": "Sweep prior to close past opening price is preferred, though not strictly mandatory on continuation curves."
+        },
+        {
+          "time": "01:31-01:40",
+          "rule": "Mandatory filter: an OB at a random chart location is invalid; it must engage an important level (HTF PD array / prior OB / FVG / liquidity sweep)."
+        },
+        {
+          "time": "02:28-03:55",
+          "rule": "Worked failure example: short OB with no HTF important level gets stopped out; valid long OB engages an hourly FVG, sweeps low, closes over down-close opening price, and targets buy-side liquidity."
+        },
+        {
+          "time": "04:12-04:38",
+          "rule": "Mean threshold (MT) is 0.5 (50%) of the body low to body high of the single/series of OB candles; avoid body closes beyond MT during retest."
+        },
+        {
+          "time": "04:43-06:36",
+          "rule": "When OB candle series is wide and opening-price entry gives weak R:R (e.g., 1.3R), use MT (50% of series bodies) to improve R:R (e.g., 2.6R), accepting lower fill rate."
+        },
+        {
+          "time": "07:03-07:38",
+          "rule": "Buy/sell-side curve continuation OBs engage one of three important levels: (1) previous OB, (2) FVG, or (3) sweep of a swing extreme."
+        },
+        {
+          "time": "11:56-12:08",
+          "rule": "Candle series that never reached into an important level is rejected even when price closes below its opening price."
+        },
+        {
+          "time": "12:16-12:28",
+          "rule": "Stop loss options: swing high/low or other end of the OB. Opposite end gives higher R:R but risks wick-out."
+        },
+        {
+          "time": "12:39-14:28",
+          "rule": "Draw on liquidity target is opposing BSL/SSL (e.g., equal highs/swing high); prefers adjusting entry (opening price -> MT) toward invalidation rather than tightening invalidation toward entry."
+        }
+      ],
+      "affected_slugs": [
+        "order_block",
+        "propulsion_block",
+        "cisd"
+      ],
+      "disposition": "Applied directly to order_block (tracks multi-bar consecutive opposite-close series instead of single lag bar; enforces important-level tap via prior OB / active FVG / sweep of swing, prior-session, or prior-week extreme; validates via close past series opening price instead of simultaneous FVG+MSS+high; computes true series body-range MT for profile 1; uses full run/sweep extreme stop anchor; emits nearest causal BSL/SSL liquidity target). Cross-referenced for propulsion_block and cisd."
+    },
+    {
+      "id": "E89d1HArbgM",
+      "read_full": true,
+      "txt_path": "output/ict_books_yt/captions/txt/E89d1HArbgM__MSS_vs_CISD_TTrades_edu.txt",
+      "source_pdfs": "MSS_vs_CISD-TTrades_edu.pdf [p.7]",
+      "words": 1790,
+      "duration": "09:23",
+      "evidence": [
+        {
+          "time": "00:43-01:02",
+          "rule": "MSS is a change in trend defined by displacement closing past a prior swing high or swing low."
+        },
+        {
+          "time": "01:08-01:28",
+          "rule": "CISD is NOT focused on the swing high/low; it triggers on close/displacement past the opening price of the single or series of opposite-close candles into an important level."
+        },
+        {
+          "time": "01:33-01:48",
+          "rule": "CISD occurs prior to (or on the same bar as) MSS, offering earlier entries."
+        },
+        {
+          "time": "02:05-02:25",
+          "rule": "CISD/MSS context requires engaging an important level (e.g., discount FVG, old high/buy stops) prior to delivery shift."
+        },
+        {
+          "time": "03:20-04:38",
+          "rule": "Trade-off: CISD can enter on OB/MT/FVG retest targeting old low/high even when MSS never retraces (missed MSS entry)."
+        },
+        {
+          "time": "05:20-05:35",
+          "rule": "Downside of CISD: earlier trigger can enter losers when structure never shifts (MSS filters out false early shifts)."
+        },
+        {
+          "time": "06:48-07:01",
+          "rule": "For inversions, closing over 50% (CE) is an early clue, but author prefers full closure beyond the entire FVG."
+        },
+        {
+          "time": "07:39-08:30",
+          "rule": "After MSS confirms, look for retracement into a premium/discount PD array (OB/FVG) rather than chasing blindly; inversion and CISD occur earlier."
+        }
+      ],
+      "affected_slugs": [
+        "cisd",
+        "mss",
+        "ifvg"
+      ],
+      "disposition": "Applied directly to cisd (allows single-or-multi-bar opposing runs for profile 0; expands important-level gate beyond rolling 10-bar low/high to include active FVG and swing/prior-session/prior-week sweeps; requires fresh cross past opening price; clears invalidated runs; keeps next-open policy=3 to preserve distinct research contrast against OB/MSS limit retests; adds causal BSL/SSL target). Applied to mss (retracement limit policy=0 into displacement FVG CE / broken swing / midpoint) and ifvg (full-close confirmation)."
+    },
+    {
+      "id": "ZVUDpCyvxfQ",
+      "read_full": true,
+      "txt_path": "output/ict_books_yt/captions/txt/ZVUDpCyvxfQ__Fair_Value_Gaps_TTrades_edu.txt",
+      "source_pdfs": "Fair_Value_Gaps_-TTrades_edu.pdf [p.9]",
+      "words": 1575,
+      "duration": "09:53",
+      "evidence": [
+        {
+          "time": "00:31-01:10",
+          "rule": "FVG is a 3-candle pattern where candle 1 high does not overlap candle 3 low (BISI / bullish) or candle 1 low does not overlap candle 3 high (SIBI / bearish)."
+        },
+        {
+          "time": "02:48-03:15",
+          "rule": "SIBI = sell-side imbalance buy-side inefficiency (bearish FVG); BISI = buy-side imbalance sell-side inefficiency (bullish FVG)."
+        },
+        {
+          "time": "03:51-04:08",
+          "rule": "Three key FVG levels: start (near edge), consequent encroachment (CE = 50%), and complete fill (far edge)."
+        },
+        {
+          "time": "04:16-04:48",
+          "rule": "Respect vs invalidation: wicks may tap CE or fill the gap, but closing beyond CE (or outside the FVG) invalidates the FVG."
+        },
+        {
+          "time": "05:38-05:55",
+          "rule": "Prefer bullish FVGs in discount and bearish FVGs in premium of the active dealing range."
+        },
+        {
+          "time": "05:58-07:35",
+          "rule": "FVG inversion occurs when price closes through an opposing FVG; does NOT need to occur back-to-back and old FVGs can invert much later."
+        },
+        {
+          "time": "08:45-09:40",
+          "rule": "Distinguishes FVG (3-candle wick gap) vs volume imbalance (body gap with wick overlap) vs true gap (complete absence of trading between 2 candles)."
+        }
+      ],
+      "affected_slugs": [
+        "fvg_retest",
+        "ifvg"
+      ],
+      "disposition": "Applied directly to fvg_retest (aligns entry fractions to named levels: CE 0.50 for profiles 0/1, near edge 0.0 for profile 2; replaces 0.62 entry deeper than CE invalidation threshold; adds dealing-range discount/premium filter for profile 1 via compute_pd_arrays; keeps target=None because source defines no mechanical profit target). Applied directly to ifvg (replaces single-slot overwrite with multi-slot active FVG stack so older un-inverted FVGs are retained)."
+    },
+    {
+      "id": "_94CPMjWi9E",
+      "read_full": true,
+      "txt_path": "output/ict_books_yt/captions/txt/_94CPMjWi9E__Market_Structure_Shift_TTrades_edu.txt",
+      "source_pdfs": "Market_Structure_Shift-TTrades_edu.pdf [p.6]",
+      "words": 1347,
+      "duration": "07:59",
+      "evidence": [
+        {
+          "time": "00:31-00:46",
+          "rule": "Displacement is an aggressive move with full-bodied candles; the easiest way to confirm it is FVG creation."
+        },
+        {
+          "time": "02:11-02:39",
+          "rule": "MSS shifts trend via displacement closing past a prior swing low/high; prefers a stop raid prior to the shift (which forms a breaker)."
+        },
+        {
+          "time": "02:45-02:55",
+          "rule": "Most important rule: price must engage a higher-timeframe / important level (e.g., previous day high 03:00, previous week low 05:29, daily FVG 06:37) prior to shifting structure; otherwise author does not take a setup."
+        },
+        {
+          "time": "03:54",
+          "rule": "Non-aggressive drift below a swing low is NOT counted as a valid MSS."
+        },
+        {
+          "time": "04:20-05:18",
+          "rule": "Worked example: sweep PDH -> displacement close below swing low -> wait for retracement into FVG/breaker/OTE -> target opposing liquidity (London lows; unavailable canonically on NSE)."
+        },
+        {
+          "time": "05:29-06:20",
+          "rule": "Worked example: engage previous week low -> displacement close above swing high -> wait for retracement into discount OB."
+        },
+        {
+          "time": "06:37-07:20",
+          "rule": "Worked example: raid low into daily FVG -> close over swing high -> retracement into discount OB."
+        }
+      ],
+      "affected_slugs": [
+        "mss"
+      ],
+      "disposition": "Applied directly to mss (adds prior important-level engagement check within lookback — prev_sess/prev_week/active opposing FVG/confirmed swing raid; enforces fresh close past swing; checks displacement body and FVG creation; changes entry to retracement limit policy=0 into displacement-leg FVG CE, broken swing level, or leg midpoint; adds causal opposing liquidity target). Documented limitation: single-TF NSE OHLCV lacks canonical London/NY levels and true multi-TF narrative."
+    },
+    {
+      "id": "uDJI2AbyyCs",
+      "read_full": true,
+      "txt_path": "output/ict_books_yt/captions/txt/uDJI2AbyyCs__Inversion_TTrades_edu.txt",
+      "source_pdfs": "Inversion-TTrades_edu.pdf [p.17]",
+      "words": 1898,
+      "duration": "10:17",
+      "evidence": [
+        {
+          "time": "01:00-01:21",
+          "rule": "Inversion is when price closes completely through an opposing FVG (SIBI closed above -> bullish support; BISI closed below -> bearish resistance)."
+        },
+        {
+          "time": "01:25-01:48",
+          "rule": "Consequent encroachment (CE = 50% of FVG) determines respect vs violation on retest of an inversion."
+        },
+        {
+          "time": "02:40-02:50",
+          "rule": "Entry options: market at inversion close or limit retest of the inverted FVG; stop above/below opposing candle or swing low/high (04:05, 06:05); target opposing lows/highs."
+        },
+        {
+          "time": "04:07-04:25",
+          "rule": "When near-edge entry offers insufficient R:R (e.g., ~1R to target), refine limit entry to CE (50%) of the inverted FVG."
+        },
+        {
+          "time": "05:04",
+          "rule": "Context example: sweep external liquidity then use inversion to trade toward internal liquidity (opposing FVG/range edge)."
+        },
+        {
+          "time": "05:54-06:06",
+          "rule": "Closing past CE alone is only a hint; require full candle close past the far edge of the FVG to confirm inversion."
+        },
+        {
+          "time": "06:44-07:50",
+          "rule": "Within trends, failed opposing FVGs (inversions) provide continuation entries."
+        },
+        {
+          "time": "08:22-09:56",
+          "rule": "Old SIBIs/BISIs from the left side of the Market Maker curve can be carried forward and inverted later for reaccumulation/redistribution, targeting opposing liquidity."
+        }
+      ],
+      "affected_slugs": [
+        "ifvg"
+      ],
+      "disposition": "Applied directly to ifvg (multi-slot causal stack retains up to 8 active un-inverted FVGs per side instead of overwriting with single latest slot; requires fresh full close past far edge of FVG; entry at CE 0.50 for profiles 0/1 and near edge for profile 2; profile 1 adds prior liquidity-sweep gate with sweep-extreme stop anchor; nearest causal opposing liquidity target)."
+    }
+  ],
+  "strategies": [
+    {
+      "slug": "order_block",
+      "change": "Replaced single-lag FVG+MSS-same-bar detector with causal consecutive opposing-close candle-series state machine: requires tapping an important level (active prior FVG, active prior OB, or sweep of confirmed 2L2R swing / prev_sess / prev_week extreme), then a fresh close past the opening price of the first candle in the opposing series (policy=0 limit at opening price for profiles 0/2, true series body-range 50% mean threshold for profile 1). Profile 1 also strictly requires a sweep.",
+      "stop": "Full opposing delivery-run/sweep extreme (run_lo long / run_hi short, including trigger bar extreme if more extreme), strictly ordered beyond entry.",
+      "target": "Nearest causal opposing liquidity pool strictly beyond entry from {last_sw_h, prev_sw_h, prev_sess_h, prev_week_h} (longs) or {last_sw_l, prev_sw_l, prev_sess_l, prev_week_l} (shorts); NaN if none exists.",
+      "limitations": "Single-TF NSE OHLCV proxies HTF PD arrays via prior session/week OHLC, confirmed swings, prior active FVGs, and prior active OBs. Intraday limit fills cannot resolve intrabar adverse-first ordering.",
+      "sources": [
+        "DMUiDBnTYc8",
+        "9PKJ0U1gl4g",
+        "75S4vwD4P1U",
+        "Orderblocks-TTrades_edu.pdf"
+      ]
+    },
+    {
+      "slug": "breaker_block",
+      "change": "Fixed chronology and candle-series selection: strictly verifies L < H < LL (bullish) or H > L > HH (bearish) using confirmed 2L2R swing bar indices, extracts the actual single/series of opposite-color candles between outer swing and intermediate swing (up-close candles including wicks for bullish breaker; down-close candles including wicks for bearish breaker), requires fresh displacement close past intermediate swing (profile 1 additionally requires same-leg FVG overlap, Unicorn-grade), policy=0 limit at breaker near edge (hi of up-close series long / lo of down-close series short).",
+      "stop": "Actual breaker candle-series far extreme (including wicks) for profiles 0/2 (per 75S4vwD4P1U 04:40/06:12 tighter stop option); manipulation extreme (LL/HH) for profile 1 (conservative swing stop option).",
+      "target": "Manipulation-leg SD projection target via base.sd_projection_levels(leg_lo, leg_hi, side)['-2.0'] (H1->LL projected above H1 for longs; L1->HH projected below L1 for shorts); NaN if not strictly beyond entry.",
+      "limitations": "2L2R swings confirm 2 bars late, delaying breaker registration. Uses single-TF candle series without LTF refinement. Note: base.sd_projection_levels defines '-2.0' as hi + 2*(hi-lo) for longs and lo - 2*(hi-lo) for shorts.",
+      "sources": [
+        "75S4vwD4P1U",
+        "bbWPoajy2MY",
+        "BreakerBlocks-TTrades_edu (1).pdf"
+      ]
+    },
+    {
+      "slug": "mitigation_block",
+      "change": "Fixed chronology and block extraction: strictly verifies L < H < HL (bullish) or H > L > LH (bearish) without sweeping prior swing; extracts the actual failed opposing candle series (with wicks) between outer and intermediate swings; requires fresh displacement close past intermediate swing and cancels if HL/LH is violated beforehand. Adds source quality gating: profile 0 requires FVG formation/overlap on displacement leg (bbWPoajy2MY 01:23); profile 1 requires synchronous NIFTYBEES SMT proxy (stock fails to sweep while NIFTYBEES sweeps); profile 2 leaves failure-swing unconstrained for ablation. Policy=0 limit at block near edge.",
+      "stop": "Block far extreme (wicks included) for profiles 0/2; failed swing extreme (HL/LH) for profile 1 (conservative invalidation).",
+      "target": "Nearest causal opposing liquidity pool strictly beyond entry from {last_sw_h, prev_sw_h, prev_sess_h, prev_week_h} (longs) or mirrored (shorts); NaN if none exists.",
+      "limitations": "NIFTYBEES is a single broad-index SMT proxy, not ES/NQ/YM or sector-index SMT. Un-swept failure swings remain vulnerable to stop runs per source warning (bbWPoajy2MY 02:04-02:25). Does not encode full multi-TF Market Maker curve state.",
+      "sources": [
+        "bbWPoajy2MY",
+        "75S4vwD4P1U",
+        "Mitigation_Blocks-TTrades_edu (1).pdf"
+      ]
+    },
+    {
+      "slug": "propulsion_block",
+      "change": "Rebuilt nested-OB state machine: base OBs now track multi-bar consecutive opposite-close series tapping an important level (active FVG, prior OB, or sweep) and validated by close past series opening price. Propulsion trigger tracks consecutive opposite-close retest series dipping into the active base OB without invalidating it, then requires a fresh candle CLOSE past the propulsion series opening price (fixing prior bug that checked candle high and single bar only). Policy=0 limit at propulsion opening price (series MT for profile 1).",
+      "stop": "Series body extreme (min(c) long / max(c) short — source-preferred 'other side of the body' stop, 9PKJ0U1gl4g 02:58/06:00/08:20) for profiles 0/2; series wick extreme (safer ITL option, 08:28) for profile 1.",
+      "target": "Nearest causal opposing liquidity pool strictly beyond entry from {last_sw_h, prev_sw_h, prev_sess_h, prev_week_h} (longs) or mirrored (shorts); NaN if none exists.",
+      "limitations": "Single-TF approximation of nested HTF/LTF OBs. Body-side stops can be very tight on narrow-body doji/indecision series; minimum risk guard suppresses degenerate zero-width stops.",
+      "sources": [
+        "9PKJ0U1gl4g",
+        "DMUiDBnTYc8",
+        "Propulsion_Block-TTrades_edu.pdf"
+      ]
+    },
+    {
+      "slug": "fvg_retest",
+      "change": "Aligned entry fractions to the three named source levels (ZVUDpCyvxfQ 03:51-04:48): consequent encroachment (0.50) for profiles 0 and 1, near edge (0.0) for profile 2 (removed 0.62 entry deeper than the CE close-invalidation threshold). Added causal dealing-range discount/premium filter for profile 1 via base.compute_pd_arrays (bullish in discount, bearish in premium per ZVUDpCyvxfQ 05:44). Preserves within-day continuity for intraday and policy=0 limit entry.",
+      "stop": "Candle-1 extreme (l[t-2] long / h[t-2] short), keeping stop safely outside the FVG far edge so full-gap wick fills do not prematurely stop out.",
+      "target": "None (ZVUDpCyvxfQ does not define a mechanical profit target for standalone FVG retests; external engine exit rules apply).",
+      "limitations": "Source defines invalidation on a close beyond CE/FVG rather than wick touch; OHLC limit engine cannot model close-only invalidation intrabar. No standalone mechanical target defined in source.",
+      "sources": [
+        "ZVUDpCyvxfQ",
+        "Fair_Value_Gaps_-TTrades_edu.pdf"
+      ]
+    },
+    {
+      "slug": "ifvg",
+      "change": "Replaced single-slot opposing-FVG tracker (which overwrote older active gaps) with a fixed 8-slot causal stack per side per symbol, supporting delayed non-back-to-back inversions (ZVUDpCyvxfQ 06:26/06:57, uDJI2AbyyCs 08:22-09:56). Enforces fresh FULL CLOSE beyond the far edge of the FVG (not CE alone). Consumes inverted slot to prevent duplicate triggers. Policy=0 limit at CE (0.50) for profiles 0/1 and near edge for profile 2; profile 1 adds prior liquidity-sweep gate within 10 bars.",
+      "stop": "Inverted FVG far edge (sb_lo long / bb_hi short) for profiles 0/2; min(sb_lo, sweep_lo) / max(bb_hi, sweep_hi) for profile 1 (per uDJI2AbyyCs 04:05/06:05 swing extreme option).",
+      "target": "Nearest causal opposing liquidity pool strictly beyond entry from {last_sw_h, prev_sw_h, prev_sess_h, prev_week_h} (longs) or mirrored (shorts); NaN if none exists.",
+      "limitations": "Fixed 8-slot stack caps memory while retaining older gaps; extremely dense choppy ranges can still evict the oldest slot. Single-TF only.",
+      "sources": [
+        "uDJI2AbyyCs",
+        "ZVUDpCyvxfQ",
+        "E89d1HArbgM",
+        "Inversion-TTrades_edu.pdf"
+      ]
+    },
+    {
+      "slug": "mss",
+      "change": "Added mandatory prior important-level engagement gate within lookback (_94CPMjWi9E 02:45-02:55): prior price must have engaged prev_sess_h/l, prev_week_h/l, active opposing FVG, or swept a confirmed swing before breaking structure. Requires fresh displacement close past last confirmed opposing swing with body threshold and FVG creation (profiles 0/1; relaxed body-only for profile 2). Switched from next-open chase (policy=3) to retracement limit (policy=0) into displacement-leg FVG CE (if formed in [t-2..t]) or broken swing level / 50% leg midpoint, matching _94CPMjWi9E 04:30-07:20 and E89d1HArbgM 07:39-08:30.",
+      "stop": "Recent 5-bar / swing opposite extreme (or sweep extreme from the engagement leg) strictly beyond entry.",
+      "target": "Nearest causal opposing liquidity pool strictly beyond entry from {last_sw_h, prev_sw_h, prev_sess_h, prev_week_h} (longs) or mirrored (shorts); NaN if none exists.",
+      "limitations": "Uses 2L2R confirmed swings (2-bar lag). Prior-session/week/FVG engagement proxies HTF levels; canonical London/NY killzone and news timing are absent on NSE. Limit retracement misses no-retrace runners (documented trade-off in E89d1HArbgM 04:33).",
+      "sources": [
+        "_94CPMjWi9E",
+        "E89d1HArbgM",
+        "Market_Structure_Shift-TTrades_edu.pdf",
+        "MSS_vs_CISD-TTrades_edu.pdf"
+      ]
+    },
+    {
+      "slug": "cisd",
+      "change": "Fixed opposing-run trigger and important-level check: profile 0 now allows single-or-multi-bar opposing candle runs (min_run=1, matching E89d1HArbgM 01:15); expands important-level engagement from rolling N-bar extreme alone to include active prior opposing/same-side FVG tap, strict swing sweep, prev_sess_h/l sweep, or prev_week_h/l sweep; requires fresh close cross past the first bar opening price of the opposing run (c[t-1] <= run_open < c[t] for longs) and clears violated/stale runs to avoid late duplicate firing. Keeps policy=3 (next open) to preserve clean research separation between early CISD execution, OB limit retests, and post-MSS retracements.",
+      "stop": "Delivery-run extreme (min low of opposing down-run and trigger bar for longs; mirrored max high for shorts).",
+      "target": "Nearest causal opposing liquidity pool strictly beyond entry from {last_sw_h, prev_sw_h, prev_sess_h, prev_week_h} (longs) or mirrored (shorts); NaN if none exists.",
+      "limitations": "Earlier shift trigger incurs more false reversals when HTF context is absent (documented trade-off in E89d1HArbgM 05:25). Single-TF NSE OHLCV proxies HTF PD arrays. Entry at next open differs from TTrades discretionary OB-retest entry (captured in patched order_block).",
+      "sources": [
+        "E89d1HArbgM",
+        "DMUiDBnTYc8",
+        "MSS_vs_CISD-TTrades_edu.pdf"
+      ]
+    }
+  ]
+}
