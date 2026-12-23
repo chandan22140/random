@@ -1,5 +1,7 @@
 # NSE ICT simulation
 
+For the new 21-case parallel research campaign, follow the [second PC agent instructions](experiments/GRID_HANDOFF.md). It uses the separate `nse-grid-inputs-v1.zip` package. The older caption handoff below lacks the recovered hourly bars.
+
 The NSE research uses local historical candles. The caption revision covers 51 executable setups with 42 rule revisions and includes a pooled structural-target versus 2R comparison. The first replay used four yearly folds, 40 stock cohort definitions, and a separate minute-data basket. The [four-fold results](experiments/nse_caption_positive_all_folds.csv) and [caption rule evidence](experiments/ict_caption_index.csv) are included here.
 
 ## Set up the second PC

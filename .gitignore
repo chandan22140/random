@@ -17,3 +17,6 @@ Thumbs.db
 /output/indian_ob_craft/
 /output/indian_turtle/
 /output/nse-ict-handoff.*
+/output/nse-grid-inputs*.zip
+/output/strategy_grid/
+/output/vacuum_research/*.npz

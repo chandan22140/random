@@ -1,0 +1,204 @@
+[
+ [
+  "ctrl_range_breakout_pullback",
+  "Range breakout and pullback",
+  [
+   9,
+   10,
+   11,
+   15,
+   22
+  ],
+  "Weekly close clears the prior 20-bar high by 0.20 ATR with a body of at least 0.60 ATR. Bid at the broken level for two bars. The stop uses the three-bar low and the target is 2R.",
+  "Does retesting a known price level add value beyond a generic trend entry? The level and depth papers motivate a test against a close-only breakout.",
+  "In mid-caps the 30 bps baseline averaged 6.93%. A 10-week timeout raised that to 7.82%, with a 1.37 median annual Sharpe and 4.24% worst annual drawdown. An eight-week timeout gave 4.90%. The same 10-week rule weakened the unmapped and seasoned groups.",
+  "Hold the 20-week range constant and compare the next open with a limit at the broken high. Record missed rallies. Then vary the range over 12, 20 and 30 weeks, breakout clearance over 0.1, 0.2 and 0.4 ATR, and expiry over one or two bars.",
+  "Cross the entry method with proximity to the prior 52-week high. Compare the three-bar stop with a stop 0.5 ATR below the broken level, then test one range-height projection against 2R. Do not project using future range extremes.",
+  "First replication. Keep the mid-cap definition fixed and compare 8, 10 and 12 weeks prospectively."
+ ],
+ [
+  "fvg_retest",
+  "Fair value gap retest",
+  [
+   12,
+   13,
+   16,
+   18,
+   27
+  ],
+  "A three-candle imbalance needs at least 0.20 ATR of width and a middle body of at least 0.80 ATR. Buy the midpoint on a retest. Stop below the gap at the first candle low. The engine supplies 2R.",
+  "Does the gap geometry improve a generic strong up move? Order-book gaps and candle imbalances measure different objects. Include equally large moves without a three-candle gap.",
+  "At 20 bps, six weeks instead of 12 raised the unmapped group from 7.46% to 9.27% mean return and reduced worst annual drawdown from 8.90% to 6.58%. The new or limited-history group fell from 7.20% to 5.50%. At 30 bps the unmapped group peaked at 10 weeks in this search.",
+  "First recover point-in-time cap categories. Vary width over 0.1, 0.2 and 0.35 ATR and midpoint body over 0.5, 0.8 and 1.1 ATR separately. Compare near-edge, quarter and midpoint bids. Cancel on a close through the far edge.",
+  "Cross gap width with holding time of 4, 6, 8, 10 and 12 weeks. Match listing age, volatility and liquidity. Compare the first-candle stop against gap far edge less 0.25 ATR, then a pre-existing swing-high exit against 2R.",
+  "Promising research result with a data dependency. Unmapped is missing classification, not an investible size category."
+ ],
+ [
+  "mss",
+  "Market structure shift",
+  [
+   3,
+   10,
+   12,
+   14,
+   17
+  ],
+  "After an important level is engaged, a displacement close breaks a confirmed swing with an imbalance. Buy a retracement. The stop protects the recent opposite extreme. The target is the nearest eligible opposing pool.",
+  "Does elevated activity distinguish sustained breaks from stop cascades? Test unsigned volume separately from true order imbalance. FX stop-order evidence is indirect.",
+  "In ordinary equities, a 1.25× signal-volume gate improved 20 bps mean return from 3.87% to 4.52%, median Sharpe from 0.76 to 0.87 and worst drawdown from 3.55% to 2.94%. At 30 bps, 1.00× through 1.50× all had four positive folds. A universal 1.5R clearance removed useful trades.",
+  "Hold the confirmed-swing timing fixed. Compare prior engagement within 3, 5 or 10 bars and displacement bodies of 0.5, 0.8 or 1.1 ATR. Log which level was engaged and separate breaks following a sweep from ordinary breaks.",
+  "Cross volume ratios of 1.0, 1.25 and 1.5 with confirmation by close versus wick. Keep the pool fixed when the signal fires. Test minimum room after fees of 0.75, 1.0 and 1.25R. Measure skipped winners separately.",
+  "Second replication. Prefer the broader ordinary universe for the volume test and retain small-cap and seasoned groups as sensitivity checks."
+ ],
+ [
+  "rs_nifty_proxy",
+  "Relative strength against NIFTYBEES",
+  [
+   1,
+   2,
+   14,
+   15,
+   21
+  ],
+  "Require 20-bar relative log return of at least 2%, a five-bar ratio slope and supportive benchmark structure. Enter at an imbalance midpoint. The stop is the first candle low with 2R supplied by the engine.",
+  "Can leadership be separated from market beta or near-high effects? Indian portfolio evidence supports conditioning momentum on liquidity. It does not establish the value of a particular entry candle.",
+  "The ₹5–50 crore group averaged 9.15% at 20 bps, but the median annual Sharpe was 0.64. Requiring an additional 13-week lead brought the mean to 9.00%. High volume as a blanket filter cut it to 4.80%.",
+  "Replace the existing 20-week measure in turn with 13, 26 or 52 weeks and a zero or one-week skip. Compare raw ratio, sector-relative rank and residual momentum using only lagged betas. Require coverage of the full formation period.",
+  "Cross prior turnover tercile with distance from the 52-week high. Compare pure leadership at next open with the imbalance limit. Test an exit when the ratio loses its 10-week mean against 2R. Track beta and sector concentration.",
+  "Keep as a leadership benchmark. Measure incremental return over a matched momentum portfolio before layering more filters."
+ ],
+ [
+  "amd_swing",
+  "Accumulation, sweep and reversal",
+  [
+   12,
+   16,
+   17,
+   27
+  ],
+  "A ten-bar consolidation up to three ATR wide is followed by a five-bar manipulation window. A one-sided sweep, reclaim, displacement and close through an opposing candle trigger next-open entry. Protect the sweep extreme and retain the code’s fixed leg projection.",
+  "Is the box necessary or is this a simple post-shock reversal? Compare the complete sequence with a same-size decline and reclaim outside a box. The projection is a multiple of leg geometry, not an estimated statistical standard deviation.",
+  "The unmapped cohort had 127 trades and averaged 4.42% at 20 bps. A 1.5R room gate yielded the same aggregate outcome. A shorter hold reduced mean return to 3.28%. At 30 bps, a volume gate at the prior average retained 106 trades.",
+  "Hold the sweep fixed and vary box length over 7, 10 and 15 weeks, box width over 2.3, 3.0 and 3.8 ATR, then reclaim delay over 0, 1 or 2 weeks. Keep dual-sided sweeps excluded in the first pass.",
+  "Cross sweep depth with volatility percentile. Test box midpoint, opposite edge and the current projection as mutually exclusive targets. Compare next open against first retest. Model overnight gaps through the stop.",
+  "Reclassify the universe first. Validate whether the pre-sweep box adds information beyond the reversal."
+ ],
+ [
+  "ctrl_raw_ob",
+  "Raw order block control",
+  [
+   3,
+   10,
+   12,
+   13
+  ],
+  "A displacement body of at least one ATR closes through an opposite-colour candle from the prior one to three bars. Buy its open on a pullback with stop at its low and target 2R.",
+  "Does the opposite-colour candle identify useful depth or merely label a generic pullback? Candlestick evidence is mixed and a candle cannot identify institutional inventory.",
+  "Ordinary equities averaged 7.52% at 20 bps with only 0.24 median annual Sharpe and a 9.94% worst drawdown. Combining a stronger body and volume raised mean return to 7.74% while drawdown widened to 11.12%.",
+  "Match impulse size and regime. Replace the opposite candle with a same-distance generic level, then vary search age over 1, 2 and 3 bars and impulse strength over 0.7, 1.0 and 1.5 ATR. Compare opening price and body midpoint.",
+  "Cross block age with displacement. Stop at wick versus wick less 0.25 ATR. Test prior swing and impulse high versus 2R only when known at submission. Compare traded depth near the block with neighbouring tick levels.",
+  "Keep as a negative control. Require stronger evidence before assigning capital."
+ ],
+ [
+  "liquidity_void",
+  "Directional expansion and rebalance",
+  [
+   3,
+   16,
+   18,
+   19,
+   26
+  ],
+  "Three same-direction expansion bars with limited body overlap and a cumulative move of at least 2.2 ATR create a midpoint pullback order. Stop at the leg origin and use 2R.",
+  "Is this information-driven continuation or temporary price pressure? A thin limit book can cause a jump. A weekly candle alone cannot establish that the book was empty.",
+  "At 20 bps the small-cap mean rose from 2.16% to 2.53% with a six-week timeout and worst annual drawdown fell from 1.99% to 1.80%. In seasoned stocks the same change lowered mean return from 3.22% to 2.84%.",
+  "Separate two-, three- and four-bar runs from move size of 1.5, 2.2 or 3.2 ATR. Vary overlap caps over 10%, 25% and 40%. Compare 25% and 50% retracements against matched one-bar shocks.",
+  "Cross turnover with reversal speed. Test the leg high before the 2R extension, plus a close through the origin as invalidation. Where depth data exist, measure refilling versus continued imbalance.",
+  "Small sample. Avoid a common timeout across the two cohorts."
+ ],
+ [
+  "nwog_continue",
+  "New-week opening gap continuation",
+  [
+   6,
+   7,
+   8,
+   20,
+   21
+  ],
+  "The first valid bar of the new week opens away from the last weekly close and holds the gap midpoint. Enter at the next open with stop at the first bar extreme and 2R.",
+  "On weekly data the first bar is the entire week. Its low is only known when the week has closed. Test an opening-session implementation separately to isolate the weekend move.",
+  "Large caps averaged 1.19% at 20 bps with 86 trades and three positive folds. Adding the tested 0.25 ATR threshold left aggregate results unchanged. A trend gate reduced the mean to −0.58%.",
+  "Construct separate Friday-close to Monday-open, Monday-close and full-week signals. Include holiday shifts, ex-dividend and split flags. Use only bars completed at the proposed decision time.",
+  "Cross opening gap of 0.25, 0.5 or 1 prior ATR with a 25%, 50% or 75% hold. Test the first-hour low versus gap midpoint stop and an equal-gap extension versus 2R. Attribute overnight and daytime legs separately.",
+  "Test timing before tuning thresholds. Never give an opening trade access to a later weekly low."
+ ],
+ [
+  "irl_to_erl",
+  "Internal gap to external swing",
+  [
+   10,
+   11,
+   12,
+   15
+  ],
+  "An internal gap survives invalidation and is tagged in the relevant part of the dealing range. Following displacement, enter at the next open. Protect the tag or gap extreme and target the pre-existing external swing.",
+  "Does a frozen swing attract exits more effectively than an equally distant arbitrary level? A horizontal level can be meaningful without producing excess profits.",
+  "Mid-caps generated 33 trades over four years. At 20 bps the mean was 1.41%. A 1.5R clearance reduced the count to six. A pleasant Sharpe ratio from so few trades is weak evidence.",
+  "Measure swing confirmation with two, three and five bars on either side. Release each level only after right-side confirmation. Vary age cap over 4, 8 and 12 weeks. Compare discount filtering on and off.",
+  "Cross level age with net distance to target. Test first swing, second swing or a time exit. Recalculate attainable reward after the next opening print. Keep the originally known target frozen.",
+  "Collect more independent events before optimizing. Do not pool overlapping stocks as independent trials."
+ ],
+ [
+  "erl_to_irl",
+  "External sweep to internal gap",
+  [
+   3,
+   16,
+   17,
+   27
+  ],
+  "An external level is swept and reclaimed. Buy the reversal gap midpoint and protect the lower of the sweep or first candle low. Exit toward the near edge of a still-open opposing gap.",
+  "Is the opposing gap relevant or would a generic post-shock reversal explain the move? Use matched sweeps without a valid internal target as a control.",
+  "Mid-caps produced just 21 trades. At 20 bps the mean was 1.04% and a 1.5R clearance made it −0.03%. A positive trend gate retained 17 trades. The sign can depend on a few observations.",
+  "Stratify sweep depth over 0.1, 0.25 and 0.5 ATR and reclaim within 0, 1 or 2 bars. Separate first touch from repeatedly tested levels. Keep a ledger of gap creation, partial fills and invalidation.",
+  "Cross target age of 2, 4 or 8 bars with near edge versus midpoint of the opposing gap. Compare with matched fixed distance and avoid moving the goal after entry.",
+  "Use an event study before another optimization. Record target-before-stop frequency and uncertainty."
+ ],
+ [
+  "mmxm",
+  "Consolidation, expansion and return",
+  [
+   12,
+   16,
+   17,
+   27
+  ],
+  "Freeze an eight-bar consolidation, require departure and a reversal through confirmed structure, then bid at the first qualifying gap midpoint. Stop outside the reversal extreme and target the opposite edge of the original box.",
+  "Does each additional phase improve conditional returns? An explicit sequence can be compared with simpler matched reversals and shuffled event dates.",
+  "The two cohorts generated 17 and 31 trades. Each had a year with just one trade. The four positive annual outcomes provide little protection against selection bias.",
+  "Count survivors after each phase. Remove one gate at a time while preserving future-free confirmation. Test box length of 6, 8 and 12 bars and expansion distance of 1, 1.5 and 2 ATR separately.",
+  "Cross reversal delay with gap expiry of 1, 2 or 3 bars. Test near edge, midpoint and opposite edge of the frozen box. Keep position size constant when comparing exit geometry.",
+  "Do not select a parameter winner. First show a measurable improvement over the simpler AMD and MSS controls."
+ ],
+ [
+  "vacuum_block",
+  "Adjacent-bar gap continuation",
+  [
+   3,
+   4,
+   5,
+   6,
+   7,
+   18,
+   19,
+   20
+  ],
+  "Adjacent ranges separate by at least 0.4 ATR, with a close in the upper half. Bid at the signal low, stop at the prior high and target 2R. One-hour and two-hour delivery rows are separate.",
+  "The key issue is whether a seller existed. Opening gaps, trading halts, the prior short closing bar and corporate actions can all masquerade as tradable continuation.",
+  "All three original configurations lost in all four years under the 20 bps entry stress. Their mean returns were −28.97%, −24.58% and −10.34% in CSV order. These are replays of the original rules. The separate frozen midpoint paper study is unchanged.",
+  "Keep the existing prospective rules fixed. On historical copies compare opening versus later gaps, preceding full-session high versus stub high, and midpoint versus near edge. Reconcile official price scales and circuit changes before interpreting fills.",
+  "Cross quote availability with retracement, spread and order lifetime. Test through-price execution and delayed exits on locked bars. Use order messages to model queue position. An hourly high and low cannot establish executable depth.",
+  "Execution research only. Keep the one-hour paper test separate from the two-hour liquidity cohort."
+ ]
+]

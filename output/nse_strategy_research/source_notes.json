@@ -1,0 +1,191 @@
+[
+ {
+  "id": 1,
+  "market": "India · BSE",
+  "note": "Liquidity changes the relationship between momentum and reversals. Compare relative strength within turnover groups. The study uses portfolio horizons and a different liquidity measure.",
+  "version": null,
+  "download": null
+ },
+ {
+  "id": 2,
+  "market": "India · stock portfolios",
+  "note": "Momentum varies with the ranking and holding horizon. Separate leadership selection from the pattern that times a trade.",
+  "version": null,
+  "download": null
+ },
+ {
+  "id": 3,
+  "market": "India · NSE",
+  "note": "Order imbalance in active NSE stocks contains short-horizon information. Test signed order flow independently of candle shape. Unsigned volume is a weak proxy.",
+  "version": null,
+  "download": null
+ },
+ {
+  "id": 4,
+  "market": "India · NSE",
+  "note": "Intraday liquidity varies with time of day. A busy period can still have a wide spread. Measure costs around the chosen entry window.",
+  "version": null,
+  "download": null
+ },
+ {
+  "id": 5,
+  "market": "India · NSE",
+  "note": "Trade size and price clustering warrant testing tick rounding and nearby liquidity. Price levels alone do not establish fill priority.",
+  "version": null,
+  "download": null
+ },
+ {
+  "id": 6,
+  "market": "India · NSE",
+  "note": "The opening auction shifted intraday patterns without clearly eliminating the period of elevated activity. Compare opening and later signals separately.",
+  "version": "IIM Ahmedabad working paper",
+  "download": "https://www.iima.ac.in/sites/default/files/rnpfiles/1017244242012-10-03.pdf"
+ },
+ {
+  "id": 7,
+  "market": "India · NSE",
+  "note": "Opening and closing minutes show elevated trading and volatility. Normalize volume by time of day and account for the short closing bar.",
+  "version": null,
+  "download": null
+ },
+ {
+  "id": 8,
+  "market": "India · BSE and index data",
+  "note": "Weekend effects varied with the historical trading regime. Compare weekend, holiday and ordinary gaps rather than relying on a fixed Monday effect.",
+  "version": null,
+  "download": null
+ },
+ {
+  "id": 9,
+  "market": "US · historical DJIA",
+  "note": "Moving averages and range breaks were tested against statistical nulls. Separate the breakout event from the subsequent pullback entry and recheck after costs.",
+  "version": null,
+  "download": null
+ },
+ {
+  "id": 10,
+  "market": "US · limit orders",
+  "note": "Some technical support and resistance levels coincide with concentrations of displayed depth. Compare actual order-book depth with matched nearby prices.",
+  "version": null,
+  "download": null
+ },
+ {
+  "id": 11,
+  "market": "US · stocks",
+  "note": "Mechanical horizontal levels were tested for reversals and abnormal returns. A reaction at a level does not establish a profitable round trip.",
+  "version": null,
+  "download": null
+ },
+ {
+  "id": 12,
+  "market": "US · stocks",
+  "note": "Formal pattern definitions allow comparisons with unconditional return distributions. Use this approach to test whether an extra pattern phase adds information.",
+  "version": "Journal version hosted at MIT",
+  "download": "https://web.mit.edu/people/wangj/pap/LoMamayskyWang00.pdf"
+ },
+ {
+  "id": 13,
+  "market": "US · DJIA stocks",
+  "note": "Candlestick strategies failed to provide compelling value in the authors’ setting. A displacement-only control is essential before attributing value to candle colour.",
+  "version": null,
+  "download": null
+ },
+ {
+  "id": 14,
+  "market": "US · equities",
+  "note": "Past turnover interacts with momentum persistence and reversal. Test an interaction instead of assuming more volume always helps.",
+  "version": null,
+  "download": null
+ },
+ {
+  "id": 15,
+  "market": "US · equities",
+  "note": "Distance from the 52-week high can contain information alongside past returns. Separate leadership from simple proximity to a high.",
+  "version": "Journal version hosted by University of Houston",
+  "download": "https://www.bauer.uh.edu/tgeorge/papers/gh4-paper.pdf"
+ },
+ {
+  "id": 16,
+  "market": "Equities · reversal research",
+  "note": "High volatility is associated with faster initial reversals, while low turnover can prolong them. Vary holding time within volatility and turnover strata.",
+  "version": null,
+  "download": null
+ },
+ {
+  "id": 17,
+  "market": "FX · stop orders",
+  "note": "Stop clusters can reinforce moves through levels. Test continued displacement against sweep rejection. Transfer to equities is uncertain.",
+  "version": "Federal Reserve Bank of New York staff report",
+  "download": "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr150.pdf"
+ },
+ {
+  "id": 18,
+  "market": "UK · limit order book",
+  "note": "Large price changes can arise from sparse adjacent quotes. A multi-candle gap is only a proxy for a book with little depth.",
+  "version": "arXiv manuscript",
+  "download": "https://arxiv.org/pdf/cond-mat/0312703"
+ },
+ {
+  "id": 19,
+  "market": "US · NYSE",
+  "note": "Short-run price impact relates to order-flow imbalance and available depth. Test replenishment after a displacement when message data are available.",
+  "version": "arXiv manuscript",
+  "download": "https://arxiv.org/pdf/1011.6402"
+ },
+ {
+  "id": 20,
+  "market": "US · stock indices",
+  "note": "Tests of opening gaps distinguish continuation from gap closure. The paper uses previous close to open, unlike a gap between complete adjacent ranges.",
+  "version": "University of Pretoria manuscript",
+  "download": "https://repository.up.ac.za/bitstream/2263/78336/1/Plastun_Price_2020.pdf"
+ },
+ {
+  "id": 21,
+  "market": "Equities · overnight and intraday",
+  "note": "Overnight and daytime returns can have different behaviour. Attribute each leg separately before extending a holding period.",
+  "version": "Accepted manuscript at LSE",
+  "download": "https://eprints.lse.ac.uk/87481/7/Polk_Tug%20of%20War.pdf"
+ },
+ {
+  "id": 22,
+  "market": "Methods · trading rules",
+  "note": "Apparent rule profitability can disappear after multiple-testing, persistence and transaction-cost checks. Keep all trials, including failures.",
+  "version": "Earlier University of Zurich draft",
+  "download": "https://www.phd-finance.uzh.ch/static/Courses/Downloads/BBLS_spring08_Bajgrowicz.pdf"
+ },
+ {
+  "id": 23,
+  "market": "Methods · bootstrap",
+  "note": "Compare the best observed rule with the full searched family under a time-series bootstrap. Do not test the winner in isolation.",
+  "version": "LSE discussion paper",
+  "download": "https://eprints.lse.ac.uk/119144/1/dp303.pdf"
+ },
+ {
+  "id": 24,
+  "market": "Risk · managed portfolios",
+  "note": "Lower exposure in volatile periods can improve some portfolio results. Compare with a fixed lower-risk control before attributing skill to timing.",
+  "version": "NYU-hosted draft",
+  "download": "https://www.stern.nyu.edu/sites/default/files/assets/documents/Volatility%20Managed%20Portfolios.pdf"
+ },
+ {
+  "id": 25,
+  "market": "Risk · out-of-sample tests",
+  "note": "Across 103 equity strategies the volatility-managed alternatives do not systematically dominate. Judge sizing rules on untouched dates and matched risk.",
+  "version": null,
+  "download": null
+ },
+ {
+  "id": 26,
+  "market": "US · stock returns",
+  "note": "Return serial correlation changes with trading volume. Separate price pressure from information-driven moves before choosing a fade or continuation.",
+  "version": null,
+  "download": null
+ },
+ {
+  "id": 27,
+  "market": "India · liquid shares",
+  "note": "Large monthly moves were followed by reversals in this sample. Compare shock size and reversal horizon. Monthly returns cannot validate weekly entry timing.",
+  "version": "Journal PDF",
+  "download": "https://etj.iki.bas.bg/etj/article/download/1235/2032"
+ }
+]
